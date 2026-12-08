@@ -29,6 +29,7 @@ import '../conversations/conversation_chat_screen.dart' show TypingBubble;
 import '../conversations/message_contract.dart';
 import '../matching/matching_controller.dart';
 import 'chat_session.dart';
+import '../../core/theme/tokens.dart';
 
 const _emojiCategories = [
   ('😀', ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🥰','😍','🤩','😘','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','😌','😔','😪','😴','😷','🤒','🤕','🤢','🤮','🤧','🥵','🥶','😵','🤯','🥳','😎','🤓','🧐','😕','🙁','😮','😯','😲','😳','🥺','😦','😧','😨','😢','😭','😱','😖','😞','😓','😩','😫','😤','😡','😠','🤬','😈','💀','👻','💩','🤡','👹','👺','👽','👾','🤖']),
@@ -717,7 +718,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
           child: Row(children: [
             Icon(icon, size: 18, color: danger ? c.danger : c.textPrimary),
             const SizedBox(width: 10),
-            Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: danger ? c.danger : c.textPrimary)),
+            Text(label, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w600, color: danger ? c.danger : c.textPrimary)),
           ]),
         );
 
@@ -749,10 +750,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             Text(partnerName.isNotEmpty ? partnerName : t('common.loading'),
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
             Text(
               session.partnerTyping ? 'يكتب...' : (support ? 'دردشة الدعم' : _fmtTimer(_timerSeconds)),
-              style: TextStyle(fontSize: 13, color: session.partnerTyping ? c.primary : c.textMuted),
+              style: TextStyle(fontSize: AppFontSize.bodySm, color: session.partnerTyping ? c.primary : c.textMuted),
             ),
           ]),
         ),
@@ -812,8 +813,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         return Center(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(color: c.systemMsgBg, borderRadius: BorderRadius.circular(20)),
-            child: Text(m.str('content'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.textMuted)),
+            decoration: BoxDecoration(color: c.systemMsgBg, borderRadius: BorderRadius.circular(AppRadius.lg)),
+            child: Text(m.str('content'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
           ),
         );
       }
@@ -823,11 +824,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
           child: Container(
             margin: const EdgeInsets.symmetric(vertical: 4),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(color: c.systemMsgBg, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: c.systemMsgBg, borderRadius: BorderRadius.circular(AppRadius.lg)),
             child: Text(
               formatCallMessagePreview(m.str('content'), mine: mine),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: c.textMuted),
+              style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted),
             ),
           ),
         );
@@ -843,7 +844,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       } else {
         final text = LinkifiedText(
           content,
-          style: TextStyle(fontSize: 15, height: 1.5, color: fg),
+          style: TextStyle(fontSize: AppFontSize.bodyLg, height: 1.5, color: fg),
           linkColor: mine ? Colors.white : c.primary,
         );
         textBody = urls.isEmpty
@@ -862,7 +863,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
           ? GestureDetector(
               onTap: () => showImageViewer(context, [content]),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 220, maxHeight: 280),
                   child: Image(image: mediaImage(content, cacheWidth: bubbleImageCacheWidth), fit: BoxFit.cover),
@@ -875,8 +876,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                 color: mine ? null : c.msgTheirsBg,
                 gradient: mine ? AppColors.msgMineGradient : null,
                 borderRadius: BorderRadiusDirectional.only(
-                  topStart: const Radius.circular(16),
-                  topEnd: const Radius.circular(16),
+                  topStart: const Radius.circular(AppRadius.md),
+                  topEnd: const Radius.circular(AppRadius.md),
                   bottomStart: Radius.circular(mine ? 16 : 4),
                   bottomEnd: Radius.circular(mine ? 4 : 16),
                 ),
@@ -898,9 +899,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                   padding: const EdgeInsets.only(top: 2),
                   child: Material(
                     color: c.bgCard,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: c.border)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xs), side: BorderSide(color: c.border)),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.xs),
                       onTap: () => _openReport(m),
                       child: SizedBox(width: 26, height: 26, child: Icon(LucideIcons.flag, size: 12, color: c.textSecondary)),
                     ),
@@ -912,7 +913,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
             Padding(
               padding: const EdgeInsets.only(top: 3),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                if (at != null) Text(formatTime12(at), style: TextStyle(fontSize: 11, color: c.textMuted)),
+                if (at != null) Text(formatTime12(at), style: TextStyle(fontSize: AppFontSize.caption, color: c.textMuted)),
                 if (mine) ...[
                   const SizedBox(width: 4),
                   if (status == 'pending')
@@ -925,7 +926,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         Icon(LucideIcons.rotateCcw, size: 12, color: c.danger),
                         const SizedBox(width: 2),
-                        Text('إعادة', style: TextStyle(fontSize: 11, color: c.danger, fontWeight: FontWeight.w600)),
+                        Text('إعادة', style: TextStyle(fontSize: AppFontSize.caption, color: c.danger, fontWeight: FontWeight.w600)),
                       ]),
                     ),
                   ] else
@@ -941,7 +942,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     final showTyping = session.partnerTyping;
     final itemCount = messages.length + (showTyping ? 1 : 0);
     final list = messages.isEmpty && !showTyping
-        ? Center(child: Text('ابدأ المحادثة بأول رسالة! 👋', style: TextStyle(fontSize: 14, color: c.textMuted)))
+        ? Center(child: Text('ابدأ المحادثة بأول رسالة! 👋', style: TextStyle(fontSize: AppFontSize.body, color: c.textMuted)))
         : ListView.builder(
             reverse: true,
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -976,7 +977,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                       onTap: () => setState(() {
                         _showShareModal = true;
                         _shareCodeCopied = false;
@@ -986,12 +987,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(colors: [Color(0x1F6C63FF), Color(0x0F6C63FF)]),
                           border: Border.all(color: const Color(0x406C63FF)),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
                         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                           Icon(LucideIcons.share2, size: 18, color: c.primary),
                           const SizedBox(width: 8),
-                          Text('مشاركة كودك', style: TextStyle(color: c.primary, fontSize: 14, fontWeight: FontWeight.w600)),
+                          Text('مشاركة كودك', style: TextStyle(color: c.primary, fontSize: AppFontSize.body, fontWeight: FontWeight.w600)),
                         ]),
                       ),
                     ),
@@ -1021,7 +1022,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 decoration: BoxDecoration(
                                   border: Border(bottom: BorderSide(color: _emojiTab == i ? c.primary : Colors.transparent, width: 2)),
                                 ),
-                                child: Text(cat.$1, style: const TextStyle(fontSize: 20)),
+                                child: Text(cat.$1, style: const TextStyle(fontSize: AppFontSize.headline)),
                               ),
                             ),
                           ),
@@ -1034,7 +1035,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         children: [
                           for (final e in _emojiCategories[_emojiTab].$2)
                             InkWell(
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(AppRadius.xs),
                               onTap: () => setState(() {
                                 _text.text += e;
                                 _showEmojiPicker = false;
@@ -1083,7 +1084,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                 Expanded(
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 52),
-                    decoration: BoxDecoration(color: c.bgCard, borderRadius: BorderRadius.circular(24), border: Border.all(color: c.border)),
+                    decoration: BoxDecoration(color: c.bgCard, borderRadius: BorderRadius.circular(AppRadius.xl), border: Border.all(color: c.border)),
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     alignment: Alignment.center,
                     child: TextField(
@@ -1097,7 +1098,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                       onChanged: _onInput,
-                      style: TextStyle(fontSize: 16, color: c.textPrimary),
+                      style: TextStyle(fontSize: AppFontSize.titleSm, color: c.textPrimary),
                       decoration: InputDecoration(
                         hintText: t('conversationChat.messagePlaceholder'),
                         hintStyle: TextStyle(color: c.textMuted),
@@ -1185,11 +1186,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
     Widget callPopup({required String label, required Widget actions}) => dim(
           child: card(children: [
-            _partnerAvatar(partner, 72, fontSize: 26),
+            _partnerAvatar(partner, 72, fontSize: AppFontSize.displayLg),
             const SizedBox(height: 12),
-            Text(partnerName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+            Text(partnerName, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
             const SizedBox(height: 12),
-            Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textSecondary)),
+            Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
             const SizedBox(height: 12),
             actions,
           ]),
@@ -1238,9 +1239,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
               child: card(children: [
                 SizedBox(width: 48, height: 48, child: CircularProgressIndicator(strokeWidth: 3, color: c.primary)),
                 const SizedBox(height: 16),
-                Text(partnerName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                Text(partnerName, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                 const SizedBox(height: 8),
-                Text('جاري الاتصال...', style: TextStyle(fontSize: 14, color: c.textSecondary)),
+                Text('جاري الاتصال...', style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
                 const SizedBox(height: 24),
                 Row(children: [callBtn(LucideIcons.x, 'إلغاء الطلب', _cancelOutgoingCall, accept: false)]),
               ]),
@@ -1256,10 +1257,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                   decoration: BoxDecoration(
                     color: const Color(0x26FF6584),
                     border: Border.all(color: const Color(0x4DFF6584)),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text('رفض $partnerName المكالمة',
-                      maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFFF6584), fontSize: 13)),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFFF6584), fontSize: AppFontSize.bodySm)),
                 ),
               ),
             ),
@@ -1271,7 +1272,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Icon(LucideIcons.share2, size: 20, color: c.primary),
                   const SizedBox(width: 8),
-                  Text('مشاركة كود الاتصال', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                  Text('مشاركة كود الاتصال', style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                 ]),
                 const SizedBox(height: 16),
                 Container(
@@ -1281,7 +1282,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                   alignment: Alignment.center,
                   child: Text(ref.read(authProvider).user?.uniqueCode ?? '',
                       textDirection: TextDirection.ltr,
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2, color: c.primary)),
+                      style: TextStyle(fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w800, letterSpacing: 2, color: c.primary)),
                 ),
                 const SizedBox(height: 16),
                 Row(children: [
@@ -1315,10 +1316,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                   child: Icon(LucideIcons.circleCheck, size: 56, color: c.success),
                 ),
                 const SizedBox(height: 16),
-                Text('تم إرسال البلاغ بنجاح', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                Text('تم إرسال البلاغ بنجاح', style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                 const SizedBox(height: 8),
                 Text('تم استلام البلاغ وسيتم مراجعته من قبل الفريق',
-                    textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textSecondary)),
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
                 const SizedBox(height: 20),
                 PillButton(label: 'حسناً', onPressed: () => setState(() => _showReportSuccess = false)),
               ]),
@@ -1347,10 +1348,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                             TextSpan(text: '${t('randomChat.reportedSnippetLabel')}: ', style: const TextStyle(fontWeight: FontWeight.w700)),
                             TextSpan(text: _reportSnippet!.length > 120 ? '${_reportSnippet!.substring(0, 120)}…' : _reportSnippet),
                           ]),
-                          style: TextStyle(fontSize: 12, color: c.textSecondary),
+                          style: TextStyle(fontSize: AppFontSize.label, color: c.textSecondary),
                         ),
                       ),
-                    Text('سبب البلاغ:', style: TextStyle(fontSize: 14, color: c.textSecondary)),
+                    Text('سبب البلاغ:', style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
                     const SizedBox(height: 8),
                     TextField(
                       controller: _reportReason,
@@ -1383,12 +1384,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
               onTap: () => setState(() => _showBlockConfirm = false),
               child: card(width: 340, padding: const EdgeInsets.all(20), children: [
                 Text(t('randomChat.blockConfirmTitle'),
-                    textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                 const SizedBox(height: 8),
-                Text(t('randomChat.blockConfirmDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textMuted)),
+                Text(t('randomChat.blockConfirmDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textMuted)),
                 if (_blockError.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Text(_blockError, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.danger)),
+                  Text(_blockError, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.danger)),
                 ],
                 const SizedBox(height: 16),
                 Row(children: [

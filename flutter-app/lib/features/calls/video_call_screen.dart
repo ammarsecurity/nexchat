@@ -18,6 +18,8 @@ import '../conversations/active_conversation.dart';
 import 'call_partner.dart';
 import 'call_state.dart';
 import 'whatsapp_call_ui.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Replaces the current route with [path], popping instead when it is already the route underneath (avoids a duplicate chat screen).
 void returnToRoute(GoRouter router, String path) {
@@ -706,7 +708,7 @@ class _VideoCallScreenState extends ConsumerState<VideoCallScreen> {
                         ? _timeText(
                             const TextStyle(
                               color: Colors.white,
-                              fontSize: 28,
+                              fontSize: AppFontSize.displayLg,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 1,
                               fontFeatures: [FontFeature.tabularFigures()],
@@ -748,7 +750,7 @@ class _VideoCallScreenState extends ConsumerState<VideoCallScreen> {
                               child: _timeText(
                                 const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 14,
+                                  fontSize: AppFontSize.body,
                                   fontWeight: FontWeight.w600,
                                   fontFeatures: [FontFeature.tabularFigures()],
                                 ),
@@ -773,7 +775,7 @@ class _VideoCallScreenState extends ConsumerState<VideoCallScreen> {
                   child: Material(
                     elevation: 24,
                     color: const Color(0xFF111111),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     clipBehavior: Clip.antiAlias,
                     child: Container(
                       width: 108,
@@ -783,7 +785,7 @@ class _VideoCallScreenState extends ConsumerState<VideoCallScreen> {
                           color: Colors.white.withValues(alpha: 0.28),
                           width: 1.5,
                         ),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: _cameraOff || local == null
                           ? Center(

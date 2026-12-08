@@ -1,0 +1,8 @@
+/* رسائل طلب الأذونات (العربية) */
+"CFBundleDisplayName" = "NexChat";
+"NSCameraUsageDescription" = "يستخدم NexChat الكاميرا لمكالمات الفيديو، ولالتقاط الصور أو الفيديو التي ترسلها في المحادثات أو تنشرها كستوري.";
+"NSMicrophoneUsageDescription" = "يستخدم NexChat الميكروفون للمكالمات الصوتية ومكالمات الفيديو ولتسجيل الرسائل الصوتية.";
+"NSPhotoLibraryUsageDescription" = "يحتاج NexChat إلى الوصول إلى صورك لتختار صوراً أو فيديوهات ترسلها في المحادثات أو تضعها صورة شخصية أو تنشرها كستوري.";
+"NSPhotoLibraryAddUsageDescription" = "يحفظ NexChat في معرض الصور الصور والفيديوهات التي تختار تنزيلها من المحادثات.";
+"NSContactsUsageDescription" = "يتحقق NexChat من أرقام الهواتف في جهات اتصالك ليُظهر لك أصدقاءك الذين يستخدمون التطبيق. تُستخدم جهات الاتصال لهذا الغرض فقط.";
+"NSLocationWhenInUseUsageDescription" = "يستخدم NexChat موقعك فقط عندما تختار مشاركة موقعك الحالي في محادثة.";

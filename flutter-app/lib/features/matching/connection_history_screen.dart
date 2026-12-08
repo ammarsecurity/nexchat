@@ -8,6 +8,7 @@ import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/ConnectionHistoryView.vue
 class ConnectionHistoryScreen extends StatefulWidget {
@@ -82,7 +83,7 @@ class _ConnectionHistoryScreenState extends State<ConnectionHistoryScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
                     color: _tab == tab.$1 ? c.primary : c.bgCard,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     boxShadow: [
                       _tab == tab.$1 ? const BoxShadow(color: Color(0x593B82F6), blurRadius: 14, offset: Offset(0, 4)) : BoxShadow(color: c.shadow, blurRadius: 4),
                     ],
@@ -90,7 +91,7 @@ class _ConnectionHistoryScreenState extends State<ConnectionHistoryScreen> {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(tab.$3, size: 14, color: _tab == tab.$1 ? Colors.white : c.textSecondary),
                     const SizedBox(width: 6),
-                    Text(tab.$2, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _tab == tab.$1 ? Colors.white : c.textSecondary)),
+                    Text(tab.$2, style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: _tab == tab.$1 ? Colors.white : c.textSecondary)),
                   ]),
                 ),
               ),
@@ -116,10 +117,10 @@ class _ConnectionHistoryScreenState extends State<ConnectionHistoryScreen> {
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(item.str('otherName'),
-                              maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
-                          Text(item.str('otherCode'), textDirection: TextDirection.ltr, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                              maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                          Text(item.str('otherCode'), textDirection: TextDirection.ltr, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                           Text('${_statusLabel(item.str('status'))} · ${_formatTime(item.date('createdAt'))}',
-                              style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                              style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                         ]),
                       ),
                     ]),

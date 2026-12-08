@@ -34,6 +34,7 @@ import '../short_films/short_films_controller.dart';
 import '../short_films/short_films_hub_screen.dart';
 import 'home_tab_accent.dart';
 import 'matching_controller.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/HomeView.vue
 class HomeScreen extends ConsumerStatefulWidget {
@@ -373,7 +374,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   '${t('home.greeting')} ${user.name}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, color: c.textPrimary),
                 ),
               ),
             ]),
@@ -388,7 +389,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Expanded(
                 child: Material(
                   color: c.bgCard,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: c.border)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md), side: BorderSide(color: c.border)),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => _copyCode(uniqueCode),
@@ -402,11 +403,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             textDirection: TextDirection.ltr,
                             child: Text(
                               uniqueCode,
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: c.textPrimary),
+                              style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: c.textPrimary),
                             ),
                           ),
                         ),
-                        Text(_copied ? t('common.copiedShort') : t('common.copy'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.primary)),
+                        Text(_copied ? t('common.copiedShort') : t('common.copy'), style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.primary)),
                       ]),
                     ),
                   ),
@@ -415,9 +416,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SizedBox(width: 8),
               Material(
                 color: c.primarySoft,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   onTap: _shareInvite,
                   child: SizedBox(width: 44, height: 44, child: Icon(LucideIcons.share2, size: 18, color: c.primary)),
                 ),
@@ -431,13 +432,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF3B82F6), Color(0xFF2563EB)]),
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(AppRadius.xl),
               boxShadow: const [BoxShadow(color: Color(0x472563EB), blurRadius: 24, offset: Offset(0, 8))],
             ),
             child: Material(
               color: Colors.transparent,
               child: InkWell(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
                 onTap: onTap,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -466,22 +467,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         leading: Container(
           width: 58,
           height: 58,
-          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(AppRadius.md)),
           clipBehavior: Clip.antiAlias,
           alignment: Alignment.center,
           child: Lottie.asset('assets/lottie/chat.json', width: 52, height: 52, frameRate: FrameRate.max, options: LottieOptions(enableMergePaths: true)),
         ),
         content: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text(t('home.startRandom'), style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.25)),
+          Text(t('home.startRandom'), style: const TextStyle(color: Colors.white, fontSize: AppFontSize.title, fontWeight: FontWeight.w800, height: 1.25)),
           const SizedBox(height: 4),
-          Text(t('matching.secureSearch'), style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 12.5, fontWeight: FontWeight.w500)),
+          Text(t('matching.secureSearch'), style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w500)),
         ]),
         trailing: Icon(rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight, size: 22, color: Colors.white.withValues(alpha: 0.85)),
       ),
       const SizedBox(height: 12),
       Container(
         padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: c.bgElevated, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.border)),
+        decoration: BoxDecoration(color: c.bgElevated, borderRadius: BorderRadius.circular(AppRadius.md), border: Border.all(color: c.border)),
         child: Row(children: [
           for (final (i, f) in genderFilters.indexed) ...[
             if (i > 0) const SizedBox(width: 6),
@@ -494,13 +495,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
                   decoration: BoxDecoration(
                     color: gender == f.$1 ? c.bgCard : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     boxShadow: gender == f.$1 ? [BoxShadow(color: c.shadow, blurRadius: 6, offset: const Offset(0, 1))] : null,
                   ),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Icon(f.$3, size: 16, color: gender == f.$1 ? c.primary : c.textMuted),
                     const SizedBox(height: 4),
-                    Text(f.$2, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: gender == f.$1 ? c.primary : c.textMuted)),
+                    Text(f.$2, style: TextStyle(fontSize: AppFontSize.caption, fontWeight: FontWeight.w600, color: gender == f.$1 ? c.primary : c.textMuted)),
                   ]),
                 ),
               ),
@@ -517,16 +518,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       const SizedBox(height: 8),
       Text(codeOn ? t('home.connectWithCodeTitle') : t('home.randomOffNoCodeTitle'),
-          textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary)),
+          textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
       const SizedBox(height: 8),
       Text(codeOn ? t('home.connectWithCodeDesc') : t('home.randomOffNoCodeDesc'),
-          textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textSecondary, height: 1.45)),
+          textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary, height: 1.45)),
       const SizedBox(height: 16),
       startButton(
         center: true,
         onTap: () => context.go('/conversations'),
         leading: const Icon(LucideIcons.messageCircle, size: 22, color: Colors.white),
-        content: Text(t('home.goToConversations'), style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+        content: Text(t('home.goToConversations'), style: const TextStyle(color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700)),
       ),
     ]);
 
@@ -538,7 +539,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: Row(children: [
             Expanded(child: Container(height: 1, color: c.border)),
             const SizedBox(width: 10),
-            Text(t('home.orConnectByCode'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textMuted)),
+            Text(t('home.orConnectByCode'), style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.textMuted)),
             const SizedBox(width: 10),
             Expanded(child: Container(height: 1, color: c.border)),
           ]),
@@ -570,7 +571,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 textInputAction: TextInputAction.go,
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _connectByCode(),
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 1.9, color: c.textPrimary),
+                style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, letterSpacing: 1.9, color: c.textPrimary),
                 decoration: InputDecoration(
                   hintText: t('home.enterUserCode'),
                   hintStyle: TextStyle(color: c.textMuted, fontWeight: FontWeight.w500, letterSpacing: 0.6),
@@ -603,11 +604,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         Container(
           margin: const EdgeInsets.only(top: 10),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(color: const Color(0x14F44336), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: const Color(0x14F44336), borderRadius: BorderRadius.circular(AppRadius.sm)),
           child: Row(children: [
             Icon(LucideIcons.circleAlert, size: 15, color: c.danger),
             const SizedBox(width: 8),
-            Expanded(child: Text(_codeError, style: TextStyle(fontSize: 13, color: c.danger))),
+            Expanded(child: Text(_codeError, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.danger))),
           ]),
         ),
     ]);
@@ -645,13 +646,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     Widget sectionHeader(String title, {VoidCallback? onSeeAll}) => Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
           child: Row(children: [
-            Expanded(child: Text(title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: c.textPrimary))),
+            Expanded(child: Text(title, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w800, color: c.textPrimary))),
             if (onSeeAll != null)
               GestureDetector(
                 onTap: onSeeAll,
                 behavior: HitTestBehavior.opaque,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text(t('shortFilms.seeAll'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.primary)),
+                  Text(t('shortFilms.seeAll'), style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700, color: c.primary)),
                   const SizedBox(width: 2),
                   Icon(rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight, size: 16, color: c.primary),
                 ]),
@@ -669,7 +670,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       final a = accent ?? c.primary;
       return Material(
         color: c.bgCard,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: c.border)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg), side: BorderSide(color: c.border)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -679,16 +680,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Container(
                 width: 46,
                 height: 46,
-                decoration: BoxDecoration(color: a.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(color: a.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(AppRadius.md)),
                 alignment: Alignment.center,
                 child: Icon(icon, size: 20, color: a),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: c.textPrimary)),
+                  Text(title, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w800, color: c.textPrimary)),
                   const SizedBox(height: 2),
-                  Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: c.textMuted)),
+                  Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
                 ]),
               ),
               Icon(rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight, size: 18, color: c.textMuted),
@@ -760,7 +761,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Material(
           color: c.bgCard,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: c.border)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl), side: BorderSide(color: c.border)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () => context.push('/short-films'),
@@ -778,16 +779,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Container(
                   width: 58,
                   height: 58,
-                  decoration: BoxDecoration(color: const Color(0x338B5CF6), borderRadius: BorderRadius.circular(18)),
+                  decoration: BoxDecoration(color: const Color(0x338B5CF6), borderRadius: BorderRadius.circular(AppRadius.lg)),
                   alignment: Alignment.center,
                   child: Lottie.asset('assets/lottie/shortFilm.json', width: 40, height: 40),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(t('home.exploreFilms'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: c.textPrimary)),
+                    Text(t('home.exploreFilms'), style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800, color: c.textPrimary)),
                     const SizedBox(height: 4),
-                    Text(t('home.exploreFilmsHint'), style: TextStyle(fontSize: 12.5, height: 1.35, color: c.textMuted)),
+                    Text(t('home.exploreFilmsHint'), style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.35, color: c.textMuted)),
                   ]),
                 ),
                 Icon(rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight, color: c.textMuted),
@@ -884,7 +885,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       const Icon(LucideIcons.phoneOff, size: 18, color: Colors.white),
                       const SizedBox(width: 8),
-                      Text(t('home.cancelRequest'), style: const TextStyle(color: Colors.white, fontSize: 14)),
+                      Text(t('home.cancelRequest'), style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body)),
                     ]),
                   ),
                 ),
@@ -975,9 +976,9 @@ class _HomeModal extends StatelessWidget {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Icon(icon, size: 48, color: c.primary),
                   const SizedBox(height: 8),
-                  Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                  Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                   const SizedBox(height: 12),
-                  Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textSecondary)),
+                  Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
                   const SizedBox(height: 16),
                   Row(children: [
                     Expanded(
@@ -1004,7 +1005,7 @@ class _HomeModal extends StatelessWidget {
                             disabledBackgroundColor: c.primary.withValues(alpha: 0.6),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
                           ),
-                          child: Text(confirm, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+                          child: Text(confirm, style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body, fontWeight: FontWeight.w600)),
                         ),
                       ),
                     ),

@@ -15,6 +15,7 @@ import '../../core/theme/app_colors.dart';
 import '../../services/media.dart';
 import '../../shared/widgets.dart';
 import '../settings/avatar_picker_sheet.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/CreateGroupView.vue
 class CreateGroupScreen extends StatefulWidget {
@@ -131,14 +132,14 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final label = TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: c.textSecondary);
+    final label = TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w600, color: c.textSecondary);
     final filtered = _filtered;
     final canCreate = !_creating && _name.text.trim().isNotEmpty && _selected.isNotEmpty;
 
     final contactsSection = _contacts.isEmpty
         ? Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-            decoration: BoxDecoration(color: c.bgCard, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.border)),
+            decoration: BoxDecoration(color: c.bgCard, borderRadius: BorderRadius.circular(AppRadius.md), border: Border.all(color: c.border)),
             child: Column(children: [
               Container(
                 width: 72,
@@ -147,18 +148,18 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                 child: Icon(LucideIcons.users, size: 40, color: c.primary),
               ),
               const SizedBox(height: 16),
-              Text(t('contacts.empty'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: c.textPrimary)),
+              Text(t('contacts.empty'), style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, color: c.textPrimary)),
               const SizedBox(height: 6),
-              Text(t('contacts.addFirst'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, height: 1.4, color: c.textMuted)),
+              Text(t('contacts.addFirst'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.4, color: c.textMuted)),
               const SizedBox(height: 20),
               FilledButton.icon(
                 onPressed: () => context.go('/conversations?tab=contacts'),
                 icon: const Icon(LucideIcons.userPlus, size: 20),
-                label: Text(t('contacts.addContact'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                label: Text(t('contacts.addContact'), style: const TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600)),
                 style: FilledButton.styleFrom(
                   backgroundColor: c.primary,
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
                 ),
               ),
             ]),
@@ -182,7 +183,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                 child: filtered.isEmpty
                     ? Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 20),
-                        child: Text(t('groups.noMembersMatch'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.textMuted)),
+                        child: Text(t('groups.noMembersMatch'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted)),
                       )
                     : ListView.builder(
                         padding: EdgeInsets.zero,
@@ -199,7 +200,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                               child: Row(children: [
                                 UserAvatar(url: ct.s('avatar'), name: ct.s('name') ?? '?', size: 44),
                                 const SizedBox(width: 12),
-                                Expanded(child: Text(ct.s('name') ?? '—', style: TextStyle(fontSize: 15, color: c.textPrimary))),
+                                Expanded(child: Text(ct.s('name') ?? '—', style: TextStyle(fontSize: AppFontSize.bodyLg, color: c.textPrimary))),
                                 AnimatedContainer(
                                   duration: const Duration(milliseconds: 150),
                                   width: 22,
@@ -234,11 +235,11 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
               color: const Color(0x26FFC107),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
-                Text(t('conversations.needPhone'), style: TextStyle(fontSize: 14, color: c.textPrimary)),
+                Text(t('conversations.needPhone'), style: TextStyle(fontSize: AppFontSize.body, color: c.textPrimary)),
                 GestureDetector(
                   onTap: () => context.push('/complete-profile'),
                   child: Text(t('completeProfile.completeNow'),
-                      style: TextStyle(color: c.primary, decoration: TextDecoration.underline, fontSize: 14)),
+                      style: TextStyle(color: c.primary, decoration: TextDecoration.underline, fontSize: AppFontSize.body)),
                 ),
               ]),
             ),
@@ -247,13 +248,13 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
               padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
               child: LayoutBuilder(builder: (context, box) {
                 final form = <Widget>[
-                  Text(t('groups.groupName'), style: label.copyWith(fontSize: 13)),
+                  Text(t('groups.groupName'), style: label.copyWith(fontSize: AppFontSize.bodySm)),
                   const SizedBox(height: 6),
                   TextField(
                     controller: _name,
                     maxLength: 100,
                     onChanged: (_) => setState(() {}),
-                    style: TextStyle(fontSize: 16, color: c.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.titleSm, color: c.textPrimary),
                     decoration: InputDecoration(
                       counterText: '',
                       hintText: t('groups.groupNamePlaceholder'),
@@ -261,9 +262,9 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                       filled: true,
                       fillColor: c.bgCard,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.border)),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.border)),
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.primary)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.border)),
+                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.border)),
+                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.primary)),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -285,7 +286,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                                   Icon(LucideIcons.image, size: 40, color: c.textMuted),
                                   const SizedBox(height: 4),
                                   Text(_uploading ? t('settings.uploading') : t('settings.chooseImage'),
-                                      style: TextStyle(fontSize: 12, color: c.textMuted)),
+                                      style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
                                 ]),
                         ),
                       ),
@@ -299,7 +300,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                   if (_error.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(_error, textAlign: TextAlign.center, style: TextStyle(color: c.danger, fontSize: 14)),
+                      child: Text(_error, textAlign: TextAlign.center, style: TextStyle(color: c.danger, fontSize: AppFontSize.body)),
                     ),
                   PillButton(label: t('groups.create'), onPressed: canCreate ? _create : null),
                 ];

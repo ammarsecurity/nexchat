@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'tokens.dart';
 
 const kAppFont = 'Cairo';
 
@@ -61,11 +62,11 @@ ThemeData buildAppTheme({required bool light}) {
       errorBorder: inputBorder.copyWith(borderSide: BorderSide(color: c.danger)),
     ),
     dropdownMenuTheme: DropdownMenuThemeData(
-      textStyle: TextStyle(fontFamily: kAppFont, fontSize: 15, color: c.textPrimary),
+      textStyle: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, color: c.textPrimary),
     ),
     popupMenuTheme: PopupMenuThemeData(
       color: c.bgCard,
-      textStyle: TextStyle(fontFamily: kAppFont, fontSize: 15, color: c.textPrimary),
+      textStyle: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, color: c.textPrimary),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.bgCard,
@@ -76,8 +77,8 @@ ThemeData buildAppTheme({required bool light}) {
     dialogTheme: DialogThemeData(
       backgroundColor: c.bgCard,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
-      titleTextStyle: TextStyle(fontFamily: kAppFont, fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary),
-      contentTextStyle: TextStyle(fontFamily: kAppFont, fontSize: 15, color: c.textPrimary),
+      titleTextStyle: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary),
+      contentTextStyle: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, color: c.textPrimary),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: c.bgElevated,

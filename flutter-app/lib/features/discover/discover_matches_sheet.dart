@@ -9,6 +9,7 @@ import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import 'discover_theme.dart';
+import '../../core/theme/tokens.dart';
 
 /// List of mutual Discover matches — open chat from here anytime.
 Future<void> showDiscoverMatchesSheet(BuildContext context) {
@@ -85,7 +86,7 @@ class _DiscoverMatchesSheetState extends State<_DiscoverMatchesSheet> {
               Expanded(
                 child: Text(
                   t('discover.matchesTitle'),
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: DiscoverTheme.ink),
+                  style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: DiscoverTheme.ink),
                 ),
               ),
               GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context)),
@@ -94,7 +95,7 @@ class _DiscoverMatchesSheetState extends State<_DiscoverMatchesSheet> {
           const SizedBox(height: 4),
           Text(
             t('discover.matchesHint'),
-            style: TextStyle(fontSize: 13, height: 1.35, color: c.textMuted),
+            style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.35, color: c.textMuted),
           ),
           const SizedBox(height: 14),
           if (_loading)
@@ -129,7 +130,7 @@ class _DiscoverMatchesSheetState extends State<_DiscoverMatchesSheet> {
                   Text(
                     t('discover.matchesEmptyHint'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35),
+                    style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, height: 1.35),
                   ),
                 ],
               ),
@@ -149,9 +150,9 @@ class _DiscoverMatchesSheetState extends State<_DiscoverMatchesSheet> {
                   final title = age > 0 ? '$name, $age' : name;
                   return Material(
                     color: c.bgElevated,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       onTap: () => _openChat(row),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -172,12 +173,12 @@ class _DiscoverMatchesSheetState extends State<_DiscoverMatchesSheet> {
                                     title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: DiscoverTheme.ink),
+                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppFontSize.bodyLg, color: DiscoverTheme.ink),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
                                     t('discover.openChat'),
-                                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: DiscoverTheme.red.withValues(alpha: 0.85)),
+                                    style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: DiscoverTheme.red.withValues(alpha: 0.85)),
                                   ),
                                 ],
                               ),

@@ -123,7 +123,8 @@
     "quickActions": "اختصارات",
     "exploreFilms": "تصفح الأفلام القصيرة",
     "exploreFilmsHint": "مسلسلات ومقاطع جديدة كل يوم",
-    "openChatsHint": "تابع محادثاتك الحالية"
+    "openChatsHint": "تابع محادثاتك الحالية",
+    "startNow": "ابدأ الآن"
   },
   "profile": {
     "title": "الملف الشخصي",
@@ -252,11 +253,15 @@
     "updateAvailable": "تحديث التطبيق",
     "updateAvailableDesc": "يتوفر إصدار أحدث. اضغط للتحميل",
     "checkForUpdate": "تحقق من التحديثات",
-    "checkingUpdate": "جاري التحقق..."
+    "checkingUpdate": "جاري التحقق...",
+    "editProfile": "تعديل الملف الشخصي",
+    "privacy": "الخصوصية",
+    "activity": "النشاط",
+    "help": "المساعدة وحول التطبيق"
   },
   "login": {
     "title": "مرحباً بعودتك",
-    "subtitle": "ادخل بحسابك عبر اسم الدخول أو رقم الهاتف",
+    "subtitle": "ادخل برقم هاتفك وكلمة المرور",
     "name": "اسم الدخول أو رقم الهاتف",
     "username": "اسم الدخول",
     "modeUsername": "اسم الدخول",
@@ -273,7 +278,10 @@
     "newUserAction": "أنشئ حساباً مجاناً الآن",
     "forgotPassword": "نسيت كلمة المرور؟",
     "privacyPolicy": "سياسة الخصوصية",
-    "termsOfService": "شروط الاستخدام"
+    "termsOfService": "شروط الاستخدام",
+    "errPhone": "اكتب رقم هاتفك",
+    "errUsername": "اكتب اسم الدخول",
+    "errPassword": "اكتب كلمة المرور"
   },
   "otp": {
     "completeSubtitle": "أدخل رقمك وسنرسل رمز تحقق عبر واتساب",
@@ -361,7 +369,24 @@
     "termsOfService": "شروط الاستخدام",
     "agreePrefix": "أوافق على",
     "agreeMid": " و ",
-    "acceptLegalAria": "الموافقة على سياسة الخصوصية وشروط الاستخدام"
+    "acceptLegalAria": "الموافقة على سياسة الخصوصية وشروط الاستخدام",
+    "stepOf": "الخطوة {n} من {total}",
+    "next": "التالي",
+    "stepNameTitle": "ما اسمك؟",
+    "stepNameSub": "هذا الاسم يظهر للآخرين في التطبيق، ويمكنك تغييره لاحقاً",
+    "stepPhoneTitle": "رقم هاتفك",
+    "stepPhoneSub": "ستحتاجه لتسجيل الدخول ولاسترجاع حسابك إذا نسيت كلمة المرور",
+    "stepPhoneSubOtp": "سيصلك رمز تأكيد عبر واتساب على هذا الرقم",
+    "stepPasswordTitle": "اختر كلمة مرور",
+    "stepPasswordSub": "احفظها جيداً، ستحتاجها في كل مرة تسجّل فيها الدخول",
+    "stepAboutTitle": "آخر خطوة!",
+    "errName": "اكتب اسمك للمتابعة",
+    "errPhoneEmpty": "اكتب رقم هاتفك للمتابعة",
+    "errPhone": "رقم الهاتف غير صحيح، تأكد منه",
+    "errPassword": "كلمة المرور يجب أن تكون 4 أحرف أو أكثر",
+    "errBirth": "اختر تاريخ ميلادك (اليوم والشهر والسنة)",
+    "errGender": "اختر الجنس",
+    "errAccept": "اضغط على مربع الموافقة على الشروط للمتابعة"
   },
   "terms": {
     "title": "شروط الاستخدام",
@@ -780,7 +805,7 @@
   "conversationChat": {
     "refreshFailed": "تعذر تحديث الرسائل. حاول مرة أخرى.",
     "copy": "نسخ",
-    "copied": "تم نسخ النص",
+    "copied": "تم النسخ!",
     "quoteUnavailable": "الرسالة غير متاحة",
     "empty": "ابدأ المحادثة بأول رسالة! 👋",
     "typing": "يكتب...",
@@ -804,8 +829,6 @@
     "shareCodeDesc": "شارك كودك مع {name} أو أي شخص للاتصال بك",
     "shareCodeMessage": "كودي للاتصال: {code}",
     "sendInChat": "إرسال",
-    "copy": "نسخ",
-    "copied": "تم النسخ!",
     "attachOrVoice": "مرفقات أو رسالة صوتية",
     "inputMenuTitle": "إيموجي وصورة",
     "attachSheetTitle": "إرفاق",
@@ -1010,5 +1033,35 @@
     "statusAccepted": "مقبول",
     "statusDeclined": "مرفوض",
     "statusCancelled": "فائت"
+  },
+  "auth": {
+    "phoneTitle": "أهلاً بك 👋",
+    "phoneSub": "اكتب رقم هاتفك للدخول أو لإنشاء حساب جديد",
+    "continue": "متابعة",
+    "passwordSub": "اكتب كلمة المرور للدخول إلى حسابك",
+    "newTitle": "حساب جديد",
+    "newSub": "بقيت خطوة واحدة، أكمل بياناتك",
+    "noAccountNote": "لا يوجد حساب بهذا الرقم. أكمل البيانات التالية لإنشاء حسابك.",
+    "createAccount": "إنشاء الحساب",
+    "changeNumber": "تغيير",
+    "noAccountCreate": "ليس لديك حساب؟ أنشئ حساباً بهذا الرقم"
+  },
+  "report": {
+    "title": "الإبلاغ عن مستخدم",
+    "subtitle": "اختر سبب البلاغ. يراجع فريقنا البلاغات خلال 24 ساعة، ولن يعرف المستخدم أنك أبلغت عنه.",
+    "reason_spam": "رسائل مزعجة أو احتيال",
+    "reason_harassment": "تحرش أو إساءة أو تنمّر",
+    "reason_sexual": "محتوى جنسي أو غير لائق",
+    "reason_violence": "عنف أو تهديد أو كراهية",
+    "reason_fake": "حساب مزيف أو انتحال شخصية",
+    "reason_underage": "المستخدم دون 18 عاماً",
+    "reason_other": "سبب آخر",
+    "sent": "تم إرسال البلاغ، شكراً لك",
+    "report": "إبلاغ",
+    "block": "حظر",
+    "blockTitle": "حظر {name}؟",
+    "blockText": "لن يتمكن من مراسلتك أو الاتصال بك أو رؤية ستورياتك. يمكنك إلغاء الحظر من الإعدادات.",
+    "blockConfirm": "حظر",
+    "blocked": "تم حظر المستخدم"
   }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,8 @@ import 'discover_filters_sheet.dart';
 import 'discover_match_dialog.dart';
 import 'discover_matches_sheet.dart';
 import 'discover_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../data/countries.dart';
 
 /// Tinder-style Discover: card stack, like/pass, mutual match dialog.
 class DiscoverScreen extends ConsumerStatefulWidget {
@@ -170,7 +173,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
   Widget build(BuildContext context) {
     ref.watch(localeProvider);
     final state = ref.watch(discoverProvider);
-    final bottomPad = MediaQuery.paddingOf(context).bottom + kTabBarContentHeight + 4;
+    final bottomPad = tabBarClearance(context) + AppSpacing.sm;
     final gating = state.eligibilityLoaded && !state.eligibility.canSwipe;
 
     if (gating) {
@@ -194,7 +197,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
         _DiscoverHeader(compact: widget.embedded),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(2, 8, 2, bottomPad),
+            padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, bottomPad),
             child: _body(context, state),
           ),
         ),
@@ -256,9 +259,9 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
               child: const Icon(LucideIcons.heartHandshake, size: 40, color: Colors.white),
             ),
             const SizedBox(height: 20),
-            Text(t('discover.empty'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: DiscoverTheme.ink, height: 1.3)),
+            Text(t('discover.empty'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: DiscoverTheme.ink, height: 1.3)),
             const SizedBox(height: 8),
-            Text(hint, textAlign: TextAlign.center, style: TextStyle(color: DiscoverTheme.redDeep.withValues(alpha: 0.55), fontSize: 14, height: 1.4)),
+            Text(hint, textAlign: TextAlign.center, style: TextStyle(color: DiscoverTheme.redDeep.withValues(alpha: 0.55), fontSize: AppFontSize.body, height: 1.4)),
             const SizedBox(height: 22),
             _DiscoverActionButton(
               label: t('discover.refresh'),
@@ -314,20 +317,9 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
                         onReport: () => _reportCard(top),
                         onBlock: () => _blockCard(top),
                       ),
-                      Positioned(
-                        top: 36,
-                        left: 28,
-                        child: Opacity(
-                          opacity: (-_drag.dx / 120).clamp(0.0, 1.0),
-                          child: _Stamp(label: t('discover.pass'), color: DiscoverTheme.slate),
-                        ),
-                      ),
-                      Positioned(
-                        top: 36,
-                        right: 28,
-                        child: Opacity(
-                          opacity: (_drag.dx / 120).clamp(0.0, 1.0),
-                          child: _Stamp(label: t('discover.like'), color: DiscoverTheme.red),
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: _SwipeFeedback(progress: (_drag.dx / 140).clamp(-1.0, 1.0)),
                         ),
                       ),
                     ],
@@ -338,7 +330,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 10,
+              bottom: AppSpacing.xl,
               child: _DiscoverActionBar(
                 busy: _busy,
                 canUndo: state.canUndo,
@@ -376,13 +368,13 @@ class _DiscoverActionButton extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: DiscoverTheme.ctaGradient,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           boxShadow: DiscoverTheme.likeShadow,
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             onTap: () {
               HapticFeedback.selectionClick();
               onPressed();
@@ -397,7 +389,7 @@ class _DiscoverActionButton extends StatelessWidget {
                   const SizedBox(width: 10),
                   Text(
                     label,
-                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800),
+                    style: const TextStyle(color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800),
                   ),
                 ],
               ),
@@ -454,7 +446,7 @@ class _DiscoverHeader extends StatelessWidget {
                     ? Text(
                         t('discover.policyShort'),
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: AppFontSize.bodySm,
                           height: 1.35,
                           fontWeight: FontWeight.w500,
                           color: DiscoverTheme.redDeep.withValues(alpha: 0.58),
@@ -463,7 +455,7 @@ class _DiscoverHeader extends StatelessWidget {
                     : Text(
                         t('discover.title'),
                         style: const TextStyle(
-                          fontSize: 26,
+                          fontSize: AppFontSize.displayLg,
                           fontWeight: FontWeight.w800,
                           color: DiscoverTheme.ink,
                           height: 1.15,
@@ -488,7 +480,7 @@ class _DiscoverHeader extends StatelessWidget {
             Text(
               t('discover.policyShort'),
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.bodySm,
                 height: 1.35,
                 fontWeight: FontWeight.w500,
                 color: DiscoverTheme.redDeep.withValues(alpha: 0.58),
@@ -548,7 +540,7 @@ class _GateHero extends StatelessWidget {
           right: 20,
           child: Text(
             t('discover.title'),
-            style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800, height: 1.2),
+            style: const TextStyle(color: Colors.white, fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w800, height: 1.2),
           ),
         ),
         Positioned(
@@ -562,7 +554,7 @@ class _GateHero extends StatelessWidget {
               Text(
                 t('discover.gateTitle'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800, height: 1.2, letterSpacing: -0.3),
+                style: const TextStyle(color: Colors.white, fontSize: AppFontSize.displayLg, fontWeight: FontWeight.w800, height: 1.2, letterSpacing: -0.3),
               ),
               const SizedBox(height: 10),
               Text(
@@ -572,13 +564,13 @@ class _GateHero extends StatelessWidget {
                         ? t('discover.gatePhotoOnly')
                         : t('discover.gateBody'),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5, height: 1.45),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: AppFontSize.bodyLg, height: 1.45),
               ),
               const SizedBox(height: 8),
               Text(
                 t('discover.policy'),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.58), fontSize: 11.5, height: 1.35),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.58), fontSize: AppFontSize.label, height: 1.35),
               ),
               const SizedBox(height: 22),
               if (needPhoto) ...[
@@ -614,13 +606,13 @@ class _GatePrimaryButton extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: DiscoverTheme.ctaGradient,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: const [BoxShadow(color: Color(0x66E11D48), blurRadius: 18, offset: Offset(0, 8))],
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           onTap: () => onPressed(),
           child: SizedBox(
             height: 54,
@@ -629,7 +621,7 @@ class _GatePrimaryButton extends StatelessWidget {
               children: [
                 Icon(icon, size: 20, color: Colors.white),
                 const SizedBox(width: 10),
-                Text(label, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800)),
+                Text(label, style: const TextStyle(color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800)),
               ],
             ),
           ),
@@ -649,14 +641,14 @@ class _GateSecondaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         onTap: () => onPressed(),
         child: Container(
           height: 54,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(color: DiscoverTheme.redHot.withValues(alpha: 0.55)),
           ),
           child: Row(
@@ -664,7 +656,7 @@ class _GateSecondaryButton extends StatelessWidget {
             children: [
               Icon(icon, size: 20, color: Colors.white),
               const SizedBox(width: 10),
-              Text(label, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+              Text(label, style: const TextStyle(color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700)),
             ],
           ),
         ),
@@ -673,33 +665,81 @@ class _GateSecondaryButton extends StatelessWidget {
   }
 }
 
-class _Stamp extends StatelessWidget {
-  const _Stamp({required this.label, required this.color});
-  final String label;
-  final Color color;
+/// Tinted overlay + centred badge while the card is dragged.
+class _SwipeFeedback extends StatelessWidget {
+  const _SwipeFeedback({required this.progress});
+
+  /// -1 (full pass) … 0 … 1 (full like).
+  final double progress;
 
   @override
   Widget build(BuildContext context) {
-    return Transform.rotate(
-      angle: label == t('discover.like') ? -0.22 : 0.22,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.92),
-          border: Border.all(color: color, width: 3.5),
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 4))],
+    final p = progress.abs();
+    if (p < 0.02) return const SizedBox.shrink();
+    final like = progress > 0;
+    final color = like ? DiscoverTheme.red : const Color(0xFF0F172A);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(DiscoverTheme.cardRadius),
+      child: Stack(fit: StackFit.expand, children: [
+        ColoredBox(color: color.withValues(alpha: 0.28 * p)),
+        Center(
+          child: Opacity(
+            opacity: p,
+            child: Transform.scale(
+              scale: 0.7 + 0.3 * p,
+              child: Container(
+                width: 104,
+                height: 104,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: like ? DiscoverTheme.ctaGradient : null,
+                  color: like ? null : Colors.white,
+                  boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
+                ),
+                child: Icon(
+                  like ? LucideIcons.heart : LucideIcons.x,
+                  size: 52,
+                  color: like ? Colors.white : const Color(0xFF0F172A),
+                  fill: like ? 1 : 0,
+                ),
+              ),
+            ),
+          ),
         ),
-        child: Text(
-          label.toUpperCase(),
-          style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 20, letterSpacing: 1.4),
+      ]),
+    );
+  }
+}
+
+/// Frosted circle — the base of the card's floating controls.
+class _Glass extends StatelessWidget {
+  const _Glass({required this.size, required this.child, this.tint = 0.18});
+  final double size;
+  final Widget child;
+  final double tint;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipOval(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white.withValues(alpha: tint),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+          ),
+          child: child,
         ),
       ),
     );
   }
 }
 
-/// Clean action dock — equal rhythm, no Material ink boxes.
+/// Pass · undo · like, floating over the bottom of the card.
 class _DiscoverActionBar extends StatelessWidget {
   const _DiscoverActionBar({
     required this.busy,
@@ -717,41 +757,15 @@ class _DiscoverActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.95)),
-          boxShadow: const [
-            BoxShadow(color: Color(0x14E11D48), blurRadius: 20, offset: Offset(0, 8)),
-            BoxShadow(color: Color(0x0A0F172A), blurRadius: 8, offset: Offset(0, 2)),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _DockButton(
-              kind: _DockKind.pass,
-              enabled: !busy,
-              onTap: onPass,
-            ),
-            const SizedBox(width: 14),
-            _DockButton(
-              kind: _DockKind.undo,
-              enabled: !busy && canUndo,
-              onTap: onUndo,
-            ),
-            const SizedBox(width: 14),
-            _DockButton(
-              kind: _DockKind.like,
-              enabled: !busy,
-              onTap: onLike,
-            ),
-          ],
-        ),
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _DockButton(kind: _DockKind.pass, enabled: !busy, onTap: onPass),
+        const SizedBox(width: AppSpacing.xl),
+        _DockButton(kind: _DockKind.undo, enabled: !busy && canUndo, onTap: onUndo),
+        const SizedBox(width: AppSpacing.xl),
+        _DockButton(kind: _DockKind.like, enabled: !busy, onTap: onLike),
+      ],
     );
   }
 }
@@ -775,51 +789,34 @@ class _DockButtonState extends State<_DockButton> {
   Widget build(BuildContext context) {
     final kind = widget.kind;
     final enabled = widget.enabled;
-    final isLike = kind == _DockKind.like;
-    final isUndo = kind == _DockKind.undo;
-    final size = isUndo ? 48.0 : 60.0;
-    final iconSize = isLike ? 28.0 : (isUndo ? 20.0 : 26.0);
 
-    final icon = switch (kind) {
-      _DockKind.pass => LucideIcons.x,
-      _DockKind.undo => LucideIcons.rotateCcw,
-      _DockKind.like => LucideIcons.heart,
+    final Widget face = switch (kind) {
+      _DockKind.like => Container(
+          width: 68,
+          height: 68,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: DiscoverTheme.ctaGradient,
+            border: Border.all(color: Colors.white.withValues(alpha: 0.35), width: 1.5),
+            boxShadow: const [BoxShadow(color: Color(0x66E11D48), blurRadius: 22, offset: Offset(0, 8))],
+          ),
+          child: const Icon(LucideIcons.heart, size: 30, color: Colors.white, fill: 1),
+        ),
+      _DockKind.pass => const _Glass(
+          size: 68,
+          tint: 0.2,
+          child: Icon(LucideIcons.x, size: 30, color: Colors.white),
+        ),
+      _DockKind.undo => const _Glass(
+          size: 48,
+          tint: 0.14,
+          child: Icon(LucideIcons.rotateCcw, size: AppIconSize.sm + 2, color: Color(0xFFFCD34D)),
+        ),
     };
-
-    final Color iconColor;
-    final Decoration decoration;
-    if (isLike) {
-      iconColor = Colors.white;
-      decoration = BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: DiscoverTheme.ctaGradient,
-        boxShadow: enabled
-            ? const [BoxShadow(color: Color(0x55E11D48), blurRadius: 16, offset: Offset(0, 6))]
-            : null,
-      );
-    } else if (isUndo) {
-      const amber = Color(0xFFF59E0B);
-      iconColor = enabled ? amber : const Color(0xFFCBD5E1);
-      decoration = BoxDecoration(
-        shape: BoxShape.circle,
-        color: enabled ? const Color(0xFFFFFBEB) : const Color(0xFFF1F5F9),
-        border: Border.all(color: enabled ? amber.withValues(alpha: 0.55) : const Color(0xFFE2E8F0), width: 1.5),
-      );
-    } else {
-      iconColor = enabled ? DiscoverTheme.slate : const Color(0xFFCBD5E1);
-      decoration = BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white,
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
-        boxShadow: enabled
-            ? const [BoxShadow(color: Color(0x140F172A), blurRadius: 10, offset: Offset(0, 4))]
-            : null,
-      );
-    }
 
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 160),
-      opacity: enabled ? 1 : 0.42,
+      opacity: enabled ? 1 : 0.4,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: enabled ? (_) => setState(() => _down = true) : null,
@@ -832,16 +829,10 @@ class _DockButtonState extends State<_DockButton> {
             : null,
         onTapCancel: enabled ? () => setState(() => _down = false) : null,
         child: AnimatedScale(
-          scale: _down && enabled ? 0.9 : 1,
-          duration: const Duration(milliseconds: 100),
+          scale: _down && enabled ? 0.88 : 1,
+          duration: const Duration(milliseconds: 110),
           curve: Curves.easeOut,
-          child: Container(
-            width: size,
-            height: size,
-            alignment: Alignment.center,
-            decoration: decoration,
-            child: Icon(icon, size: iconSize, color: iconColor, fill: isLike ? 1 : 0),
-          ),
+          child: face,
         ),
       ),
     );
@@ -909,9 +900,10 @@ class _CardFaceState extends State<_CardFace> {
       _ => '',
     };
 
-    final meta = [
-      if (genderLabel.isNotEmpty) genderLabel,
-      if (country != null && country.isNotEmpty) country,
+    final countryName = country == null || country.isEmpty ? null : (countryByCode(country)?.name ?? country);
+    final meta = <(IconData, String)>[
+      if (countryName != null) (LucideIcons.mapPin, countryName),
+      if (genderLabel.isNotEmpty) (LucideIcons.user, genderLabel),
     ];
 
     return DecoratedBox(
@@ -980,7 +972,7 @@ class _CardFaceState extends State<_CardFace> {
                             height: 3.5,
                             decoration: BoxDecoration(
                               color: i == _photoIndex ? Colors.white : Colors.white.withValues(alpha: 0.35),
-                              borderRadius: BorderRadius.circular(99),
+                              borderRadius: BorderRadius.circular(AppRadius.pill),
                               boxShadow: i == _photoIndex
                                   ? const [BoxShadow(color: Color(0x66000000), blurRadius: 4)]
                                   : null,
@@ -995,14 +987,14 @@ class _CardFaceState extends State<_CardFace> {
               const DecoratedBox(decoration: BoxDecoration(gradient: DiscoverTheme.cardScrim)),
               if (widget.onReport != null || widget.onBlock != null)
                 Positioned(
-                  top: 12,
-                  right: 12,
-                  child: Material(
-                    color: Colors.black.withValues(alpha: 0.38),
-                    shape: const CircleBorder(),
+                  top: photos.length > 1 ? 26 : 14,
+                  right: 14,
+                  child: _Glass(
+                    size: 38,
+                    tint: 0.16,
                     child: PopupMenuButton<String>(
                       padding: EdgeInsets.zero,
-                      icon: const Icon(LucideIcons.ellipsisVertical, color: Colors.white, size: 20),
+                      icon: const Icon(LucideIcons.ellipsis, color: Colors.white, size: AppIconSize.sm + 2),
                       onSelected: (v) {
                         if (v == 'report') widget.onReport?.call();
                         if (v == 'block') widget.onBlock?.call();
@@ -1015,60 +1007,52 @@ class _CardFaceState extends State<_CardFace> {
                   ),
                 ),
               Positioned(
-                left: 18,
-                right: 18,
-                bottom: 88,
+                left: AppSpacing.xl,
+                right: AppSpacing.xl,
+                // Clears the floating action buttons (68 + 20 gap).
+                bottom: 108,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      age > 0 ? '$name, $age' : name,
+                    Text.rich(
+                      TextSpan(children: [
+                        TextSpan(
+                          text: name,
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        if (age > 0)
+                          TextSpan(
+                            text: '  $age',
+                            style: TextStyle(fontWeight: FontWeight.w400, color: Colors.white.withValues(alpha: 0.92)),
+                          ),
+                      ]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
+                        fontSize: AppFontSize.hero,
                         height: 1.15,
-                        letterSpacing: -0.3,
+                        shadows: [Shadow(color: Color(0x66000000), blurRadius: 12)],
                       ),
                     ),
                     if (meta.isNotEmpty) ...[
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AppSpacing.sm),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final m in meta)
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(999),
-                                border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
-                              ),
-                              child: Text(
-                                m,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                        ],
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: [for (final m in meta) _InfoChip(icon: m.$1, label: m.$2)],
                       ),
                     ],
                     if (bio.isNotEmpty) ...[
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AppSpacing.md),
                       Text(
                         bio,
-                        maxLines: 3,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.92),
-                          fontSize: 13.5,
-                          height: 1.35,
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontSize: AppFontSize.bodyLg,
+                          height: 1.45,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1090,4 +1074,37 @@ class _CardFaceState extends State<_CardFace> {
           style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w800, color: Colors.white70),
         ),
       );
+}
+
+/// Frosted pill with an icon, for a card's facts (country, gender…).
+class _InfoChip extends StatelessWidget {
+  const _InfoChip({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.pill),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs + 2),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: AppIconSize.xs, color: Colors.white),
+            const SizedBox(width: AppSpacing.xs + 2),
+            Text(
+              label,
+              style: const TextStyle(color: Colors.white, fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
 }

@@ -21,6 +21,7 @@ import 'avatar_overrides.dart';
 import 'conversations_list_controller.dart';
 import 'open_private.dart';
 import 'phone_book_sync_sheet.dart';
+import '../../core/theme/tokens.dart';
 
 /// components/ContactsPanel.vue
 class ContactsPanel extends ConsumerStatefulWidget {
@@ -134,7 +135,7 @@ class ContactsPanelState extends ConsumerState<ContactsPanel> {
             const SizedBox(width: 12),
             Expanded(
               child: Text(contact.str('name'),
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ctx.colors.textPrimary)),
+                  style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: ctx.colors.textPrimary)),
             ),
           ]),
         ),
@@ -216,7 +217,7 @@ class ContactsPanelState extends ConsumerState<ContactsPanel> {
                     Container(
                       width: 40,
                       height: 40,
-                      decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(12)),
+                      decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(AppRadius.sm)),
                       child: Icon(LucideIcons.contact, size: 20, color: c.primary),
                     ),
                     const SizedBox(width: 12),
@@ -224,7 +225,7 @@ class ContactsPanelState extends ConsumerState<ContactsPanel> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(t('contacts.findFromPhoneBook'), style: TextStyle(fontWeight: FontWeight.w700, color: c.textPrimary)),
                         const SizedBox(height: 2),
-                        Text(t('contacts.findFromPhoneBookHint'), style: TextStyle(fontSize: 12, color: c.textSecondary)),
+                        Text(t('contacts.findFromPhoneBookHint'), style: TextStyle(fontSize: AppFontSize.label, color: c.textSecondary)),
                       ]),
                     ),
                     Icon(LucideIcons.chevronLeft, size: 18, color: c.textMuted),
@@ -245,9 +246,9 @@ class ContactsPanelState extends ConsumerState<ContactsPanel> {
             child: Column(children: [
               Icon(LucideIcons.userPlus, size: 48, color: c.primary.withValues(alpha: 0.7)),
               const SizedBox(height: 12),
-              Text(t('contacts.empty'), style: TextStyle(color: c.textMuted, fontSize: 15)),
+              Text(t('contacts.empty'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodyLg)),
               const SizedBox(height: 6),
-              Text(t('contacts.addFirst'), style: TextStyle(color: c.textMuted, fontSize: 13), textAlign: TextAlign.center),
+              Text(t('contacts.addFirst'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodySm), textAlign: TextAlign.center),
               const SizedBox(height: 16),
               SizedBox(width: 240, child: PillButton(label: t('contacts.addContact'), onPressed: openAddModal)),
               const SizedBox(height: 10),
@@ -343,14 +344,14 @@ class _AddContactSheetState extends State<_AddContactSheet> {
     Widget label(IconData icon, String text) => Row(children: [
           Icon(icon, size: 16, color: c.textSecondary),
           const SizedBox(width: 6),
-          Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textSecondary)),
+          Text(text, style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textSecondary)),
         ]);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t('contacts.addByPhone'),
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+            textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
         const SizedBox(height: 16),
         label(LucideIcons.phone, t('completeProfile.phone')),
         const SizedBox(height: 8),

@@ -11,6 +11,7 @@ import '../../data/countries.dart';
 import '../../shared/country_picker.dart';
 import '../../shared/widgets.dart';
 import 'auth_widgets.dart';
+import '../../core/theme/tokens.dart';
 
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -167,7 +168,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               children: [
                 Icon(LucideIcons.circleAlert, size: 48, color: c.danger),
                 const SizedBox(height: 16),
-                Text(t('otp.unavailable'), textAlign: TextAlign.center, style: TextStyle(color: c.textPrimary, fontSize: 16)),
+                Text(t('otp.unavailable'), textAlign: TextAlign.center, style: TextStyle(color: c.textPrimary, fontSize: AppFontSize.titleSm)),
                 const SizedBox(height: 24),
                 TextButton(onPressed: () => context.go('/login'), child: Text(t('otp.backToLogin'))),
               ],
@@ -190,7 +191,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 const SizedBox(height: 16),
                 Text(t('otp.resetSuccess'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                    style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                 const SizedBox(height: 24),
                 GradientButton(label: t('otp.backToLogin'), onPressed: () => context.go('/login')),
               ],
@@ -228,10 +229,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     const SizedBox(height: 20),
                     Text(t('otp.forgotTitle'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: c.textPrimary)),
+                        style: TextStyle(fontSize: AppFontSize.display, fontWeight: FontWeight.w800, color: c.textPrimary)),
                     const SizedBox(height: 8),
                     Text(t('otp.forgotSubtitle'),
-                        textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: c.textSecondary, height: 1.5)),
+                        textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodyLg, color: c.textSecondary, height: 1.5)),
                     const SizedBox(height: 24),
                     GlassCard(
                       padding: const EdgeInsets.fromLTRB(18, 22, 18, 22),
@@ -239,7 +240,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(t('completeProfile.phone'),
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textSecondary)),
+                              style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textSecondary)),
                           const SizedBox(height: 8),
                           PhoneAuthField(
                             countryCode: _country,
@@ -253,7 +254,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                           ),
                           if (phoneError.isNotEmpty) ...[
                             const SizedBox(height: 6),
-                            Text(phoneError, style: TextStyle(fontSize: 12, color: c.danger)),
+                            Text(phoneError, style: TextStyle(fontSize: AppFontSize.label, color: c.danger)),
                           ],
                           if (!_otpSent) ...[
                             const SizedBox(height: 22),

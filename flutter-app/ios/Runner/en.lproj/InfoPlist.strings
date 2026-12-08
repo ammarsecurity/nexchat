@@ -1,0 +1,8 @@
+/* Permission prompts shown by iOS (English) */
+"CFBundleDisplayName" = "NexChat";
+"NSCameraUsageDescription" = "NexChat uses the camera for video calls and to take photos or videos you send in chats or post as stories.";
+"NSMicrophoneUsageDescription" = "NexChat uses the microphone for voice and video calls and to record voice messages.";
+"NSPhotoLibraryUsageDescription" = "NexChat needs access to your photos so you can choose pictures or videos to send in chats, set as your profile photo, or post as stories.";
+"NSPhotoLibraryAddUsageDescription" = "NexChat saves photos and videos you choose to download from chats to your library.";
+"NSContactsUsageDescription" = "NexChat checks the phone numbers in your contacts to show which of your friends already use NexChat. Your contacts are only used for this match.";
+"NSLocationWhenInUseUsageDescription" = "NexChat uses your location only when you choose to share your current location in a chat.";

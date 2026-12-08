@@ -10,6 +10,7 @@ import '../../services/media.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
 import 'profile_photos_sheet.dart';
+import '../../core/theme/tokens.dart';
 
 bool isImageAvatar(String? v) => v != null && (v.startsWith('http') || v.startsWith('/'));
 
@@ -56,7 +57,7 @@ class _SinglePhotoUploadState extends ConsumerState<_SinglePhotoUpload> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
-            Expanded(child: Text(t('settings.uploadImage'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
+            Expanded(child: Text(t('settings.uploadImage'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w600))),
             GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context)),
           ]),
           const SizedBox(height: 16),
@@ -70,13 +71,13 @@ class _SinglePhotoUploadState extends ConsumerState<_SinglePhotoUpload> {
                 : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Icon(LucideIcons.image, size: 44, color: c.textMuted),
                     const SizedBox(height: 8),
-                    Text(t('settings.noImage'), style: TextStyle(color: c.textMuted, fontSize: 13)),
+                    Text(t('settings.noImage'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodySm)),
                   ]),
           ),
           const SizedBox(height: 16),
           PillButton(label: t('settings.chooseImage'), onPressed: _uploading ? null : _upload),
           const SizedBox(height: 10),
-          Text(t('settings.maxSize'), style: TextStyle(color: c.textMuted, fontSize: 13)),
+          Text(t('settings.maxSize'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodySm)),
         ]),
       ),
       LoaderOverlay(show: _uploading, text: t('settings.uploadingImage')),

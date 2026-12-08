@@ -10,6 +10,7 @@ import '../../app/router.dart';
 import '../../core/feature_flags.dart';
 import '../../core/i18n/i18n.dart';
 import '../../core/storage/prefs.dart';
+import '../../core/theme/tokens.dart';
 
 const _kBlue = Color(0xFF0084FF);
 const _kPurple = Color(0xFF8E54E9);
@@ -177,7 +178,7 @@ class _OnboardingBody extends StatelessWidget {
                                 t(slide.titleKey),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
-                                  fontSize: 26,
+                                  fontSize: AppFontSize.displayLg,
                                   fontWeight: FontWeight.w800,
                                   color: _kTitle,
                                   height: 1.3,
@@ -188,7 +189,7 @@ class _OnboardingBody extends StatelessWidget {
                                 t(slide.descKey),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppFontSize.body,
                                   fontWeight: FontWeight.w500,
                                   color: _kBody,
                                   height: 1.65,
@@ -271,7 +272,7 @@ class _PillCta extends StatelessWidget {
                   label,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: AppFontSize.title,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

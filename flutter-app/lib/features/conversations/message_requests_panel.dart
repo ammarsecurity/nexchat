@@ -12,6 +12,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/layout.dart';
 import '../../shared/widgets.dart';
 import 'conversations_list_controller.dart';
+import '../../core/theme/tokens.dart';
 
 /// طلبات الصداقة: واردة (للموافقة) وصادرة (بانتظار الرد).
 class MessageRequestsPanel extends ConsumerStatefulWidget {
@@ -141,13 +142,13 @@ class _MessageRequestsPanelState extends ConsumerState<MessageRequestsPanel> {
           const SizedBox(height: 8),
           Text(
             _tab == 'incoming' ? t('messageRequests.incomingHint') : t('messageRequests.outgoingHint'),
-            style: TextStyle(fontSize: 13, height: 1.45, color: c.textSecondary),
+            style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.45, color: c.textSecondary),
           ),
           const SizedBox(height: 14),
           if (_loading)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 48),
-              child: Center(child: Text(t('common.loading'), style: TextStyle(color: c.textMuted, fontSize: 15))),
+              child: Center(child: Text(t('common.loading'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodyLg))),
             )
           else if (list.isEmpty)
             _Empty(
@@ -207,9 +208,9 @@ class _IntroCard extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t('messageRequests.title'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: c.textPrimary)),
+            Text(t('messageRequests.title'), style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800, color: c.textPrimary)),
             const SizedBox(height: 4),
-            Text(t('messageRequests.intro'), style: TextStyle(fontSize: 13, height: 1.45, color: c.textSecondary)),
+            Text(t('messageRequests.intro'), style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.45, color: c.textSecondary)),
           ]),
         ),
       ]),
@@ -235,7 +236,7 @@ class _Banner extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(LucideIcons.info, size: 18, color: c.primary),
         const SizedBox(width: 10),
-        Expanded(child: Text(text, style: TextStyle(fontSize: 13.5, height: 1.45, color: c.textPrimary))),
+        Expanded(child: Text(text, style: TextStyle(fontSize: AppFontSize.body, height: 1.45, color: c.textPrimary))),
         GestureDetector(
           onTap: onDismiss,
           child: Padding(
@@ -274,7 +275,7 @@ class _SegmentTabs extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
             decoration: BoxDecoration(
               color: active ? c.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(icon, size: 15, color: active ? Colors.white : c.textSecondary),
@@ -284,7 +285,7 @@ class _SegmentTabs extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: active ? Colors.white : c.textSecondary),
+                  style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700, color: active ? Colors.white : c.textSecondary),
                 ),
               ),
               if (count > 0) ...[
@@ -296,11 +297,11 @@ class _SegmentTabs extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: active ? Colors.white.withValues(alpha: 0.22) : c.danger.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text(
                     count > 99 ? '99+' : '$count',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: active ? Colors.white : c.danger),
+                    style: TextStyle(fontSize: AppFontSize.micro, fontWeight: FontWeight.w800, color: active ? Colors.white : c.danger),
                   ),
                 ),
               ],
@@ -314,7 +315,7 @@ class _SegmentTabs extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: c.bgElevated,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: c.border),
       ),
       child: Row(children: [
@@ -345,9 +346,9 @@ class _Empty extends StatelessWidget {
           child: Icon(icon, size: 28, color: c.textMuted),
         ),
         const SizedBox(height: 14),
-        Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+        Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
         const SizedBox(height: 6),
-        Text(subtitle, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, height: 1.5, color: c.textSecondary)),
+        Text(subtitle, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, height: 1.5, color: c.textSecondary)),
       ]),
     );
   }
@@ -392,13 +393,13 @@ class _IncomingCard extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: c.textPrimary)),
+                        style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800, color: c.textPrimary)),
                     if (code != null && code.isNotEmpty)
-                      Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                      Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                     const SizedBox(height: 2),
-                    Text(t('messageRequests.wantsToBeFriend'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.primary)),
+                    Text(t('messageRequests.wantsToBeFriend'), style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.primary)),
                     if (when.isNotEmpty)
-                      Text(when, style: TextStyle(fontSize: 12, color: c.textMuted)),
+                      Text(when, style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
                   ]),
                 ),
               ]),
@@ -471,13 +472,13 @@ class _OutgoingCard extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: c.textPrimary)),
+                        style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w800, color: c.textPrimary)),
                     if (code != null && code.isNotEmpty)
-                      Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                      Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                     const SizedBox(height: 2),
-                    Text(t('messageRequests.waitingStatus'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFFD97706))),
+                    Text(t('messageRequests.waitingStatus'), style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: const Color(0xFFD97706))),
                     if (when.isNotEmpty)
-                      Text(when, style: TextStyle(fontSize: 12, color: c.textMuted)),
+                      Text(when, style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
                   ]),
                 ),
               ]),
@@ -521,10 +522,10 @@ class _ActionBtn extends StatelessWidget {
       opacity: enabled ? 1 : 0.55,
       child: Material(
         color: filled ? color : color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: InkWell(
           onTap: enabled ? onTap : null,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           child: Container(
             height: 44,
             alignment: Alignment.center,
@@ -537,7 +538,7 @@ class _ActionBtn extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: filled ? Colors.white : color),
+                  style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w800, color: filled ? Colors.white : color),
                 ),
               ),
             ]),

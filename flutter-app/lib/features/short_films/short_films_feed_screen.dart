@@ -19,6 +19,8 @@ import 'short_film_engagement.dart';
 import 'short_film_progress.dart';
 import 'short_films_controller.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// views/ShortFilmsFeedView.vue — vertical snap feed; only the current ±1 players are alive.
 class ShortFilmsFeedScreen extends ConsumerStatefulWidget {
@@ -474,7 +476,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
     final chosen = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: DramaWave.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -483,7 +485,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
               width: 40,
               height: 4,
               margin: const EdgeInsets.only(bottom: 14),
-              decoration: BoxDecoration(color: DramaWave.hairline, borderRadius: BorderRadius.circular(99)),
+              decoration: BoxDecoration(color: DramaWave.hairline, borderRadius: BorderRadius.circular(AppRadius.pill)),
             ),
             Text(t('shortFilms.reactions'), style: DramaWave.title(size: 16)),
             const SizedBox(height: 14),
@@ -497,7 +499,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: cur.reaction == e ? DramaWave.goldSoft : DramaWave.elevated,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         border: Border.all(
                           color: cur.reaction == e ? DramaWave.gold : DramaWave.hairline,
                         ),
@@ -566,7 +568,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
       context: context,
       isScrollControlled: true,
       backgroundColor: DramaWave.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
       builder: (ctx) => _EpisodesPickerSheet(
         episodes: episodes,
         currentId: currentId,
@@ -651,7 +653,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: active && !accent ? DramaWave.gold : Colors.white,
-            fontSize: 10,
+            fontSize: AppFontSize.micro,
             fontWeight: FontWeight.w700,
             shadows: _shadow,
           ),
@@ -834,12 +836,12 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                     decoration: BoxDecoration(
                       color: const Color(0xCC0A0809),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       border: Border.all(color: DramaWave.gold.withValues(alpha: 0.45)),
                     ),
                     child: Text(
                       '${_speed}x',
-                      style: const TextStyle(color: DramaWave.gold, fontSize: 12, fontWeight: FontWeight.w800),
+                      style: const TextStyle(color: DramaWave.gold, fontSize: AppFontSize.label, fontWeight: FontWeight.w800),
                     ),
                   ),
                 ),
@@ -854,7 +856,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   color: const Color(0xCC0A0809),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
                   border: Border.all(color: DramaWave.hairline),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -872,10 +874,10 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
             bottom: pad.bottom + 28,
             child: Material(
               color: DramaWave.elevated,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   border: Border.all(color: DramaWave.hairline),
                 ),
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -883,7 +885,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                   Expanded(
                     child: Text(
                       t('shortFilms.nextEpisodeIn', {'n': '$_autoNextSec'}),
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: AppFontSize.body),
                     ),
                   ),
                   TextButton(
@@ -945,7 +947,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
         if (_failed.contains(film.id) && isCurrent)
           Center(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(t('common.error'), style: const TextStyle(color: Colors.white70, fontSize: 15)),
+              Text(t('common.error'), style: const TextStyle(color: Colors.white70, fontSize: AppFontSize.bodyLg)),
               const SizedBox(height: 12),
               TextButton(
                 onPressed: () {
@@ -1084,7 +1086,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                   '${film.viewCount}',
                   style: const TextStyle(
                     color: DramaWave.soft,
-                    fontSize: 11,
+                    fontSize: AppFontSize.caption,
                     fontWeight: FontWeight.w700,
                     height: 1,
                     shadows: _shadow,
@@ -1129,11 +1131,11 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(colors: [DramaWave.gold, DramaWave.goldDeep]),
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: BorderRadius.circular(AppRadius.xs),
                             ),
                             child: Text(
                               t('shortFilms.episodeN').replaceAll('{n}', '${film.episodeNumber ?? (_index + 1)}'),
-                              style: const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.w800),
+                              style: const TextStyle(color: Colors.black, fontSize: AppFontSize.micro, fontWeight: FontWeight.w800),
                             ),
                           ),
                           if (_seriesMode && _films.length > 1) ...[
@@ -1142,7 +1144,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                               '${_index + 1}/${_films.length}',
                               style: const TextStyle(
                                 color: DramaWave.soft,
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 fontWeight: FontWeight.w700,
                                 shadows: _shadow,
                               ),
@@ -1155,12 +1157,12 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: isCurrent ? _openAllEpisodes : null,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                           child: Ink(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                             decoration: BoxDecoration(
                               color: const Color(0xCC0A0809),
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(AppRadius.sm),
                               border: Border.all(color: DramaWave.gold.withValues(alpha: 0.45)),
                             ),
                             child: Row(
@@ -1172,7 +1174,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                                   t('shortFilms.allEpisodes'),
                                   style: const TextStyle(
                                     color: DramaWave.gold,
-                                    fontSize: 13,
+                                    fontSize: AppFontSize.bodySm,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -1197,7 +1199,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: narrow ? 15 : 16,
+                        fontSize: narrow ? AppFontSize.bodyLg : AppFontSize.titleSm,
                         fontWeight: FontWeight.w800,
                         height: 1.3,
                         shadows: _shadowStrong,
@@ -1211,7 +1213,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: narrow ? 12 : 13,
+                          fontSize: narrow ? AppFontSize.label : AppFontSize.bodySm,
                           shadows: _shadow,
                         ),
                       ),
@@ -1227,7 +1229,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                             overflow: _descExpanded && isCurrent ? null : TextOverflow.ellipsis,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.9),
-                              fontSize: narrow ? 12 : 13,
+                              fontSize: narrow ? AppFontSize.label : AppFontSize.bodySm,
                               height: 1.45,
                               shadows: _shadow,
                             ),
@@ -1239,7 +1241,7 @@ class _ShortFilmsFeedScreenState extends ConsumerState<ShortFilmsFeedScreen> wit
                                 t('shortFilms.showMore'),
                                 style: const TextStyle(
                                   color: DramaWave.gold,
-                                  fontSize: 12,
+                                  fontSize: AppFontSize.label,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
@@ -1404,12 +1406,12 @@ class _FilmSeekBarState extends State<_FilmSeekBar> {
               children: [
                 Text(
                   _fmtVideoClock(pos),
-                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, shadows: _shadow),
+                  style: const TextStyle(color: Colors.white, fontSize: AppFontSize.caption, fontWeight: FontWeight.w700, shadows: _shadow),
                 ),
                 const Spacer(),
                 Text(
                   _fmtVideoClock(dur),
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 11, fontWeight: FontWeight.w600, shadows: _shadow),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: AppFontSize.caption, fontWeight: FontWeight.w600, shadows: _shadow),
                 ),
               ],
             ),
@@ -1493,7 +1495,7 @@ class _EpisodesPickerSheet extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: DramaWave.hairline,
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                 ),
               ),
@@ -1506,7 +1508,7 @@ class _EpisodesPickerSheet extends StatelessWidget {
                     margin: const EdgeInsetsDirectional.only(end: 8),
                     decoration: BoxDecoration(
                       color: DramaWave.gold,
-                      borderRadius: BorderRadius.circular(99),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                   ),
                   Expanded(
@@ -1568,11 +1570,11 @@ class _EpisodePickCell extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: Ink(
           decoration: BoxDecoration(
             color: selected ? DramaWave.goldSoft : DramaWave.elevated,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             border: Border.all(
               color: selected ? DramaWave.gold : DramaWave.hairline,
               width: selected ? 1.5 : 1,
@@ -1583,7 +1585,7 @@ class _EpisodePickCell extends StatelessWidget {
               '$number',
               style: TextStyle(
                 color: selected ? DramaWave.gold : DramaWave.ink,
-                fontSize: 16,
+                fontSize: AppFontSize.titleSm,
                 fontWeight: FontWeight.w800,
               ),
             ),

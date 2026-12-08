@@ -8,7 +8,7 @@ abstract final class DiscoverTheme {
   static const redSoft = Color(0x33E11D48);
   static const ink = Color(0xFF1A0A0F);
   static const slate = Color(0xFF64748B);
-  static const cardRadius = 20.0;
+  static const cardRadius = 28.0;
 
   static const heroGradient = LinearGradient(
     begin: Alignment.topCenter,
@@ -43,12 +43,13 @@ abstract final class DiscoverTheme {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
-      Color(0x66000000),
+      Color(0x59000000),
       Color(0x00000000),
       Color(0x00000000),
-      Color(0xE6110510),
+      Color(0x99000000),
+      Color(0xF2000000),
     ],
-    stops: [0, 0.18, 0.48, 1],
+    stops: [0, 0.16, 0.42, 0.68, 1],
   );
 
   static List<BoxShadow> get cardShadow => const [

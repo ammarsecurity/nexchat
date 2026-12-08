@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="نيكس شات — دردشة، مكالمات فيديو، ستوريز، وأفلام قصيرة.">
-  <meta name="theme-color" content="#F8FAFC">
+  <meta name="theme-color" content="#F4F7FE">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
   <meta name="mobile-web-app-capable" content="yes">
@@ -22,7 +22,7 @@
     html, body {
       margin: 0;
       height: 100%;
-      background: #F8FAFC;
+      background: #F4F7FE;
       color: #0F172A;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
@@ -33,33 +33,84 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      background: #F8FAFC;
+      overflow: hidden;
+      background:
+        radial-gradient(60vmax 60vmax at 15% 10%, rgba(14,165,255,.16), transparent 60%),
+        radial-gradient(60vmax 60vmax at 90% 95%, rgba(168,36,255,.14), transparent 60%),
+        #F4F7FE;
       z-index: 9999;
-      transition: opacity .25s ease;
+      transition: opacity .35s ease, transform .35s ease;
     }
-    #nexchat-boot.hidden { opacity: 0; pointer-events: none; }
-    #nexchat-boot .logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+    #nexchat-boot.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    #nexchat-boot .mark-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      animation: nx-float 2.4s ease-in-out infinite;
+    }
+    #nexchat-boot .mark-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0EA5FF, #A824FF);
+      filter: blur(28px);
+      opacity: .35;
+      animation: nx-glow 2.4s ease-in-out infinite;
+    }
+    #nexchat-boot .mark {
+      position: relative;
+      width: 112px;
+      height: 112px;
       object-fit: contain;
     }
-    #nexchat-boot .spin {
-      width: 28px;
-      height: 28px;
-      border: 3px solid #E2E8F0;
-      border-top-color: #0084FF;
-      border-radius: 50%;
-      animation: nexchat-spin .8s linear infinite;
+    #nexchat-boot .word {
+      margin-top: 18px;
+      width: 156px;
+      height: auto;
     }
-    @keyframes nexchat-spin { to { transform: rotate(360deg); } }
+    #nexchat-boot .tagline {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #64748B;
+      letter-spacing: .2px;
+    }
+    #nexchat-boot .bar {
+      position: relative;
+      margin-top: 28px;
+      width: 132px;
+      height: 4px;
+      border-radius: 4px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    #nexchat-boot .bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #0EA5FF, #6C4BFF, #A824FF);
+      animation: nx-bar 1.1s ease-in-out infinite;
+    }
+    @keyframes nx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes nx-glow { 0%, 100% { opacity: .25; transform: scale(.92); } 50% { opacity: .45; transform: scale(1.05); } }
+    @keyframes nx-bar { 0% { left: -40%; } 100% { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #nexchat-boot .mark-wrap, #nexchat-boot .mark-wrap::before { animation: none; }
+      #nexchat-boot .bar::after { animation-duration: 2.4s; }
+    }
   </style>
 </head>
 <body>
   <div id="nexchat-boot" aria-hidden="true">
-    <img class="logo" src="icons/Icon-192.png" alt="NexChat" width="72" height="72">
-    <div class="spin"></div>
+    <div class="mark-wrap"><img class="mark" src="icons/boot-mark.png" alt="NexChat" width="112" height="112"></div>
+    <img class="word" src="icons/boot-word.png" alt="" width="156" height="33">
+    <div class="tagline" dir="rtl">دردشة · مكالمات · ستوريز</div>
+    <div class="bar"></div>
   </div>
   <script>
     (function () {

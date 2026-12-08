@@ -6,6 +6,7 @@ import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import '../discover/discover_theme.dart';
+import '../../core/theme/tokens.dart';
 
 Future<String?> showBioSheet(BuildContext context, {String? initial, Color? accent}) =>
     showAppSheet<String>(context, builder: (_) => BioSheet(initial: initial, accent: accent));
@@ -68,12 +69,12 @@ class _BioSheetState extends State<BioSheet> {
         children: [
           Row(
             children: [
-              Expanded(child: Text(t('settings.editBio'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
+              Expanded(child: Text(t('settings.editBio'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w600))),
               GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context)),
             ],
           ),
           const SizedBox(height: 8),
-          Text(t('settings.bioHint'), style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),
+          Text(t('settings.bioHint'), style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, height: 1.35)),
           const SizedBox(height: 12),
           TextField(
             controller: _ctrl,
@@ -86,14 +87,14 @@ class _BioSheetState extends State<BioSheet> {
               counterText: '$len / $_max',
               filled: true,
               fillColor: c.bgElevated,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.border)),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.border)),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: accent, width: 1.5)),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.border)),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.border)),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: accent, width: 1.5)),
             ),
           ),
           if (_error.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(_error, style: TextStyle(color: c.danger, fontSize: 13)),
+            Text(_error, style: TextStyle(color: c.danger, fontSize: AppFontSize.bodySm)),
           ],
           const SizedBox(height: 12),
           PillButton(

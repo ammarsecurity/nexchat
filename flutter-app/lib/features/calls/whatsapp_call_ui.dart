@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// WhatsApp-like call chrome used by incoming, outgoing, and in-call screens.
 class WaCall {
@@ -16,14 +17,14 @@ class WaCall {
 
   static const nameStyle = TextStyle(
     color: Colors.white,
-    fontSize: 28,
+    fontSize: AppFontSize.displayLg,
     fontWeight: FontWeight.w600,
     height: 1.25,
   );
 
   static TextStyle statusStyle([double opacity = 0.72]) => TextStyle(
         color: Colors.white.withValues(alpha: opacity),
-        fontSize: 16,
+        fontSize: AppFontSize.titleSm,
         fontWeight: FontWeight.w400,
         height: 1.4,
       );
@@ -129,7 +130,7 @@ class CallCircleButton extends StatelessWidget {
     return Column(mainAxisSize: MainAxisSize.min, children: [
       btn,
       const SizedBox(height: 10),
-      Text(label!, style: WaCall.statusStyle(0.85).copyWith(fontSize: 13, fontWeight: FontWeight.w500)),
+      Text(label!, style: WaCall.statusStyle(0.85).copyWith(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w500)),
     ]);
   }
 }
@@ -246,11 +247,11 @@ class WhatsAppCallTopBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600),
+                style: const TextStyle(color: Colors.white, fontSize: AppFontSize.title, fontWeight: FontWeight.w600),
               ),
             if (subtitle != null && subtitle!.isNotEmpty) ...[
               const SizedBox(height: 2),
-              Text(subtitle!, style: WaCall.statusStyle(0.8).copyWith(fontSize: 13)),
+              Text(subtitle!, style: WaCall.statusStyle(0.8).copyWith(fontSize: AppFontSize.bodySm)),
             ],
           ]),
         ),

@@ -12,12 +12,14 @@ import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/network_status.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/report_sheet.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
 import '../conversations/avatar_overrides.dart';
 import '../conversations/conversations_list_controller.dart';
 import '../conversations/open_private.dart';
 import '../settings/avatar_picker_sheet.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/UserProfileView.vue
 class UserProfileScreen extends ConsumerStatefulWidget {
@@ -198,6 +200,40 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
     if (mounted) setState(() => _addingContact = false);
   }
 
+  /// Report / block this user (App Store guideline 1.2).
+  Future<void> _openMoreMenu(String name) async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: context.colors.bgCard,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ListTile(
+              leading: Icon(LucideIcons.flag, color: ctx.colors.danger),
+              title: Text(t('report.report'), style: TextStyle(color: ctx.colors.danger, fontWeight: FontWeight.w600)),
+              onTap: () => Navigator.pop(ctx, 'report'),
+            ),
+            ListTile(
+              leading: Icon(LucideIcons.ban, color: ctx.colors.danger),
+              title: Text(t('report.block'), style: TextStyle(color: ctx.colors.danger, fontWeight: FontWeight.w600)),
+              onTap: () => Navigator.pop(ctx, 'block'),
+            ),
+          ]),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (action == 'report') {
+      await showReportSheet(context, targetUserId: widget.userId, source: 'profile');
+    } else if (action == 'block') {
+      final blocked = await confirmAndBlockUser(context, userId: widget.userId, name: name);
+      if (blocked && mounted) _goBack();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -254,13 +290,16 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: AppFontSize.title,
                     fontWeight: FontWeight.w700,
                     shadows: [Shadow(color: Color(0xE6000000), blurRadius: 2, offset: Offset(0, 1)), Shadow(color: Color(0xBF000000), blurRadius: 10)],
                   ),
                 ),
               ),
-              const SizedBox(width: 44),
+              if (!_isOwn && p != null)
+                GlassIconButton(icon: LucideIcons.ellipsisVertical, onTap: () => _openMoreMenu(p.s('name') ?? '—'), overlay: true)
+              else
+                const SizedBox(width: 44),
             ]),
           ),
         ]),
@@ -330,11 +369,11 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              Text(p.s('name') ?? '—', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: c.textPrimary)),
+              Text(p.s('name') ?? '—', style: TextStyle(fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w700, color: c.textPrimary)),
               const SizedBox(height: 4),
               Text(
                 '$genderLabel · ${p.b('isOnline') ? t('profile.online') : t('profile.offline')}',
-                style: TextStyle(fontSize: 14, color: c.textSecondary),
+                style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary),
               ),
               const SizedBox(height: 10),
               Wrap(spacing: 16, runSpacing: 6, alignment: WrapAlignment.center, children: [
@@ -391,12 +430,12 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                           decoration: BoxDecoration(
                             color: c.success.withValues(alpha: 0.12),
                             border: Border.all(color: c.success.withValues(alpha: 0.3)),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
                             Icon(LucideIcons.check, size: 16, color: c.success),
                             const SizedBox(width: 6),
-                            Text(t('profile.addedToContacts'), style: TextStyle(color: c.success, fontWeight: FontWeight.w600, fontSize: 13)),
+                            Text(t('profile.addedToContacts'), style: TextStyle(color: c.success, fontWeight: FontWeight.w600, fontSize: AppFontSize.bodySm)),
                           ]),
                         ),
                       ),
@@ -432,7 +471,7 @@ class _MetaItem extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(icon, size: 15, color: c.textMuted),
       const SizedBox(width: 4),
-      Text(text, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+      Text(text, textDirection: TextDirection.ltr, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
     ]);
   }
 }
@@ -444,7 +483,7 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
-        child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.colors.textMuted)),
+        child: Text(text, style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: context.colors.textMuted)),
       );
 }
 
@@ -475,7 +514,7 @@ class _InfoCard extends StatelessWidget {
                 textDirection: ltr ? TextDirection.ltr : null,
                 textAlign: TextAlign.start,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: AppFontSize.bodyLg,
                   fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
                   letterSpacing: muted ? 0 : 0.5,
                   color: muted ? c.textMuted : c.textPrimary,
@@ -487,9 +526,9 @@ class _InfoCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(AppRadius.sm)),
                 child: copied
-                    ? Text(t('common.copiedShort'), style: TextStyle(fontSize: 11, color: c.success, fontWeight: FontWeight.w600))
+                    ? Text(t('common.copiedShort'), style: TextStyle(fontSize: AppFontSize.caption, color: c.success, fontWeight: FontWeight.w600))
                     : Icon(LucideIcons.copy, size: 18, color: c.primary),
               ),
           ]),
@@ -512,7 +551,7 @@ class _Shimmer extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.colors.bgElevated,
           shape: circle ? BoxShape.circle : BoxShape.rectangle,
-          borderRadius: circle ? null : BorderRadius.circular(8),
+          borderRadius: circle ? null : BorderRadius.circular(AppRadius.xs),
         ),
       );
 }
@@ -590,12 +629,12 @@ class _ChatGateSheetState extends ConsumerState<_ChatGateSheet> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t('profile.chatGateMessage'), textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.5, color: c.textPrimary)),
+        Text(t('profile.chatGateMessage'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodyLg, height: 1.5, color: c.textPrimary)),
         const SizedBox(height: 16),
         if (_error.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(_error, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.danger)),
+            child: Text(_error, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.danger)),
           ),
         PillButton(label: _busy ? t('common.loading') : t('profile.chatGateAddAndChat'), onPressed: _busy ? null : _addAndChat),
         const SizedBox(height: 10),
@@ -603,7 +642,7 @@ class _ChatGateSheetState extends ConsumerState<_ChatGateSheet> {
         const SizedBox(height: 10),
         TextButton(
           onPressed: _busy ? null : () => Navigator.pop(context),
-          child: Text(t('common.cancel'), style: TextStyle(color: c.textSecondary, fontSize: 15, fontWeight: FontWeight.w600)),
+          child: Text(t('common.cancel'), style: TextStyle(color: c.textSecondary, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600)),
         ),
       ]),
     );

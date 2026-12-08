@@ -12,7 +12,6 @@ import '../features/auth/complete_profile_screen.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_otp_screen.dart';
-import '../features/auth/register_screen.dart';
 import '../features/calls/calls_screen.dart';
 import '../features/calls/video_call_screen.dart';
 import '../features/chat/chat_screen.dart';
@@ -194,7 +193,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/', (_) => const SplashScreen(), swipeBack: false),
       page('/onboarding', (_) => const OnboardingScreen(), swipeBack: false),
       page('/login', (s) => LoginScreen(invite: s.uri.queryParameters['invite']), swipeBack: false),
-      page('/register', (s) => RegisterScreen(invite: s.uri.queryParameters['invite']), swipeBack: false),
+      // Sign-up lives in the unified phone-first screen; old links keep working.
+      page('/register', (s) => LoginScreen(invite: s.uri.queryParameters['invite']), swipeBack: false),
       page(
         '/register/otp',
         (s) {

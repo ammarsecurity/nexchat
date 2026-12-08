@@ -855,7 +855,7 @@ class StoryEditorState extends State<StoryEditor> {
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
             decoration: BoxDecoration(
               color: active ? c.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               boxShadow: active ? const [BoxShadow(color: Color(0x402563EB), blurRadius: 8, offset: Offset(0, 2))] : null,
             ),
             alignment: Alignment.center,
@@ -867,7 +867,7 @@ class StoryEditorState extends State<StoryEditor> {
 
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: c.bgElevated, border: Border.all(color: c.border), borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: c.bgElevated, border: Border.all(color: c.border), borderRadius: BorderRadius.circular(AppRadius.pill)),
       child: Row(children: [
         tab('text', t('stories.toolText'), _onTextTool),
         const SizedBox(width: 6),
@@ -953,9 +953,9 @@ class StoryEditorState extends State<StoryEditor> {
             Expanded(child: _label(c, t('stories.textsLabel'))),
             Material(
               color: canAdd ? c.primarySoft : c.bgCard,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               child: InkWell(
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
                 onTap: canAdd ? () => _addText() : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -999,7 +999,7 @@ class StoryEditorState extends State<StoryEditor> {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: active ? c.primary : c.bgCard,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                       border: Border.all(color: active ? c.primary : c.border),
                     ),
                     child: Text(
@@ -1050,9 +1050,9 @@ class StoryEditorState extends State<StoryEditor> {
                 fillColor: c.bgCard,
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.primary, width: 1.5)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm), borderSide: BorderSide(color: c.border)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm), borderSide: BorderSide(color: c.border)),
+                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm), borderSide: BorderSide(color: c.primary, width: 1.5)),
               ),
             ),
             const SizedBox(height: 12),
@@ -1094,9 +1094,9 @@ class StoryEditorState extends State<StoryEditor> {
               for (final em in _stickers)
                 Material(
                   color: c.bgCard,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: c.border)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm), side: BorderSide(color: c.border)),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     onTap: () => _addSticker(em),
                     child: Center(child: Text(em, style: const TextStyle(fontSize: 24, height: 1))),
                   ),
@@ -1129,7 +1129,7 @@ class StoryEditorState extends State<StoryEditor> {
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         color: _filterId == id ? c.primary.withValues(alpha: 0.14) : c.bgCard,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                         border: Border.all(color: _filterId == id ? c.primary : c.border),
                       ),
                       child: Text(t(key),
@@ -1162,10 +1162,10 @@ class StoryEditorState extends State<StoryEditor> {
                       width: 40,
                       height: 40,
                       foregroundDecoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                         border: Border.all(color: widget.backgroundColor == bg ? c.primary : c.border, width: 2),
                       ),
-                      decoration: storyBackgroundDecoration(bg, radius: BorderRadius.circular(10)),
+                      decoration: storyBackgroundDecoration(bg, radius: BorderRadius.circular(AppRadius.sm)),
                     ),
                   ),
                 ),
@@ -1208,7 +1208,7 @@ class _DashedRect extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.9)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
-    final path = Path()..addRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(8)));
+    final path = Path()..addRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(AppRadius.xs)));
     for (final m in path.computeMetrics()) {
       var d = 0.0;
       while (d < m.length) {

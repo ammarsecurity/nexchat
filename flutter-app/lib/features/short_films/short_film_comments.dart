@@ -6,6 +6,8 @@ import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../shared/widgets.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 class FilmComment {
   const FilmComment({
@@ -72,7 +74,7 @@ Future<int?> openShortFilmCommentsSheet(BuildContext context, {required String f
     isScrollControlled: true,
     useRootNavigator: true,
     backgroundColor: DramaWave.surface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
     builder: (_) => _CommentsSheet(filmId: filmId, initialCount: initialCount),
   );
 }
@@ -247,7 +249,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
       child: DecoratedBox(
         decoration: const BoxDecoration(
           color: DramaWave.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
         ),
         child: Padding(
           padding: EdgeInsets.only(bottom: bottom),
@@ -259,7 +261,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: DramaWave.hairline,
-                  borderRadius: BorderRadius.circular(99),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
               ),
               Padding(
@@ -272,12 +274,12 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: DramaWave.goldSoft,
-                        borderRadius: BorderRadius.circular(99),
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                         border: Border.all(color: DramaWave.gold.withValues(alpha: 0.4)),
                       ),
                       child: Text(
                         '$_total',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: DramaWave.gold),
+                        style: const TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w800, color: DramaWave.gold),
                       ),
                     ),
                     const Spacer(),
@@ -313,7 +315,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   color: DramaWave.elevated,
-                                  borderRadius: BorderRadius.circular(14),
+                                  borderRadius: BorderRadius.circular(AppRadius.md),
                                   border: Border.all(color: DramaWave.hairline),
                                 ),
                                 child: Row(
@@ -337,7 +339,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                                               ),
                                               InkWell(
                                                 onTap: () => _openMenu(row),
-                                                borderRadius: BorderRadius.circular(8),
+                                                borderRadius: BorderRadius.circular(AppRadius.xs),
                                                 child: const Padding(
                                                   padding: EdgeInsets.all(4),
                                                   child: Icon(LucideIcons.ellipsis, size: 16, color: DramaWave.muted),
@@ -375,7 +377,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                         maxLength: 300,
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => _send(),
-                        style: const TextStyle(color: DramaWave.ink, fontSize: 15),
+                        style: const TextStyle(color: DramaWave.ink, fontSize: AppFontSize.bodyLg),
                         cursorColor: DramaWave.gold,
                         decoration: InputDecoration(
                           counterText: '',
@@ -385,15 +387,15 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                           fillColor: DramaWave.elevated,
                           contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                             borderSide: const BorderSide(color: DramaWave.hairline),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                             borderSide: const BorderSide(color: DramaWave.hairline),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                             borderSide: const BorderSide(color: DramaWave.gold),
                           ),
                         ),
@@ -403,14 +405,14 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                     Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         onTap: _sending ? null : _send,
                         child: Ink(
                           width: 46,
                           height: 46,
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(colors: [DramaWave.gold, DramaWave.goldDeep]),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             boxShadow: [
                               BoxShadow(
                                 color: DramaWave.gold.withValues(alpha: 0.3),

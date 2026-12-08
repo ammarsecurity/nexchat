@@ -10,6 +10,7 @@ import '../../core/network/hubs.dart';
 import 'call_state.dart';
 import 'video_call_screen.dart';
 import 'whatsapp_call_ui.dart';
+import '../../core/theme/tokens.dart';
 
 /// WhatsApp-style green “tap to return to call” bar inside the chat.
 class ActiveCallBar extends ConsumerStatefulWidget {
@@ -90,7 +91,7 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 14,
+                      fontSize: AppFontSize.body,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -99,7 +100,7 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar> {
                   formatCallTime(_elapsed),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     fontWeight: FontWeight.w600,
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),

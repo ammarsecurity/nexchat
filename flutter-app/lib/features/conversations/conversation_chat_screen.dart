@@ -39,6 +39,7 @@ import 'conversation_refresh.dart';
 import 'message_contract.dart';
 import 'message_copy_action.dart';
 import 'message_outbox.dart';
+import '../../core/theme/tokens.dart';
 
 const reactionEmojis = ['❤️', '👍', '😂', '😮', '😢', '🙏'];
 
@@ -942,12 +943,12 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
           child: Column(children: [
-            Text(t('conversationChat.viewOnce'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ctx.colors.textPrimary)),
+            Text(t('conversationChat.viewOnce'), style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: ctx.colors.textPrimary)),
             const SizedBox(height: 6),
             Text(
               t('conversationChat.viewOnceHint'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: ctx.colors.textSecondary, height: 1.35),
+              style: TextStyle(fontSize: AppFontSize.bodySm, color: ctx.colors.textSecondary, height: 1.35),
             ),
           ]),
         ),
@@ -1727,7 +1728,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                   color: Colors.transparent,
                   child: InkWell(
                     onTap: _openPartner,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                       child: Row(children: [
@@ -1763,7 +1764,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: AppFontSize.titleSm,
                                       fontWeight: FontWeight.w700,
                                       color: c.textPrimary,
                                       height: 1.2,
@@ -1779,17 +1780,17 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                               if (partnerTyping)
                                 Text(
                                   t('conversationChat.typing'),
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.primary),
+                                  style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.primary),
                                 )
                               else if (isOfficial)
-                                Text(t('conversations.officialSubtitle'), style: TextStyle(fontSize: 12, color: c.textMuted))
+                                Text(t('conversations.officialSubtitle'), style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted))
                               else if (isGroup)
-                                Text(t('groups.members'), style: TextStyle(fontSize: 12, color: c.textMuted))
+                                Text(t('groups.members'), style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted))
                               else
                                 Text(
                                   online ? t('profile.online') : t('profile.offline'),
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.label,
                                     fontWeight: FontWeight.w500,
                                     color: online ? c.success : c.textMuted,
                                   ),
@@ -1830,7 +1831,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                       4 => t('conversations.disappear1w'),
                       _ => t('conversations.disappearTitle'),
                     },
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.primary),
+                    style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.primary),
                   ),
                 ),
               ]),
@@ -1861,7 +1862,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                         _ChatDateChip(label: formatChatDayLabel(iraqNow())),
                         const _ChatEncryptionBanner(),
                         const SizedBox(height: 24),
-                        Center(child: Text(t('conversationChat.empty'), style: TextStyle(color: c.textMuted, fontSize: 13))),
+                        Center(child: Text(t('conversationChat.empty'), style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodySm))),
                       ],
                     );
                   }
@@ -1880,7 +1881,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                             return Padding(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               child: Center(
-                                child: Text(t('conversationChat.loadingOlder'), style: TextStyle(fontSize: 12, color: c.textMuted)),
+                                child: Text(t('conversationChat.loadingOlder'), style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
                               ),
                             );
                           }
@@ -1928,10 +1929,10 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                             child: Material(
                               color: c.bgElevated,
                               elevation: 3,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
                               child: InkWell(
                                 onTap: _jumpToLatest,
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(AppRadius.lg),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                   child: Row(
@@ -1943,7 +1944,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                                         _unreadWhileAway > 0
                                             ? '${t('conversationChat.newMessages')} ($_unreadWhileAway)'
                                             : t('conversationChat.newMessages'),
-                                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                                        style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textPrimary),
                                       ),
                                     ],
                                   ),
@@ -1989,7 +1990,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
             bottom: 28 + pad.bottom,
             child: Material(
               color: const Color(0xE6111B21),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Text(
@@ -1997,7 +1998,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                       ? t('conversationChat.userBusy')
                       : t('conversationChat.callDeclined', {'name': partner?.s('name') ?? '…'}),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500),
+                  style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body, fontWeight: FontWeight.w500),
                 ),
               ),
             ),
@@ -2023,7 +2024,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
           Expanded(
             child: Text(
               t('conversations.officialReadOnly'),
-              style: TextStyle(fontSize: 13, height: 1.4, color: c.textSecondary, fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.4, color: c.textSecondary, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -2049,16 +2050,16 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
             decoration: BoxDecoration(
               gradient: const LinearGradient(colors: [Color(0x266C63FF), Color(0x0F6C63FF)]),
               border: Border.all(color: const Color(0x406C63FF)),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Row(children: [
               Icon(LucideIcons.reply, size: 16, color: c.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_replyingTo!.str('senderName'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.primary)),
+                  Text(_replyingTo!.str('senderName'), style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w700, color: c.primary)),
                   Text(_replyingTo!.str('content'),
-                      maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                 ]),
               ),
               IconButton(onPressed: () => setState(() => _replyingTo = null), icon: Icon(LucideIcons.x, size: 18, color: c.textMuted)),
@@ -2073,7 +2074,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
               child: Row(children: [
                 SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: c.primary)),
                 const SizedBox(width: 8),
-                Text(t('conversationChat.uploadingVoice'), style: TextStyle(fontSize: 12, color: c.textSecondary)),
+                Text(t('conversationChat.uploadingVoice'), style: TextStyle(fontSize: AppFontSize.label, color: c.textSecondary)),
               ]),
             ),
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -2094,7 +2095,7 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                 maxLength: 5000,
                 onChanged: _onTextChanged,
                 textInputAction: TextInputAction.newline,
-                style: TextStyle(color: c.textPrimary, fontSize: 16),
+                style: TextStyle(color: c.textPrimary, fontSize: AppFontSize.titleSm),
                 decoration: InputDecoration(
                   counterText: '',
                   hintText: t('conversationChat.messagePlaceholder'),
@@ -2102,9 +2103,9 @@ class _ConversationChatScreenState extends ConsumerState<ConversationChatScreen>
                   filled: true,
                   fillColor: c.bgElevated,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: c.border)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: c.border)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: c.primary)),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: BorderSide(color: c.border)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: BorderSide(color: c.border)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: BorderSide(color: c.primary)),
                 ),
               ),
             ),
@@ -2185,7 +2186,7 @@ class _RecordingBarState extends State<RecordingBar> with SingleTickerProviderSt
       constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 8, 6),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         gradient: LinearGradient(colors: [red.withValues(alpha: 0.1), c.bgElevated, c.bgElevated], stops: const [0, 0.42, 1]),
         border: Border.all(color: red.withValues(alpha: 0.22)),
       ),
@@ -2212,9 +2213,9 @@ class _RecordingBarState extends State<RecordingBar> with SingleTickerProviderSt
                 child: Text(t('conversationChat.recordingVoice'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary)),
+                    style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textPrimary)),
               ),
-              Text(time, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: red, letterSpacing: 0.5)),
+              Text(time, style: const TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w700, color: red, letterSpacing: 0.5)),
             ]),
             const SizedBox(height: 6),
             SizedBox(
@@ -2228,7 +2229,7 @@ class _RecordingBarState extends State<RecordingBar> with SingleTickerProviderSt
                       width: 3,
                       height: heights[i] * (0.35 + 0.65 * ((_anim.value + i * 0.065) % 1)),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(3),
+                        borderRadius: BorderRadius.circular(AppRadius.xxs),
                         gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFFF87171), c.primary]),
                       ),
                     ),
@@ -2277,7 +2278,7 @@ class _TypingBubbleState extends State<TypingBubble> with SingleTickerProviderSt
       child: Container(
         margin: const EdgeInsets.only(top: 4),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(color: c.msgTheirsBg, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: c.msgTheirsBg, borderRadius: BorderRadius.circular(AppRadius.md)),
         child: AnimatedBuilder(
           animation: _anim,
           builder: (_, _) => Row(mainAxisSize: MainAxisSize.min, children: [
@@ -2309,11 +2310,11 @@ class _HeaderAction extends StatelessWidget {
     final c = context.colors;
     return Material(
       color: danger ? c.danger.withValues(alpha: 0.1) : c.bgCard,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       shadowColor: c.shadow,
       elevation: 1,
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         onTap: onTap,
         child: SizedBox(
           width: 44,
@@ -2437,7 +2438,7 @@ class MessageItem extends StatelessWidget {
 
     Widget body;
     if (deleted) {
-      body = Text(t('conversationChat.messageDeleted'), style: TextStyle(fontStyle: FontStyle.italic, color: fg.withValues(alpha: 0.7), fontSize: 14));
+      body = Text(t('conversationChat.messageDeleted'), style: TextStyle(fontStyle: FontStyle.italic, color: fg.withValues(alpha: 0.7), fontSize: AppFontSize.body));
     } else if (type == 'call') {
       return _CallHistoryRow(msg: msg, mine: mine, me: me);
     } else if (storyShare != null) {
@@ -2469,7 +2470,7 @@ class MessageItem extends StatelessWidget {
       body = GestureDetector(
         onTap: () => showImageViewer(context, [content]),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 240, maxHeight: 320),
             child: Image(image: mediaImage(content, cacheWidth: bubbleImageCacheWidth), fit: BoxFit.cover),
@@ -2494,7 +2495,7 @@ class MessageItem extends StatelessWidget {
       final urls = extractChatUrls(content);
       final text = LinkifiedText(
         content,
-        style: TextStyle(color: fg, fontSize: 15, height: 1.5),
+        style: TextStyle(color: fg, fontSize: AppFontSize.bodyLg, height: 1.5),
         linkColor: mine ? Colors.white : c.primary,
       );
       body = urls.isEmpty
@@ -2520,8 +2521,8 @@ class MessageItem extends StatelessWidget {
           color: mine ? null : c.msgTheirsBg,
           gradient: mine ? AppColors.msgMineGradient : null,
           borderRadius: BorderRadiusDirectional.only(
-            topStart: const Radius.circular(16),
-            topEnd: const Radius.circular(16),
+            topStart: const Radius.circular(AppRadius.md),
+            topEnd: const Radius.circular(AppRadius.md),
             bottomStart: Radius.circular(mine ? 16 : 4),
             bottomEnd: Radius.circular(mine ? 4 : 16),
           ),
@@ -2536,7 +2537,7 @@ class MessageItem extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: mine ? Colors.white.withValues(alpha: 0.15) : const Color(0x1A6C63FF),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.xs),
                   border: BorderDirectional(start: BorderSide(color: mine ? Colors.white70 : c.primary, width: 3)),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2545,11 +2546,11 @@ class MessageItem extends StatelessWidget {
                   Flexible(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(msg.s('replyToSenderName') ?? '—',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: mine ? Colors.white : c.primary)),
+                          style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w700, color: mine ? Colors.white : c.primary)),
                       Text(replyPreviewText(msg.s('replyToContent'), msg.s('replyToType')),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12, color: mine ? Colors.white.withValues(alpha: 0.9) : c.textSecondary)),
+                          style: TextStyle(fontSize: AppFontSize.label, color: mine ? Colors.white.withValues(alpha: 0.9) : c.textSecondary)),
                     ]),
                   ),
                 ]),
@@ -2575,7 +2576,7 @@ class MessageItem extends StatelessWidget {
             child: Row(children: [
               Icon(LucideIcons.rotateCcw, size: 12, color: c.danger),
               const SizedBox(width: 2),
-              Text(t('conversationChat.retry'), style: TextStyle(fontSize: 12, color: c.danger)),
+              Text(t('conversationChat.retry'), style: TextStyle(fontSize: AppFontSize.label, color: c.danger)),
             ]),
           ),
         ]);
@@ -2601,14 +2602,14 @@ class MessageItem extends StatelessWidget {
                     UserAvatar(url: msg.s('senderAvatar') ?? sender?.s('avatar'), name: msg.s('senderName') ?? sender?.s('name') ?? '?', size: 22),
                     const SizedBox(width: 8),
                     Text(msg.s('senderName') ?? sender?.s('name') ?? '—',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.primary)),
+                        style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.primary)),
                   ]),
                 ),
               ),
             bubble,
             const SizedBox(height: 4),
             Row(mainAxisSize: MainAxisSize.min, children: [
-              if (sentAt != null) Text(formatTime12(sentAt), style: TextStyle(fontSize: 12, color: c.textMuted)),
+              if (sentAt != null) Text(formatTime12(sentAt), style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
               if (statusIcon != null) ...[const SizedBox(width: 6), statusIcon],
               if (!deleted && onMenu != null)
                 GestureDetector(
@@ -2630,14 +2631,14 @@ class MessageItem extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: myReaction == r.s('emoji') ? const Color(0x266C63FF) : c.bgElevated,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                           border: Border.all(color: myReaction == r.s('emoji') ? c.primary : c.border),
                         ),
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Text(r.str('emoji'), style: const TextStyle(fontSize: 13)),
+                          Text(r.str('emoji'), style: const TextStyle(fontSize: AppFontSize.bodySm)),
                           if (r.i('count') > 1) ...[
                             const SizedBox(width: 2),
-                            Text('${r.i('count')}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textSecondary)),
+                            Text('${r.i('count')}', style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.textSecondary)),
                           ],
                         ]),
                       ),
@@ -2695,13 +2696,13 @@ class _ChatAttachSheet extends StatelessWidget {
           Text(
             t('conversationChat.attachSheetTitle'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: c.textPrimary),
+            style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w800, color: c.textPrimary),
           ),
           const SizedBox(height: 4),
           Text(
             t('conversationChat.attachSheetSubtitle'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: c.textMuted, height: 1.35),
+            style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w500, color: c.textMuted, height: 1.35),
           ),
           const SizedBox(height: 20),
           GridView.builder(
@@ -2742,7 +2743,7 @@ class _AttachTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: data.onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -2777,7 +2778,7 @@ class _AttachTile extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: AppFontSize.label,
                 fontWeight: FontWeight.w600,
                 color: c.textPrimary,
                 height: 1.2,
@@ -2808,14 +2809,14 @@ class _LocationBubble extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: _openMaps,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: SizedBox(
           width: 248,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.sm)),
                 child: SizedBox(
                   height: 140,
                   child: IgnorePointer(
@@ -2867,12 +2868,12 @@ class _LocationBubble extends StatelessWidget {
                       location.displayName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w700, height: 1.25),
+                      style: TextStyle(color: fg, fontSize: AppFontSize.body, fontWeight: FontWeight.w700, height: 1.25),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       t('conversationChat.openInMaps'),
-                      style: TextStyle(color: fg.withValues(alpha: 0.75), fontSize: 12, fontWeight: FontWeight.w500),
+                      style: TextStyle(color: fg.withValues(alpha: 0.75), fontSize: AppFontSize.label, fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
@@ -2923,7 +2924,7 @@ class _FileBubble extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: _open,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: Container(
           width: 248,
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -2934,7 +2935,7 @@ class _FileBubble extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   color: _accent.withValues(alpha: mine ? 0.22 : 0.14),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 alignment: Alignment.center,
                 child: Icon(_icon, size: 24, color: mine ? Colors.white : _accent),
@@ -2948,7 +2949,7 @@ class _FileBubble extends StatelessWidget {
                       file.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w700, height: 1.25),
+                      style: TextStyle(color: fg, fontSize: AppFontSize.body, fontWeight: FontWeight.w700, height: 1.25),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -2956,7 +2957,7 @@ class _FileBubble extends StatelessWidget {
                         if (file.ext.isNotEmpty) file.ext.toUpperCase(),
                         if (sizeLabel.isNotEmpty) sizeLabel,
                       ].join(' · '),
-                      style: TextStyle(color: fg.withValues(alpha: 0.72), fontSize: 12, fontWeight: FontWeight.w500),
+                      style: TextStyle(color: fg.withValues(alpha: 0.72), fontSize: AppFontSize.label, fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
@@ -3008,7 +3009,7 @@ class _ViewOncePlaceholder extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         decoration: BoxDecoration(
           color: Colors.black.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -3032,10 +3033,10 @@ class _ViewOncePlaceholder extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fg)),
+                  Text(title, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w700, color: fg)),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
-                    Text(subtitle, style: TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.75))),
+                    Text(subtitle, style: TextStyle(fontSize: AppFontSize.label, color: fg.withValues(alpha: 0.75))),
                   ],
                 ],
               ),
@@ -3058,7 +3059,7 @@ class _StoryShareBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final thumb = ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppRadius.sm),
       child: SizedBox(
         width: 72,
         height: 96,
@@ -3073,7 +3074,7 @@ class _StoryShareBubble extends StatelessWidget {
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600, height: 1.25),
+                      style: const TextStyle(color: Colors.white, fontSize: AppFontSize.caption, fontWeight: FontWeight.w600, height: 1.25),
                     ),
                   ),
                 ),
@@ -3099,7 +3100,7 @@ class _StoryShareBubble extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 260),
           child: Row(
@@ -3114,14 +3115,14 @@ class _StoryShareBubble extends StatelessWidget {
                   children: [
                     Text(
                       t('share.storyShareOf', {'name': share.name}),
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fg),
+                      style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w800, color: fg),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       t('share.storyShareHint'),
-                      style: TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.75)),
+                      style: TextStyle(fontSize: AppFontSize.label, color: fg.withValues(alpha: 0.75)),
                     ),
                   ],
                 ),
@@ -3144,7 +3145,7 @@ class _StoryReplyBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final thumb = ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppRadius.sm),
       child: SizedBox(
         width: 72,
         height: 96,
@@ -3159,7 +3160,7 @@ class _StoryReplyBubble extends StatelessWidget {
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600, height: 1.25),
+                      style: const TextStyle(color: Colors.white, fontSize: AppFontSize.caption, fontWeight: FontWeight.w600, height: 1.25),
                     ),
                   ),
                 ),
@@ -3200,12 +3201,12 @@ class _StoryReplyBubble extends StatelessWidget {
               children: [
                 Text(
                   t('stories.storyReplyPreview'),
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: fg.withValues(alpha: 0.75)),
+                  style: TextStyle(fontSize: AppFontSize.caption, fontWeight: FontWeight.w700, color: fg.withValues(alpha: 0.75)),
                 ),
                 const SizedBox(height: 4),
                 LinkifiedText(
                   text,
-                  style: TextStyle(color: fg, fontSize: 15, height: 1.45),
+                  style: TextStyle(color: fg, fontSize: AppFontSize.bodyLg, height: 1.45),
                   linkColor: mine ? Colors.white : context.colors.primary,
                 ),
               ],
@@ -3296,7 +3297,7 @@ class _CallHistoryRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.bodySm,
                             fontWeight: FontWeight.w700,
                             height: 1.25,
                             color: c.textPrimary,
@@ -3308,7 +3309,7 @@ class _CallHistoryRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: AppFontSize.caption,
                             fontWeight: FontWeight.w500,
                             height: 1.3,
                             color: c.textMuted,
@@ -3343,13 +3344,13 @@ class _ChatDateChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           decoration: BoxDecoration(
             color: c.bgCard,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(color: c.border),
             boxShadow: [BoxShadow(color: c.shadow, blurRadius: 6, offset: const Offset(0, 2))],
           ),
           child: Text(
             label,
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textSecondary, height: 1.2),
+            style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.textSecondary, height: 1.2),
           ),
         ),
       ),
@@ -3396,13 +3397,13 @@ class _ChatEncryptionBanner extends StatelessWidget {
             Text(
               t('conversationChat.encryptionSheetTitle'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: c.textPrimary, height: 1.35),
+              style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w800, color: c.textPrimary, height: 1.35),
             ),
             const SizedBox(height: 10),
             Text(
               t('conversationChat.encryptionSheetBody'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13.5, color: c.textSecondary, height: 1.55, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary, height: 1.55, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 18),
             Container(
@@ -3477,7 +3478,7 @@ class _ChatEncryptionBanner extends StatelessWidget {
                 Expanded(
                   child: Text.rich(
                     TextSpan(
-                      style: TextStyle(fontSize: 12.5, height: 1.45, color: fg, fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.45, color: fg, fontWeight: FontWeight.w500),
                       children: [
                         TextSpan(text: '${t('conversationChat.encryptionBanner')} '),
                         TextSpan(
@@ -3515,7 +3516,7 @@ class _EncryptionFeature extends StatelessWidget {
             height: 36,
             decoration: BoxDecoration(
               color: c.primarySoft,
-              borderRadius: BorderRadius.circular(11),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             alignment: Alignment.center,
             child: Icon(icon, size: 17, color: c.primary),
@@ -3524,7 +3525,7 @@ class _EncryptionFeature extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: c.textPrimary, height: 1.3),
+              style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w600, color: c.textPrimary, height: 1.3),
             ),
           ),
         ],

@@ -29,6 +29,7 @@ import 'avatar_picker_sheet.dart';
 import 'bio_sheet.dart';
 import 'birth_date_sheet.dart';
 import 'profile_photos_sheet.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/SettingsView.vue — profile & preferences, aligned with app chrome.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -229,12 +230,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         for (final k in ['deleteAccountList1', 'deleteAccountList2', 'deleteAccountList3'])
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 12, bottom: 4),
-            child: Text('•  ${t('settings.$k')}', style: TextStyle(color: c.textMuted, fontSize: 13)),
+            child: Text('•  ${t('settings.$k')}', style: TextStyle(color: c.textMuted, fontSize: AppFontSize.bodySm)),
           ),
         const SizedBox(height: 12),
         Center(
           child: Text(t('settings.deleteAccountConfirm'),
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: c.danger)),
+              textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w600, color: c.danger)),
         ),
         const SizedBox(height: 16),
         _dialogActions(ctx, confirm: t('settings.yesDelete'), onConfirm: () => Navigator.pop(ctx, true)),
@@ -277,12 +278,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Widget _dialogTitle(String s) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Text(s, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        child: Text(s, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700)),
       );
 
   Widget _dialogText(String s) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Text(s, style: TextStyle(fontSize: 14, height: 1.5, color: context.colors.textSecondary)),
+        child: Text(s, style: TextStyle(fontSize: AppFontSize.body, height: 1.5, color: context.colors.textSecondary)),
       );
 
   Widget _dialogActions(BuildContext ctx, {required String confirm, required VoidCallback? onConfirm, bool busy = false}) =>
@@ -336,144 +337,163 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         : (bio.length > 56 ? '${bio.substring(0, 56)}…' : bio);
     final featuredAccent = light ? const Color(0xFFFF7300) : const Color(0xFFFFD700);
 
+    // iOS-style tinted icon squares.
+    const blue = Color(0xFF3B82F6);
+    const green = Color(0xFF22C55E);
+    const red = Color(0xFFEF4444);
+    const orange = Color(0xFFF97316);
+    const purple = Color(0xFF8B5CF6);
+    const pink = Color(0xFFEC4899);
+    const teal = Color(0xFF14B8A6);
+    const indigo = Color(0xFF6366F1);
+    const slate = Color(0xFF64748B);
+
+    Future<void> editPhotos() async {
+      final saved = await showProfilePhotosSheet(context);
+      if (saved && mounted) await _loadProfile();
+    }
+
     return Stack(children: [
       ModernPage(
         title: t('settings.title'),
         showBack: false,
         padding: EdgeInsets.fromLTRB(16, 0, 16, tabScrollPadding(context, extra: 20)),
         body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          // —— Profile hero ——
-          _Surface(
-            padding: EdgeInsets.zero,
-            child: Column(children: [
-              SizedBox(
-                height: 132,
-                child: Stack(fit: StackFit.expand, children: [
-                  ColoredBox(color: c.bgSecondary),
-                  if (!_coverError && coverUrl != null && isImageAvatar(coverUrl))
-                    CachedNetworkImage(
-                      imageUrl: Api.absoluteUrl(coverUrl)!,
-                      fit: BoxFit.cover,
-                      errorWidget: (_, _, _) => Image.asset('assets/images/cover.jpg', fit: BoxFit.cover),
-                    )
-                  else
-                    Image.asset('assets/images/cover.jpg', fit: BoxFit.cover),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          c.bgPrimary.withValues(alpha: 0.05),
-                          c.bgPrimary.withValues(alpha: 0.55),
-                        ],
-                      ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    end: 12,
-                    bottom: 12,
-                    child: Material(
-                      color: Colors.black.withValues(alpha: 0.48),
-                      borderRadius: BorderRadius.circular(999),
-                      child: InkWell(
-                        onTap: _uploadCover,
-                        borderRadius: BorderRadius.circular(999),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(LucideIcons.image, size: 15, color: Colors.white),
-                            const SizedBox(width: 6),
-                            Text(t('settings.changeCover'),
-                                style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
-                          ]),
+          // —— Profile header: cover, centred avatar, name ——
+          SizedBox(
+            height: 150 + 56,
+            child: Stack(clipBehavior: Clip.none, children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: 150,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
+                  child: Stack(fit: StackFit.expand, children: [
+                    ColoredBox(color: c.bgSecondary),
+                    if (!_coverError && coverUrl != null && isImageAvatar(coverUrl))
+                      CachedNetworkImage(
+                        imageUrl: Api.absoluteUrl(coverUrl)!,
+                        fit: BoxFit.cover,
+                        errorWidget: (_, _, _) => Image.asset('assets/images/cover.jpg', fit: BoxFit.cover),
+                      )
+                    else
+                      Image.asset('assets/images/cover.jpg', fit: BoxFit.cover),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x00000000), Color(0x59000000)],
                         ),
                       ),
                     ),
-                  ),
-                ]),
+                    PositionedDirectional(
+                      end: 10,
+                      top: 10,
+                      child: _GlassButton(icon: LucideIcons.imagePlus, tooltip: t('settings.changeCover'), onTap: _uploadCover),
+                    ),
+                  ]),
+                ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                child: Row(children: [
-                  GestureDetector(
-                    onTap: () async {
-                      final saved = await showProfilePhotosSheet(context);
-                      if (saved && mounted) await _loadProfile();
-                    },
+              Positioned(
+                top: 150 - 52,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: GestureDetector(
+                    onTap: editPhotos,
                     child: SizedBox(
-                      width: 72,
-                      height: 72,
+                      width: 104,
+                      height: 104,
                       child: Stack(clipBehavior: Clip.none, children: [
                         Container(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            border: Border.all(color: c.bgCard, width: 3),
-                            boxShadow: [
-                              BoxShadow(color: c.shadow, blurRadius: 16, offset: const Offset(0, 6)),
-                              if (user?.isFeatured == true)
-                                BoxShadow(color: featuredAccent.withValues(alpha: 0.35), blurRadius: 14),
-                            ],
+                            border: Border.all(
+                              color: user?.isFeatured == true ? featuredAccent : c.bgPrimary,
+                              width: 4,
+                            ),
+                            boxShadow: [BoxShadow(color: c.shadow, blurRadius: 18, offset: const Offset(0, 6))],
                           ),
-                          foregroundDecoration: user?.isFeatured == true
-                              ? BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: featuredAccent.withValues(alpha: 0.75), width: 2),
-                                )
-                              : null,
-                          child: UserAvatar(url: avatarUrl, name: user?.name ?? '', size: 66),
+                          child: UserAvatar(url: avatarUrl, name: user?.name ?? '', size: 96),
                         ),
                         if (user?.isFeatured == true)
                           Positioned(
-                            top: -2,
-                            right: -2,
-                            child: Icon(LucideIcons.crown, size: 18, color: featuredAccent),
+                            top: -6,
+                            left: 0,
+                            right: 0,
+                            child: Center(child: Icon(LucideIcons.crown, size: 22, color: featuredAccent, fill: 1)),
                           ),
                         PositionedDirectional(
-                          bottom: 2,
-                          end: 2,
+                          bottom: 4,
+                          end: 4,
                           child: Container(
-                            width: 22,
-                            height: 22,
+                            width: 28,
+                            height: 28,
                             decoration: BoxDecoration(
                               color: c.primary,
                               shape: BoxShape.circle,
-                              border: Border.all(color: c.bgCard, width: 2),
+                              border: Border.all(color: c.bgPrimary, width: 3),
                             ),
-                            child: const Icon(LucideIcons.pencil, size: 11, color: Colors.white),
+                            child: const Icon(LucideIcons.camera, size: 13, color: Colors.white),
                           ),
                         ),
                       ]),
                     ),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(
-                        user?.name ?? '',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.25, color: c.textPrimary),
-                      ),
-                      if (genderLabel.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        _Pill(genderLabel),
-                      ],
-                    ]),
-                  ),
-                ]),
+                ),
               ),
             ]),
           ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            user?.name ?? '',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w800, height: 1.25, color: c.textPrimary),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            [
+              if (genderLabel.isNotEmpty) genderLabel,
+              if (phone?.isNotEmpty ?? false) '\u2066+$phone\u2069',
+            ].join('  ·  '),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: AppFontSize.body, color: c.textMuted, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Center(
+            child: Material(
+              color: c.primarySoft,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                onTap: editPhotos,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(LucideIcons.pencil, size: AppIconSize.xs, color: c.primary),
+                    const SizedBox(width: 6),
+                    Text(t('settings.editProfile'),
+                        style: TextStyle(color: c.primary, fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700)),
+                  ]),
+                ),
+              ),
+            ),
+          ),
 
-          // —— Profile details (one grouped surface) ——
+          // —— Profile ——
           _section(t('settings.profile')),
           _Surface(
             padding: EdgeInsets.zero,
             child: Column(children: [
-              if (cc)
+              if (cc) ...[
                 _InfoRow(
                   icon: LucideIcons.hash,
+                  tint: purple,
                   title: t('settings.contactCode'),
                   value: user?.uniqueCode ?? '',
                   onTap: _copyCode,
@@ -488,9 +508,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     _IconChip(onTap: _shareInvite, child: Icon(LucideIcons.share2, size: 16, color: c.primary)),
                   ]),
                 ),
-              if (cc) _hairline(c),
+                _hairline(c),
+              ],
               _InfoRow(
-                icon: LucideIcons.globe,
+                icon: LucideIcons.phone,
+                tint: green,
                 title: '${t('completeProfile.country')} & ${t('completeProfile.phone')}',
                 value: (phone?.isNotEmpty ?? false) ? '+$phone' : t('completeProfile.selectCountry'),
                 ltrValue: phone?.isNotEmpty ?? false,
@@ -501,7 +523,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
               _hairline(c),
               _InfoRow(
-                icon: LucideIcons.calendar,
+                icon: LucideIcons.cake,
+                tint: pink,
                 title: t('settings.birthDate'),
                 value: _formattedBirthDate ?? t('settings.birthDateNotSet'),
                 onTap: _openBirthDate,
@@ -509,71 +532,107 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _hairline(c),
               _InfoRow(
                 icon: LucideIcons.quote,
+                tint: purple,
                 title: t('settings.bio'),
                 value: bioPreview,
                 onTap: _openBio,
               ),
-              _hairline(c),
-              _InfoRow(
-                icon: LucideIcons.messageCircle,
-                title: t('settings.supportChat'),
-                value: t('settings.supportDesc'),
-                onTap: _supportLoading ? null : _openSupport,
-              ),
             ]),
           ),
 
-          _section(t('settings.permissions')),
-          _Surface(
-            padding: EdgeInsets.zero,
-            child: _InfoRow(
-              icon: LucideIcons.camera,
-              title: t('settings.cameraMicPermissions'),
-              value: _mediaPermMessage.isNotEmpty ? _mediaPermMessage : t('settings.cameraMicDesc'),
-              valueColor: _mediaPermMessage.isNotEmpty ? (_mediaPermSuccess ? c.success : c.danger) : null,
-              onTap: _mediaPermLoading ? null : _requestMediaPerms,
-            ),
-          ),
-
+          // —— Preferences ——
           _section(t('settings.general')),
           _Surface(
             padding: EdgeInsets.zero,
             child: Column(children: [
               _InfoRow(
-                icon: LucideIcons.globe,
+                icon: LucideIcons.languages,
+                tint: blue,
                 title: t('settings.language'),
                 onTap: () => ref.read(localeProvider.notifier).toggle(),
-                trailing: _Pill(locale.languageCode == 'ar' ? 'عربي' : 'English'),
-                showChevron: false,
+                trailingText: locale.languageCode == 'ar' ? 'العربية' : 'English',
               ),
               _hairline(c),
               _InfoRow(
-                icon: light ? LucideIcons.moon : LucideIcons.sun,
-                title: light ? t('settings.darkMode') : t('settings.lightMode'),
+                icon: light ? LucideIcons.sun : LucideIcons.moon,
+                tint: indigo,
+                title: light ? t('settings.lightMode') : t('settings.darkMode'),
+                trailing: _Switch(value: !light, onChanged: (_) => ref.read(lightThemeProvider.notifier).toggle()),
                 onTap: () => ref.read(lightThemeProvider.notifier).toggle(),
-                trailing: _Pill(light ? t('settings.dark') : t('settings.light')),
-                showChevron: false,
               ),
               _hairline(c),
-              _ToggleBlock(
+              _InfoRow(
                 icon: LucideIcons.bell,
-                on: _notificationsEnabled,
+                tint: red,
                 title: t('settings.notifications'),
-                hint: _notificationsEnabled ? t('settings.notificationsStatusOn') : t('settings.notificationsStatusOff'),
-                pill: _notificationsEnabled ? t('settings.statusOn') : t('settings.statusOff'),
-                onLabel: t('settings.enable'),
-                offLabel: t('settings.disable'),
-                onSelect: (v) => v ? _enableNotifications() : _disableNotifications(),
+                value: _notificationsEnabled ? t('settings.notificationsStatusOn') : t('settings.notificationsStatusOff'),
+                trailing: _Switch(
+                  value: _notificationsEnabled,
+                  onChanged: (v) => v ? _enableNotifications() : _disableNotifications(),
+                ),
+                onTap: () => _notificationsEnabled ? _disableNotifications() : _enableNotifications(),
               ),
               _hairline(c),
               _InfoRow(
                 icon: LucideIcons.bellRing,
+                tint: orange,
                 title: t('settings.notificationCenter'),
                 onTap: () => context.push('/notifications'),
               ),
               _hairline(c),
               _InfoRow(
+                icon: LucideIcons.camera,
+                tint: slate,
+                title: t('settings.cameraMicPermissions'),
+                value: _mediaPermMessage.isNotEmpty ? _mediaPermMessage : null,
+                valueColor: _mediaPermMessage.isNotEmpty ? (_mediaPermSuccess ? c.success : c.danger) : null,
+                onTap: _mediaPermLoading ? null : _requestMediaPerms,
+              ),
+            ]),
+          ),
+
+          // —— Privacy ——
+          _section(t('settings.privacy')),
+          _Surface(
+            padding: EdgeInsets.zero,
+            child: Column(children: [
+              _InfoRow(
+                icon: LucideIcons.eye,
+                tint: teal,
+                title: t('settings.showOnlineStatus'),
+                value: _showOnline ? t('settings.onlineStatusVisible') : t('settings.onlineStatusHidden'),
+                trailing: _Switch(value: _showOnline, onChanged: _showOnlineSaving ? null : _setShowOnline),
+                onTap: _showOnlineSaving ? null : () => _setShowOnline(!_showOnline),
+              ),
+              if (discoverAdmin) ...[
+                _hairline(c),
+                _InfoRow(
+                  icon: LucideIcons.heartHandshake,
+                  tint: pink,
+                  title: t('settings.discoverEnabled'),
+                  value: discoverOpt.enabled ? t('settings.discoverEnabledHintOn') : t('settings.discoverEnabledHintOff'),
+                  trailing: _Switch(value: discoverOpt.enabled, onChanged: _setDiscoverEnabled),
+                  onTap: () => _setDiscoverEnabled(!discoverOpt.enabled),
+                ),
+              ],
+              _hairline(c),
+              _InfoRow(
+                icon: LucideIcons.ban,
+                tint: red,
+                title: t('blocked.title'),
+                onTap: () => context.push('/blocked'),
+              ),
+            ]),
+          ),
+
+          // —— Activity ——
+          _section(t('settings.activity')),
+          _Surface(
+            padding: EdgeInsets.zero,
+            child: Column(children: [
+              _InfoRow(
                 icon: LucideIcons.phone,
+                tint: green,
                 title: t('calls.title'),
                 onTap: () => context.push('/calls'),
               ),
@@ -581,106 +640,92 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 _hairline(c),
                 _InfoRow(
                   icon: LucideIcons.send,
+                  tint: blue,
                   title: t('connectionHistory.title'),
                   onTap: () => context.push('/connection-history'),
                 ),
-              ],
-              _hairline(c),
-              _InfoRow(
-                icon: LucideIcons.ban,
-                title: t('blocked.title'),
-                onTap: () => context.push('/blocked'),
-              ),
-              if (cc) ...[
                 _hairline(c),
                 _InfoRow(
                   icon: LucideIcons.bookmarkPlus,
+                  tint: orange,
                   title: t('home.savedCodes'),
                   onTap: () => context.push('/saved-codes'),
                 ),
               ],
-              _hairline(c),
-              _ToggleBlock(
-                icon: LucideIcons.eye,
-                on: _showOnline,
-                saving: _showOnlineSaving,
-                title: t('settings.showOnlineStatus'),
-                hint: _showOnline ? t('settings.onlineStatusVisible') : t('settings.onlineStatusHidden'),
-                desc: t('settings.showOnlineStatusDesc'),
-                pill: _showOnline ? t('settings.showOnlineStatusOn') : t('settings.showOnlineStatusOff'),
-                onLabel: t('settings.showOnlineStatusOn'),
-                offLabel: t('settings.showOnlineStatusOff'),
-                onColorSuccess: true,
-                onSelect: _setShowOnline,
-              ),
-              if (discoverAdmin) ...[
-                _hairline(c),
-                _ToggleBlock(
-                  icon: LucideIcons.heartHandshake,
-                  on: discoverOpt.enabled,
-                  title: t('settings.discoverEnabled'),
-                  hint: discoverOpt.enabled ? t('settings.discoverEnabledHintOn') : t('settings.discoverEnabledHintOff'),
-                  desc: t('settings.discoverEnabledDesc'),
-                  pill: discoverOpt.enabled ? t('settings.discoverEnabledOn') : t('settings.discoverEnabledOff'),
-                  onLabel: t('settings.discoverEnabledOn'),
-                  offLabel: t('settings.discoverEnabledOff'),
-                  onColorSuccess: true,
-                  onSelect: _setDiscoverEnabled,
+            ]),
+          ),
+
+          // —— Help & about ——
+          _section(t('settings.help')),
+          _Surface(
+            padding: EdgeInsets.zero,
+            child: Column(children: [
+              if (update?.hasUpdate == true && update?.downloadUrl != null) ...[
+                _InfoRow(
+                  icon: LucideIcons.download,
+                  tint: const Color(0xFF06B6D4),
+                  title: t('settings.updateAvailable'),
+                  value: t('settings.updateAvailableDesc'),
+                  onTap: _openUpdateUrl,
                 ),
+                _hairline(c),
               ],
+              _InfoRow(
+                icon: LucideIcons.headphones,
+                tint: green,
+                title: t('settings.supportChat'),
+                value: t('settings.supportDesc'),
+                onTap: _supportLoading ? null : _openSupport,
+              ),
               _hairline(c),
               _InfoRow(
                 icon: LucideIcons.shield,
+                tint: teal,
                 title: t('settings.privacyPolicy'),
                 onTap: () => context.push('/privacy'),
               ),
               _hairline(c),
               _InfoRow(
                 icon: LucideIcons.scrollText,
+                tint: slate,
                 title: t('settings.termsOfService'),
                 onTap: () => context.push('/terms'),
               ),
             ]),
           ),
 
-          _section(t('settings.app')),
-          if (update?.hasUpdate == true && update?.downloadUrl != null) ...[
-            _Surface(
-              padding: EdgeInsets.zero,
-              accent: const Color(0xFF00D4FF),
-              child: _InfoRow(
-                icon: LucideIcons.download,
-                title: t('settings.updateAvailable'),
-                value: t('settings.updateAvailableDesc'),
-                iconColor: const Color(0xFF00D4FF),
-                onTap: _openUpdateUrl,
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
+          // —— Account ——
+          const SizedBox(height: AppSpacing.xxl),
           _Surface(
-            child: Row(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Image.asset(light ? 'assets/images/logo-light.png' : 'assets/images/logo.png', height: 48, width: 48, fit: BoxFit.cover),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('NexChat', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
-                  const SizedBox(height: 2),
-                  Text(t('settings.tagline'), style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),
-                  const SizedBox(height: 8),
-                  _Pill('v$_version'),
-                ]),
-              ),
+            padding: EdgeInsets.zero,
+            child: Column(children: [
+              _DangerRow(icon: LucideIcons.logOut, label: t('home.logout'), onTap: _confirmLogout),
+              _hairline(c),
+              _DangerRow(icon: LucideIcons.trash2, label: t('settings.deleteAccount'), onTap: _openDelete),
             ]),
           ),
 
-          _section(t('settings.account')),
-          _DangerButton(icon: LucideIcons.logOut, label: t('home.logout'), filled: true, onTap: _confirmLogout),
-          const SizedBox(height: 10),
-          _DangerButton(icon: LucideIcons.trash2, label: t('settings.deleteAccount'), onTap: _openDelete),
+          // —— Footer ——
+          const SizedBox(height: AppSpacing.xxl),
+          Center(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+              child: Image.asset(light ? 'assets/images/logo-light.png' : 'assets/images/logo.png', height: 36, width: 36, fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'NexChat · v$_version',
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.textMuted),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            t('settings.tagline'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: AppFontSize.caption, color: c.textMuted),
+          ),
         ]),
       ),
       LoaderOverlay(show: _uploadingCover, text: t('settings.uploadingCover')),
@@ -690,44 +735,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Widget _section(String label) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+        padding: const EdgeInsets.fromLTRB(16, 26, 16, 8),
         child: Text(
-          label.toUpperCase(),
+          label,
           style: TextStyle(
             color: context.colors.textMuted,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.8,
+            fontSize: AppFontSize.bodySm,
+            fontWeight: FontWeight.w600,
             height: 1.2,
           ),
         ),
       );
 
-  Widget _hairline(AppColors c) => Divider(height: 1, thickness: 1, color: c.border, indent: 66, endIndent: 14);
+  Widget _hairline(AppColors c) => Divider(height: 1, thickness: 0.6, color: c.border, indent: 60, endIndent: 0);
 }
 
 class _Surface extends StatelessWidget {
-  const _Surface({required this.child, this.padding = const EdgeInsets.all(16), this.accent});
+  const _Surface({required this.child, this.padding = const EdgeInsets.all(16)});
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final light = Theme.of(context).brightness == Brightness.light;
     return Container(
       decoration: BoxDecoration(
         color: c.bgCard,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: accent?.withValues(alpha: 0.28) ?? c.border),
-        boxShadow: [
-          BoxShadow(
-            color: light ? const Color(0x0A0F172A) : c.shadow,
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       clipBehavior: Clip.antiAlias,
       child: Material(color: Colors.transparent, child: Padding(padding: padding, child: child)),
@@ -735,71 +769,129 @@ class _Surface extends StatelessWidget {
   }
 }
 
+/// Settings row: tinted icon square, title (+ optional subtitle), trailing.
 class _InfoRow extends StatelessWidget {
   const _InfoRow({
     required this.icon,
     required this.title,
+    this.tint,
     this.value,
     this.onTap,
     this.trailing,
+    this.trailingText,
     this.ltrValue = false,
-    this.showChevron = true,
-    this.iconColor,
     this.valueColor,
   });
   final IconData icon;
   final String title;
+  final Color? tint;
   final String? value;
   final VoidCallback? onTap;
   final Widget? trailing;
+  final String? trailingText;
   final bool ltrValue;
-  final bool showChevron;
-  final Color? iconColor;
   final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final accent = iconColor ?? c.primary;
+    final accent = tint ?? c.primary;
     final chevron = Icon(
       Directionality.of(context) == TextDirection.rtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
-      size: 18,
-      color: c.textMuted,
+      size: AppIconSize.sm - 1,
+      color: c.textMuted.withValues(alpha: 0.7),
     );
     return InkWell(
       onTap: onTap,
       child: Opacity(
-        opacity: onTap == null && trailing == null ? 0.65 : 1,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-          child: Row(children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+        opacity: onTap == null && trailing == null ? 0.6 : 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 54),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(AppRadius.xs)),
+                child: Icon(icon, size: AppIconSize.sm - 1, color: Colors.white),
               ),
-              child: Icon(icon, size: 18, color: accent),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.25, color: c.textPrimary)),
-                if (value != null && value!.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Text(
-                    value!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textDirection: ltrValue ? TextDirection.ltr : null,
-                    style: TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w500, color: valueColor ?? c.textSecondary),
-                  ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Text(title, style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, height: 1.3, color: c.textPrimary)),
+                  if (value != null && value!.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      value!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: ltrValue ? TextDirection.ltr : null,
+                      textAlign: ltrValue && Directionality.of(context) == TextDirection.rtl ? TextAlign.right : TextAlign.start,
+                      style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.35, color: valueColor ?? c.textMuted),
+                    ),
+                  ],
+                ]),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                trailing!,
+              ] else ...[
+                if (trailingText != null) ...[
+                  const SizedBox(width: 8),
+                  Text(trailingText!, style: TextStyle(fontSize: AppFontSize.body, color: c.textMuted)),
+                  const SizedBox(width: 4),
                 ],
-              ]),
-            ),
-            if (trailing != null) ...[const SizedBox(width: 8), trailing!] else if (showChevron) chevron,
-          ]),
+                chevron,
+              ],
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Switch extends StatelessWidget {
+  const _Switch({required this.value, required this.onChanged});
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Transform.scale(
+      scale: 0.85,
+      child: Switch(
+        value: value,
+        onChanged: onChanged,
+        activeThumbColor: Colors.white,
+        activeTrackColor: c.success,
+        inactiveThumbColor: Colors.white,
+        inactiveTrackColor: c.border,
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      ),
+    );
+  }
+}
+
+class _GlassButton extends StatelessWidget {
+  const _GlassButton({required this.icon, required this.tooltip, required this.onTap});
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.black.withValues(alpha: 0.42),
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(width: 38, height: 38, child: Icon(icon, size: AppIconSize.sm - 1, color: Colors.white)),
         ),
       ),
     );
@@ -816,180 +908,36 @@ class _IconChip extends StatelessWidget {
     final c = context.colors;
     return Material(
       color: c.primarySoft,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.sm),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: SizedBox(width: 36, height: 36, child: Center(child: child)),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        child: SizedBox(width: 34, height: 34, child: Center(child: child)),
       ),
     );
   }
 }
 
-class _Pill extends StatelessWidget {
-  const _Pill(this.label);
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: c.primarySoft,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(label, style: TextStyle(color: c.primary, fontSize: 12, fontWeight: FontWeight.w700)),
-    );
-  }
-}
-
-/// `.setting-toggle-block` — icon + title + status pill + segmented on/off.
-class _ToggleBlock extends StatelessWidget {
-  const _ToggleBlock({
-    required this.icon,
-    required this.on,
-    required this.title,
-    required this.hint,
-    required this.pill,
-    required this.onLabel,
-    required this.offLabel,
-    required this.onSelect,
-    this.desc,
-    this.saving = false,
-    this.onColorSuccess = false,
-  });
-  final IconData icon;
-  final bool on;
-  final String title;
-  final String hint;
-  final String pill;
-  final String onLabel;
-  final String offLabel;
-  final ValueChanged<bool> onSelect;
-  final String? desc;
-  final bool saving;
-  final bool onColorSuccess;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final light = Theme.of(context).brightness == Brightness.light;
-    final offRed = light ? const Color(0xFFDC2626) : const Color(0xFFF87171);
-    final onGreen = const Color(0xFF4ADE80);
-
-    Widget segment(bool value, String label) {
-      final active = on == value;
-      Color bg = Colors.transparent;
-      Color fg = c.textSecondary;
-      Border? border;
-      List<BoxShadow>? shadow;
-      if (active && value) {
-        bg = onColorSuccess ? c.success : c.primary;
-        fg = Colors.white;
-        shadow = [BoxShadow(color: (onColorSuccess ? const Color(0x5934D399) : const Color(0x6660A5FA)), blurRadius: 12, offset: const Offset(0, 2))];
-      } else if (active && !value) {
-        bg = (light ? const Color(0xFFEF4444) : const Color(0xFFF87171)).withValues(alpha: light ? 0.12 : 0.2);
-        fg = light ? const Color(0xFFDC2626) : const Color(0xFFFCA5A5);
-        border = Border.all(color: offRed.withValues(alpha: 0.38));
-      }
-      return Expanded(
-        child: GestureDetector(
-          onTap: saving ? null : () => onSelect(value),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            constraints: const BoxConstraints(minHeight: 42),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10), border: border, boxShadow: shadow),
-            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
-          ),
-        ),
-      );
-    }
-
-    return Opacity(
-      opacity: saving ? 0.72 : 1,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: on ? c.primary.withValues(alpha: 0.18) : c.danger.withValues(alpha: light ? 0.1 : 0.12),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, size: 20, color: on ? c.primary : c.danger),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, height: 1.3, color: c.textPrimary)),
-                const SizedBox(height: 4),
-                Text(hint, style: TextStyle(fontSize: 12, height: 1.45, color: c.textMuted)),
-              ]),
-            ),
-            const SizedBox(width: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: on ? const Color(0x2622C55E) : offRed.withValues(alpha: light ? 0.1 : 0.14),
-                border: Border.all(color: on ? const Color(0x5922C55E) : offRed.withValues(alpha: light ? 0.25 : 0.32)),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(pill, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: on ? onGreen : offRed)),
-            ),
-          ]),
-          if (desc != null)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 52, top: 12),
-              child: Text(desc!, style: TextStyle(fontSize: 12, height: 1.45, color: c.textMuted)),
-            ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: c.primarySoft,
-              border: Border.all(color: c.primaryMuted),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(children: [segment(true, onLabel), const SizedBox(width: 6), segment(false, offLabel)]),
-          ),
-        ]),
-      ),
-    );
-  }
-}
-
-class _DangerButton extends StatelessWidget {
-  const _DangerButton({required this.icon, required this.label, required this.onTap, this.filled = false});
+/// Red action row inside a group (sign out, delete account).
+class _DangerRow extends StatelessWidget {
+  const _DangerRow({required this.icon, required this.label, required this.onTap});
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final bool filled;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    const pink = Color(0xFFFF6584);
-    return Material(
-      color: filled ? pink.withValues(alpha: 0.1) : Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        side: BorderSide(color: pink.withValues(alpha: filled ? 0.2 : 0.25)),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        onTap: onTap,
-        child: SizedBox(
-          height: 48,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icon, size: 20, color: c.danger),
-            const SizedBox(width: 10),
-            Text(label, style: TextStyle(color: c.danger, fontSize: filled ? 15 : 14, fontWeight: FontWeight.w600)),
+    return InkWell(
+      onTap: onTap,
+      child: SizedBox(
+        height: 52,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Row(children: [
+            SizedBox(width: 32, child: Icon(icon, size: AppIconSize.sm + 1, color: c.danger)),
+            const SizedBox(width: 14),
+            Text(label, style: TextStyle(color: c.danger, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600)),
           ]),
         ),
       ),
@@ -1033,7 +981,7 @@ class _DialogActions extends StatelessWidget {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
             ),
-            child: Text(confirm, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            child: Text(confirm, style: const TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w600)),
           ),
         ),
       ),
@@ -1089,9 +1037,9 @@ class _DeletePasswordDialogState extends ConsumerState<_DeletePasswordDialog> {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(t('settings.confirmDelete'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+      Text(t('settings.confirmDelete'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700)),
       const SizedBox(height: 12),
-      Text(t('settings.enterPasswordToDelete'), style: TextStyle(fontSize: 14, height: 1.5, color: c.textSecondary)),
+      Text(t('settings.enterPasswordToDelete'), style: TextStyle(fontSize: AppFontSize.body, height: 1.5, color: c.textSecondary)),
       const SizedBox(height: 12),
       AuthField(controller: _ctrl, hint: t('settings.password'), password: true, onSubmitted: (_) => _confirm()),
       if (_error.isNotEmpty) ...[const SizedBox(height: 10), AuthError(_error)],

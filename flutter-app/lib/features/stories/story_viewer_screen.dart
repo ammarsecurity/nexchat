@@ -12,9 +12,11 @@ import '../../core/i18n/i18n.dart';
 import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/report_sheet.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
 import 'stories_controller.dart';
+import '../../core/theme/tokens.dart';
 
 const _slideMs = 5000;
 const _swipeRatio = 0.18;
@@ -402,6 +404,51 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
     await _video?.setVolume(_muted ? 0 : 1);
   }
 
+  /// Report / block the publisher (App Store guideline 1.2: UGC must be reportable).
+  Future<void> _openMoreMenu() async {
+    final slide = _current;
+    if (slide == null) return;
+    setState(() => _paused = true);
+    _syncPause();
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: context.colors.bgCard,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ListTile(
+              leading: Icon(LucideIcons.flag, color: ctx.colors.danger),
+              title: Text(t('report.report'), style: TextStyle(color: ctx.colors.danger, fontWeight: FontWeight.w600)),
+              onTap: () => Navigator.pop(ctx, 'report'),
+            ),
+            ListTile(
+              leading: Icon(LucideIcons.ban, color: ctx.colors.danger),
+              title: Text(t('report.block'), style: TextStyle(color: ctx.colors.danger, fontWeight: FontWeight.w600)),
+              onTap: () => Navigator.pop(ctx, 'block'),
+            ),
+          ]),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    var closed = false;
+    if (action == 'report') {
+      await showReportSheet(context, targetUserId: _userId, source: 'story', details: 'slide ${slide.id}');
+    } else if (action == 'block') {
+      closed = await confirmAndBlockUser(context, userId: _userId, name: _publisherName);
+    }
+    if (!mounted) return;
+    if (closed) {
+      _goBack();
+      return;
+    }
+    setState(() => _paused = false);
+    _syncPause();
+  }
+
   void _shareToChat() {
     final slide = _current;
     if (slide == null) return;
@@ -592,7 +639,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
                               child: Text(_publisherName,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15)),
+                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: AppFontSize.bodyLg)),
                             ),
                             if (_isOfficial) ...[
                               const SizedBox(width: 4),
@@ -611,6 +658,9 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
                         if (_isOwner) ...[
                           const SizedBox(width: 10),
                           _IconBtn(icon: LucideIcons.eye, onTap: _openViewers),
+                        ] else if (!_isOfficial) ...[
+                          const SizedBox(width: 10),
+                          _IconBtn(icon: LucideIcons.ellipsisVertical, onTap: _openMoreMenu),
                         ] else if (!slide.isVideo)
                           const SizedBox(width: 46),
                       ]),
@@ -628,7 +678,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
                           if (i > 0) const SizedBox(width: 4),
                           Expanded(
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: BorderRadius.circular(AppRadius.xxs),
                               child: LinearProgressIndicator(
                                 minHeight: 3,
                                 value: i < _index ? 1 : (i == _index ? _progress.value : 0),
@@ -660,7 +710,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
                                 onChanged: (_) => setState(() {}),
                                 onSubmitted: (_) => _sendReply(),
                                 textInputAction: TextInputAction.send,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
+                                style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body),
                                 decoration: InputDecoration(
                                   hintText: t('stories.replyPlaceholder'),
                                   hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
@@ -668,9 +718,9 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
                                   fillColor: const Color(0x59000000),
                                   isDense: true,
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: Color(0x4DFFFFFF))),
-                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: Color(0x4DFFFFFF))),
-                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: Color(0x80FFFFFF))),
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: const BorderSide(color: Color(0x4DFFFFFF))),
+                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: const BorderSide(color: Color(0x4DFFFFFF))),
+                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.xl), borderSide: const BorderSide(color: Color(0x80FFFFFF))),
                                 ),
                               ),
                             )
@@ -765,7 +815,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
           padding: const EdgeInsets.all(24),
           child: Text(slide.caption!,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700, height: 1.4)),
+              style: const TextStyle(color: Colors.white, fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w700, height: 1.4)),
         ),
       ));
     }
@@ -780,7 +830,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen> with Sing
         bottom: 80 + MediaQuery.paddingOf(context).bottom,
         child: Text(slide.caption!,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 14, shadows: [Shadow(color: Color(0xCC000000), blurRadius: 4, offset: Offset(0, 1))])),
+            style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body, shadows: [Shadow(color: Color(0xCC000000), blurRadius: 4, offset: Offset(0, 1))])),
       ));
     }
     return Stack(fit: StackFit.expand, children: children);
@@ -823,7 +873,7 @@ class _ViewersSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(t('stories.viewersTitle'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+          Text(t('stories.viewersTitle'), style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
           if (viewCount > 0 || likeCount > 0) ...[
             const SizedBox(height: 4),
             Text(
@@ -831,7 +881,7 @@ class _ViewersSheet extends StatelessWidget {
                 'views': '$viewCount',
                 'likes': '$likeCount',
               }),
-              style: TextStyle(fontSize: 13, color: c.textMuted),
+              style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted),
             ),
           ],
           const SizedBox(height: 12),
@@ -869,7 +919,7 @@ class _ViewersSheet extends StatelessWidget {
                               if (liked)
                                 Text(
                                   t('stories.likedStory'),
-                                  style: TextStyle(fontSize: 12, color: c.danger.withValues(alpha: 0.9)),
+                                  style: TextStyle(fontSize: AppFontSize.label, color: c.danger.withValues(alpha: 0.9)),
                                 ),
                             ],
                           ),

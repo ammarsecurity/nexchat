@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../services/notification_nav.dart';
 import '../../shared/widgets.dart';
 import 'notifications_controller.dart';
+import '../../core/theme/tokens.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
@@ -248,7 +249,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           padding: const EdgeInsetsDirectional.only(end: 20),
                           decoration: BoxDecoration(
                             color: c.danger.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                           ),
                           child: Icon(LucideIcons.trash2, color: c.danger, size: 22),
                         ),
@@ -408,7 +409,7 @@ class _NotificationCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: unread ? unreadBg : c.bgCard,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: unread ? unreadBorder : c.border),
         boxShadow: cardShadow,
       ),
@@ -418,7 +419,7 @@ class _NotificationCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           onLongPress: onLongPress,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
             child: Row(
@@ -443,7 +444,7 @@ class _NotificationCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 15,
+                                fontSize: AppFontSize.bodyLg,
                                 fontWeight: unread ? FontWeight.w800 : FontWeight.w700,
                                 color: c.textPrimary,
                                 height: 1.3,
@@ -472,7 +473,7 @@ class _NotificationCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.bodySm,
                             color: unread && isDark ? c.textPrimary.withValues(alpha: 0.78) : c.textSecondary,
                             height: 1.45,
                             fontWeight: unread ? FontWeight.w500 : FontWeight.w400,
@@ -481,7 +482,7 @@ class _NotificationCard extends StatelessWidget {
                       ],
                       if (time.isNotEmpty) ...[
                         const SizedBox(height: 8),
-                        Text(time, style: TextStyle(fontSize: 11, color: c.textMuted, fontWeight: FontWeight.w500)),
+                        Text(time, style: TextStyle(fontSize: AppFontSize.caption, color: c.textMuted, fontWeight: FontWeight.w500)),
                       ],
                     ],
                   ),

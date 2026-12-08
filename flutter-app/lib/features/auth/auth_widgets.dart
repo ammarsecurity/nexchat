@@ -6,6 +6,7 @@ import '../../core/share_links.dart';
 import '../../core/storage/prefs.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/tokens.dart';
 
 /// خلفية باترن مميزة لصفحات المصادقة (دخول / تسجيل).
 class AuthPatternBackground extends StatelessWidget {
@@ -158,10 +159,14 @@ class AuthField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.autofillHints,
+    this.autofocus = false,
+    this.textInputAction,
   });
 
   final TextEditingController controller;
   final String hint;
+  final bool autofocus;
+  final TextInputAction? textInputAction;
   final bool password;
   final int? maxLength;
   final TextInputType? keyboardType;
@@ -179,7 +184,7 @@ class _AuthFieldState extends State<AuthField> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final border = OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c.border));
+    final border = OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c.border));
     return TextField(
       controller: widget.controller,
       obscureText: widget.password && !_show,
@@ -188,7 +193,9 @@ class _AuthFieldState extends State<AuthField> {
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       autofillHints: widget.autofillHints,
-      style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: 16, fontWeight: FontWeight.w600),
+      autofocus: widget.autofocus,
+      textInputAction: widget.textInputAction,
+      style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         counterText: '',
         hintText: widget.hint,
@@ -222,7 +229,7 @@ class AuthError extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: c.danger.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         border: Border.all(color: c.danger.withValues(alpha: 0.3)),
       ),
       child: Row(
@@ -232,7 +239,7 @@ class AuthError extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: c.danger, fontSize: 14, height: 1.45, fontWeight: FontWeight.w600),
+              style: TextStyle(color: c.danger, fontSize: AppFontSize.body, height: 1.45, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -272,7 +279,7 @@ class AuthSubmit extends StatelessWidget {
               child: loading
                   ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                   : Text(label,
-                      style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: pill ? FontWeight.w700 : FontWeight.w600)),
+                      style: TextStyle(color: Colors.white, fontSize: AppFontSize.title, fontWeight: pill ? FontWeight.w700 : FontWeight.w600)),
             ),
           ),
         ),
@@ -291,7 +298,7 @@ class LegalLinks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final style = TextStyle(fontFamily: kAppFont, color: c.primary, fontSize: 13, fontWeight: FontWeight.w500);
+    final style = TextStyle(fontFamily: kAppFont, color: c.primary, fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w500);
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -354,10 +361,10 @@ class _LegalAcceptRowState extends State<LegalAcceptRow> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final accepted = widget.accepted;
-    final body = TextStyle(fontFamily: kAppFont, fontSize: 13, height: 1.55, color: c.textSecondary, fontWeight: FontWeight.w500);
+    final body = TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodySm, height: 1.55, color: c.textSecondary, fontWeight: FontWeight.w500);
     final link = TextStyle(
       fontFamily: kAppFont,
-      fontSize: 13,
+      fontSize: AppFontSize.bodySm,
       height: 1.55,
       color: c.primary,
       fontWeight: FontWeight.w700,
@@ -370,13 +377,13 @@ class _LegalAcceptRowState extends State<LegalAcceptRow> {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => widget.onChanged(!accepted),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
           decoration: BoxDecoration(
             color: accepted ? c.primarySoft : c.bgCard,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(color: accepted ? c.primary.withValues(alpha: 0.35) : c.border),
             boxShadow: [BoxShadow(color: c.shadow, blurRadius: 4)],
           ),
@@ -390,7 +397,7 @@ class _LegalAcceptRowState extends State<LegalAcceptRow> {
                 margin: const EdgeInsets.only(top: 1),
                 decoration: BoxDecoration(
                   color: accepted ? c.primary : c.bgElevated,
-                  borderRadius: BorderRadius.circular(7),
+                  borderRadius: BorderRadius.circular(AppRadius.xs),
                   border: Border.all(color: accepted ? c.primary : c.border, width: 1.5),
                 ),
                 child: accepted ? const Icon(Icons.check_rounded, size: 15, color: Colors.white) : null,
@@ -438,15 +445,15 @@ class DateSelect extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     // DropdownButton ignores Theme.fontFamily unless style/hint set it explicitly.
-    final hintStyle = TextStyle(fontFamily: kAppFont, color: c.textMuted, fontSize: 15, fontWeight: FontWeight.w600);
-    final valueStyle = TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: 15, fontWeight: FontWeight.w600);
+    final hintStyle = TextStyle(fontFamily: kAppFont, color: c.textMuted, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600);
+    final valueStyle = TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600);
     return Container(
       height: 48,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: c.bgCard,
         border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         boxShadow: [BoxShadow(color: c.shadow, blurRadius: 4)],
       ),
       child: DropdownButtonHideUnderline(
@@ -455,7 +462,7 @@ class DateSelect extends StatelessWidget {
           isExpanded: true,
           menuMaxHeight: 320,
           dropdownColor: c.bgCard,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           alignment: Alignment.center,
           icon: const SizedBox.shrink(),
           hint: Center(child: Text(hint, style: hintStyle)),

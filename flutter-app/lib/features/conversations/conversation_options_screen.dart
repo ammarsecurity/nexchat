@@ -7,10 +7,12 @@ import '../../core/i18n/i18n.dart';
 import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/report_sheet.dart';
 import '../../shared/widgets.dart';
 import 'active_conversation.dart';
 import 'conversations_list_controller.dart';
 import 'hidden_chats_pin_dialog.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/ConversationOptionsView.vue
 class ConversationOptionsScreen extends ConsumerStatefulWidget {
@@ -78,11 +80,11 @@ class _ConversationOptionsScreenState extends ConsumerState<ConversationOptionsS
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t('conversations.disappearTitle'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary)),
+              Text(t('conversations.disappearTitle'), style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
               const SizedBox(height: 6),
               Text(
                 isGroup ? t('conversations.disappearHintGroup') : t('conversations.disappearHint'),
-                style: TextStyle(fontSize: 12, color: c.textSecondary, height: 1.4),
+                style: TextStyle(fontSize: AppFontSize.label, color: c.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 12),
               for (final mode in modes)
@@ -217,7 +219,7 @@ class _ConversationOptionsScreenState extends ConsumerState<ConversationOptionsS
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Flexible(
-                      child: Text(displayName, textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                      child: Text(displayName, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.headline, fontWeight: FontWeight.w700, color: c.textPrimary)),
                     ),
                     if (isSupport || isOfficial) ...[
                       const SizedBox(width: 6),
@@ -227,10 +229,10 @@ class _ConversationOptionsScreenState extends ConsumerState<ConversationOptionsS
                 ),
                 if (isOfficial) ...[
                   const SizedBox(height: 6),
-                  Text(t('conversations.officialDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                  Text(t('conversations.officialDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                 ] else if (isSupport) ...[
                   const SizedBox(height: 6),
-                  Text(t('settings.supportDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                  Text(t('settings.supportDesc'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                 ],
                 const SizedBox(height: 24),
                 if (!locked)
@@ -286,6 +288,23 @@ class _ConversationOptionsScreenState extends ConsumerState<ConversationOptionsS
                       ctrl.updateConversation(widget.conversationId, {'unreadCount': 0});
                     }),
                   ),
+                if (!locked && !isGroup && conv.s('partnerId') != null) ...[
+                  _OptionBtn(
+                    icon: LucideIcons.flag,
+                    label: t('report.report'),
+                    danger: true,
+                    onTap: () => showReportSheet(context, targetUserId: conv.s('partnerId')!, source: 'chat', details: 'conversation ${widget.conversationId}'),
+                  ),
+                  _OptionBtn(
+                    icon: LucideIcons.ban,
+                    label: t('report.block'),
+                    danger: true,
+                    onTap: () async {
+                      final blocked = await confirmAndBlockUser(context, userId: conv.s('partnerId')!, name: displayName);
+                      if (blocked) _back();
+                    },
+                  ),
+                ],
                 if (!locked)
                   _OptionBtn(
                     icon: LucideIcons.trash2,
@@ -336,7 +355,7 @@ class _OptionBtn extends StatelessWidget {
             child: Row(children: [
               Icon(icon, size: 18, color: fg),
               const SizedBox(width: 12),
-              Expanded(child: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fg))),
+              Expanded(child: Text(label, style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, color: fg))),
             ]),
           ),
         ),

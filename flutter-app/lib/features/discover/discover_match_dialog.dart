@@ -6,6 +6,7 @@ import '../../core/json.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import 'discover_theme.dart';
+import '../../core/theme/tokens.dart';
 
 /// Dedupes MatchCreated (HTTP + hub) within a short window.
 final _recentMatchKeys = <String>{};
@@ -35,16 +36,16 @@ Future<void> showDiscoverMatchDialog(BuildContext context, Json data) async {
       final c = ctx.colors;
       return AlertDialog(
         backgroundColor: c.bgCard,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
         title: Text(t('discover.matchTitle'), textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: c.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(t('discover.matchSubtitle'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14)),
+            Text(t('discover.matchSubtitle'), textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: AppFontSize.body)),
             const SizedBox(height: 16),
             UserAvatar(url: partner.s('avatar'), name: partner.str('name'), size: 88, featured: partner.b('isFeatured')),
             const SizedBox(height: 10),
-            Text(partner.str('name'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+            Text(partner.str('name'), style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
           ],
         ),
         actionsAlignment: MainAxisAlignment.center,

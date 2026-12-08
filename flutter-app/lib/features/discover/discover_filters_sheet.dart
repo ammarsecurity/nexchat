@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import 'discover_controller.dart';
 import 'discover_theme.dart';
+import '../../core/theme/tokens.dart';
 
 Future<bool> showDiscoverFiltersSheet(BuildContext context) async {
   final ok = await showAppSheet<bool>(context, builder: (_) => const _DiscoverFiltersSheet());
@@ -64,15 +65,15 @@ class _DiscoverFiltersSheetState extends ConsumerState<_DiscoverFiltersSheet> {
           Row(
             children: [
               Expanded(
-                child: Text(t('discover.filtersTitle'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: DiscoverTheme.ink)),
+                child: Text(t('discover.filtersTitle'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: DiscoverTheme.ink)),
               ),
               GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context, false)),
             ],
           ),
           const SizedBox(height: 6),
-          Text(t('discover.filtersHint'), style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),
+          Text(t('discover.filtersHint'), style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, height: 1.35)),
           const SizedBox(height: 18),
-          Text(t('discover.filterGender'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: DiscoverTheme.ink)),
+          Text(t('discover.filterGender'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppFontSize.body, color: DiscoverTheme.ink)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -94,7 +95,7 @@ class _DiscoverFiltersSheetState extends ConsumerState<_DiscoverFiltersSheet> {
           Row(
             children: [
               Expanded(
-                child: Text(t('discover.filterAge'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: DiscoverTheme.ink)),
+                child: Text(t('discover.filterAge'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppFontSize.body, color: DiscoverTheme.ink)),
               ),
               Text(
                 '${_ages.start.round()} – ${_ages.end.round()}',
@@ -135,9 +136,9 @@ class _Chip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? DiscoverTheme.red : context.colors.bgElevated,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(AppRadius.pill),
       child: InkWell(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -145,7 +146,7 @@ class _Chip extends StatelessWidget {
             label,
             style: TextStyle(
               fontWeight: FontWeight.w700,
-              fontSize: 13,
+              fontSize: AppFontSize.bodySm,
               color: selected ? Colors.white : DiscoverTheme.ink,
             ),
           ),

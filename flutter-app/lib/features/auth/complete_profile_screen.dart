@@ -15,6 +15,7 @@ import '../../shared/country_picker.dart';
 import '../../shared/widgets.dart';
 import 'auth_controller.dart';
 import 'auth_widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/auth/CompleteProfileView.vue — back button only when opened from settings.
 class CompleteProfileScreen extends ConsumerStatefulWidget {
@@ -234,7 +235,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
     Widget label(IconData icon, String text) => Row(children: [
           Icon(icon, size: 16, color: c.primary),
           const SizedBox(width: 6),
-          Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textSecondary)),
+          Text(text, style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textSecondary)),
         ]);
 
     final submitLabel = otpLoading
@@ -259,9 +260,9 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                       child: Row(children: [
                         Material(
                           color: c.bgCard,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: c.border)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md), side: BorderSide(color: c.border)),
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                             onTap: _leave,
                             child: SizedBox(
                               width: 44,
@@ -273,7 +274,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                         Expanded(
                           child: Text(t('completeProfile.title'),
                               textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                              style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
                         ),
                         const SizedBox(width: 44),
                       ]),
@@ -286,7 +287,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                       height: 56,
                       decoration: BoxDecoration(
                         color: c.primarySoft,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         border: Border.all(color: c.primaryMuted),
                       ),
                       child: Icon(LucideIcons.userRound, size: 28, color: c.primary),
@@ -296,7 +297,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                   if (!widget.fromSettings) ...[
                     Text(t('completeProfile.title'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.25, color: c.textPrimary)),
+                        style: TextStyle(fontSize: AppFontSize.display, fontWeight: FontWeight.w800, height: 1.25, color: c.textPrimary)),
                     const SizedBox(height: 8),
                   ],
                   Center(
@@ -305,7 +306,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                       child: Text(
                           otpMode ? t('otp.completeSubtitle') : t('completeProfile.subtitle'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 15, height: 1.55, color: c.textSecondary)),
+                          style: TextStyle(fontSize: AppFontSize.bodyLg, height: 1.55, color: c.textSecondary)),
                     ),
                   ),
                   const SizedBox(height: 22),
@@ -329,7 +330,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                         const SizedBox(height: 8),
                         Text(
                           phoneError.isNotEmpty ? phoneError : t('completeProfile.phoneHint'),
-                          style: TextStyle(fontSize: 12, height: 1.45, color: phoneError.isNotEmpty ? c.danger : c.textMuted),
+                          style: TextStyle(fontSize: AppFontSize.label, height: 1.45, color: phoneError.isNotEmpty ? c.danger : c.textMuted),
                         ),
                         if (otpMode && _otpSent) ...[
                           const SizedBox(height: 18),

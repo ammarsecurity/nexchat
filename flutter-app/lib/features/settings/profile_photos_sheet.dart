@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../services/media.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
+import '../../core/theme/tokens.dart';
 
 const kMaxProfilePhotos = 4;
 
@@ -174,11 +175,11 @@ class _ProfilePhotosSheetState extends ConsumerState<_ProfilePhotosSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
-            Expanded(child: Text(t('discover.photosTitle'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
+            Expanded(child: Text(t('discover.photosTitle'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w600))),
             if (!_busy) GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context, false)),
           ]),
           const SizedBox(height: 6),
-          Text(t('discover.photosHint'), style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),
+          Text(t('discover.photosHint'), style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, height: 1.35)),
           const SizedBox(height: 14),
           if (_loading)
             Padding(
@@ -221,7 +222,7 @@ class _ProfilePhotosSheetState extends ConsumerState<_ProfilePhotosSheet> {
             onPressed: _loading || _busy ? null : _save,
           ),
           const SizedBox(height: 8),
-          Text(t('settings.maxSize'), textAlign: TextAlign.center, style: TextStyle(color: c.textMuted, fontSize: 12)),
+          Text(t('settings.maxSize'), textAlign: TextAlign.center, style: TextStyle(color: c.textMuted, fontSize: AppFontSize.label)),
         ],
       ),
     );
@@ -250,7 +251,7 @@ class _PhotoTile extends StatelessWidget {
       children: [
         Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
@@ -280,8 +281,8 @@ class _PhotoTile extends StatelessWidget {
             right: 8,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(8)),
-              child: Text(t('discover.photosPrimary'), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+              decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(AppRadius.xs)),
+              child: Text(t('discover.photosPrimary'), style: const TextStyle(color: Colors.white, fontSize: AppFontSize.caption, fontWeight: FontWeight.w700)),
             ),
           ),
       ],
@@ -299,13 +300,13 @@ class _AddTile extends StatelessWidget {
     final c = context.colors;
     return Material(
       color: c.bgElevated,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         onTap: enabled ? onTap : null,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(color: c.border),
           ),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -314,7 +315,7 @@ class _AddTile extends StatelessWidget {
             Text(
               t('discover.photosAdd'),
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.bodySm,
                 color: enabled ? c.textSecondary : c.textMuted.withValues(alpha: 0.5),
                 fontWeight: FontWeight.w600,
               ),
@@ -337,7 +338,7 @@ class _UploadSlotLoader extends StatelessWidget {
     final c = context.colors;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: accent.withValues(alpha: 0.55), width: 1.5),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -365,7 +366,7 @@ class _UploadSlotLoader extends StatelessWidget {
           Text(
             t('settings.uploadingImage'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accent, height: 1.25),
+            style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w700, color: accent, height: 1.25),
           ),
         ],
       ),

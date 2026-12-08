@@ -10,6 +10,7 @@ import '../../core/json.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// صفحة سجل المكالمات — مثل واتساب.
 class CallsScreen extends StatefulWidget {
@@ -142,7 +143,7 @@ class _CallsScreenState extends State<CallsScreen> {
                                 item.str('partnerName'),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: c.textPrimary),
+                                style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w800, color: c.textPrimary),
                               ),
                               const SizedBox(height: 3),
                               Row(children: [
@@ -157,14 +158,14 @@ class _CallsScreenState extends State<CallsScreen> {
                                     _label(item),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _statusColor(c, item)),
+                                    style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: _statusColor(c, item)),
                                   ),
                                 ),
                               ]),
                               const SizedBox(height: 2),
                               Text(
                                 formatRelative(item.date('sentAt')),
-                                style: TextStyle(fontSize: 12, color: c.textMuted),
+                                style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted),
                               ),
                             ]),
                           ),

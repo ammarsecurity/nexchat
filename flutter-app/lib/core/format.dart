@@ -26,6 +26,20 @@ String formatRelative(DateTime? d) {
   return formatGregorianDateTime(d);
 }
 
+/// Chat-list timestamp, like WhatsApp: time today, "Yesterday", weekday this week, else a short date.
+String formatChatListTime(DateTime? d) {
+  if (d == null) return '';
+  final iraq = toIraq(d);
+  final now = iraqNow();
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(iraq.year, iraq.month, iraq.day);
+  final diff = today.difference(day).inDays;
+  if (diff <= 0) return DateFormat('h:mm a', _tag()).format(iraq);
+  if (diff == 1) return t('conversationChat.yesterday');
+  if (diff < 7) return DateFormat('EEEE', _tag()).format(iraq);
+  return DateFormat(iraq.year == now.year ? 'd MMM' : 'd/M/yy', _tag()).format(iraq);
+}
+
 /// WhatsApp-style day label above a message group (Today / Yesterday / full date).
 String formatChatDayLabel(DateTime? d) {
   if (d == null) return '';

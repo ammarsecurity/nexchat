@@ -13,6 +13,8 @@ public record RegisterRequest(
 
 public record LoginRequest(string Name, string Password);
 
+public record CheckPhoneRequest(string? CountryCode, string? PhoneNumber);
+
 public record AuthResponse(
     string Token,
     Guid UserId,

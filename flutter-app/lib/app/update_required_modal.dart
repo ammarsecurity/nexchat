@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/i18n/i18n.dart';
 import '../core/theme/app_colors.dart';
 import '../shared/widgets.dart';
+import '../core/theme/tokens.dart';
 
 /// components/UpdateRequiredModal.vue — blocking, not dismissible.
 class UpdateRequiredModal extends StatelessWidget {
@@ -46,12 +47,12 @@ class UpdateRequiredModal extends StatelessWidget {
                           ),
                           const SizedBox(height: 20),
                           Text(t('update.requiredTitle'),
-                              style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                              style: TextStyle(fontSize: AppFontSize.headline, fontWeight: FontWeight.w700, color: c.textPrimary)),
                           const SizedBox(height: 8),
                           Text(
                             t('update.requiredDesc'),
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 15, color: c.textSecondary, height: 1.5),
+                            style: TextStyle(fontSize: AppFontSize.bodyLg, color: c.textSecondary, height: 1.5),
                           ),
                           const SizedBox(height: 24),
                           if (downloadUrl != null)
@@ -67,7 +68,7 @@ class UpdateRequiredModal extends StatelessWidget {
                             Text(
                               t('update.noUrl'),
                               textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 14, color: c.textMuted, height: 1.5),
+                              style: TextStyle(fontSize: AppFontSize.body, color: c.textMuted, height: 1.5),
                             ),
                         ],
                       ),

@@ -17,6 +17,11 @@ import '../auth/auth_controller.dart';
 import 'stories_controller.dart';
 import 'story_dialog.dart';
 import 'story_editor.dart';
+import '../../core/theme/tokens.dart';
+
+
+/// Text-only stories are hidden for now; flip to bring the tile back.
+const _kTextStoriesEnabled = false;
 
 class _ExportFailed implements Exception {}
 
@@ -283,7 +288,7 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
             gradient: const LinearGradient(colors: [Color(0x1A2563EB), Color(0x1460A5FA)]),
             border: Border.all(color: const Color(0x1F2563EB)),
           ),
-          child: Text(t('stories.pickSubtitle'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, height: 1.55, color: c.textSecondary)),
+          child: Text(t('stories.pickSubtitle'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, height: 1.55, color: c.textSecondary)),
         ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
@@ -296,6 +301,7 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
               onTap: _pickMedia,
             ),
           ),
+          if (_kTextStoriesEnabled) ...[
           const SizedBox(width: 12),
           Expanded(
             child: _CreateTile(
@@ -307,21 +313,22 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
               onTap: _startTextStory,
             ),
           ),
+          ],
         ]),
         const SizedBox(height: 24),
         if (_mySlidesLoading || _mySlides.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(2, 0, 2, 10),
             child: Row(children: [
-              Expanded(child: Text(t('stories.myActiveStories'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.textPrimary))),
+              Expanded(child: Text(t('stories.myActiveStories'), style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w700, color: c.textPrimary))),
               if (!_mySlidesLoading && _mySlides.isNotEmpty)
                 Container(
                   constraints: const BoxConstraints(minWidth: 24),
                   height: 24,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: const Color(0x1F2563EB), borderRadius: BorderRadius.circular(12)),
-                  child: Text('${_mySlides.length}', style: TextStyle(color: c.primary, fontSize: 12, fontWeight: FontWeight.w700)),
+                  decoration: BoxDecoration(color: const Color(0x1F2563EB), borderRadius: BorderRadius.circular(AppRadius.sm)),
+                  child: Text('${_mySlides.length}', style: TextStyle(color: c.primary, fontSize: AppFontSize.label, fontWeight: FontWeight.w700)),
                 ),
             ]),
           ),
@@ -329,7 +336,7 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(color: c.bgCard, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: c.border)),
-              child: Text(t('common.loading'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.textMuted)),
+              child: Text(t('common.loading'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted)),
             )
           else
             Container(
@@ -377,7 +384,7 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(_editingSlideId != null ? t('stories.editStory') : t('stories.createTitle'),
-                  textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary)),
             ),
             const SizedBox(width: 10),
             Opacity(
@@ -419,7 +426,7 @@ class _StoryCreateScreenState extends ConsumerState<StoryCreateScreen> {
                 padding: const EdgeInsets.only(top: 10),
                 child: TextField(
                   controller: _caption,
-                  style: TextStyle(fontSize: 14, color: c.textPrimary),
+                  style: TextStyle(fontSize: AppFontSize.body, color: c.textPrimary),
                   decoration: InputDecoration(
                     hintText: t('stories.captionPlaceholder'),
                     hintStyle: TextStyle(color: c.textMuted),
@@ -468,17 +475,17 @@ class _CreateTile extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
                 ),
                 child: Icon(icon, size: 26, color: Colors.white),
               ),
               const SizedBox(height: 8),
-              Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
+              Text(title, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 18),
-                child: Text(desc, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, height: 1.45, color: c.textSecondary)),
+                child: Text(desc, style: TextStyle(fontSize: AppFontSize.caption, fontWeight: FontWeight.w500, height: 1.45, color: c.textSecondary)),
               ),
             ]),
             PositionedDirectional(bottom: 0, end: 0, child: Icon(chevron, size: 18, color: c.textMuted.withValues(alpha: 0.65))),
@@ -517,19 +524,19 @@ class _MyStoryCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700, height: 1.35, shadows: [Shadow(color: Color(0x59000000), blurRadius: 3)])),
+                      color: Colors.white, fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700, height: 1.35, shadows: [Shadow(color: Color(0x59000000), blurRadius: 3)])),
             ),
           )
         else if (firstOverlayText(slide.overlayJson) == null)
           const Center(
-            child: Text('Aa', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800, shadows: [Shadow(color: Color(0x40000000), blurRadius: 4)])),
+            child: Text('Aa', style: TextStyle(color: Colors.white, fontSize: AppFontSize.displayLg, fontWeight: FontWeight.w800, shadows: [Shadow(color: Color(0x40000000), blurRadius: 4)])),
           ),
         StoryOverlayLayer(overlayJson: slide.overlayJson),
       ]);
     }
     Widget badge(Widget child, {EdgeInsets padding = EdgeInsets.zero}) => Container(
           padding: padding,
-          decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(AppRadius.pill)),
           child: child,
         );
     return SizedBox(
@@ -540,7 +547,7 @@ class _MyStoryCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF2563EB), Color(0xFF60A5FA)]),
             ),
             child: AspectRatio(
@@ -548,8 +555,8 @@ class _MyStoryCard extends StatelessWidget {
               child: Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: (textLike
-                        ? storyBackgroundDecoration(slide.backgroundColor ?? 'linear-gradient(160deg,#2563eb,#60a5fa)', radius: BorderRadius.circular(14))
-                        : BoxDecoration(color: c.bgElevated, borderRadius: BorderRadius.circular(14)))
+                        ? storyBackgroundDecoration(slide.backgroundColor ?? 'linear-gradient(160deg,#2563eb,#60a5fa)', radius: BorderRadius.circular(AppRadius.md))
+                        : BoxDecoration(color: c.bgElevated, borderRadius: BorderRadius.circular(AppRadius.md)))
                     .copyWith(border: Border.all(color: c.bgCard, width: 2)),
                 child: Stack(fit: StackFit.expand, children: [
                   content,
@@ -561,8 +568,8 @@ class _MyStoryCard extends StatelessWidget {
                       height: 22,
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: const Color(0x8C0F172A), borderRadius: BorderRadius.circular(999)),
-                      child: Text('$order', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, height: 1)),
+                      decoration: BoxDecoration(color: const Color(0x8C0F172A), borderRadius: BorderRadius.circular(AppRadius.pill)),
+                      child: Text('$order', style: const TextStyle(color: Colors.white, fontSize: AppFontSize.caption, fontWeight: FontWeight.w700, height: 1)),
                     ),
                   ),
                   if (slide.isVideo)
@@ -584,7 +591,7 @@ class _MyStoryCard extends StatelessWidget {
                         Row(mainAxisSize: MainAxisSize.min, children: [
                           const Icon(LucideIcons.eye, size: 10, color: Colors.white),
                           const SizedBox(width: 3),
-                          Text('${slide.viewCount}', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600)),
+                          Text('${slide.viewCount}', style: const TextStyle(color: Colors.white, fontSize: AppFontSize.micro, fontWeight: FontWeight.w600)),
                         ]),
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       ),
@@ -618,9 +625,9 @@ class _ActionBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
         color: bg,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: border)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm), side: BorderSide(color: border)),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           onTap: onTap,
           child: SizedBox(height: 34, child: Icon(icon, size: 14, color: color)),
         ),

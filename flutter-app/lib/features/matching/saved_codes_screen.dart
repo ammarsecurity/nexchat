@@ -11,6 +11,7 @@ import '../../core/network/hubs.dart';
 import '../../core/network/network_status.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/SavedCodesView.vue
 class SavedCodesScreen extends StatefulWidget {
@@ -160,9 +161,9 @@ class _SavedCodesScreenState extends State<SavedCodesScreen> {
         child: Column(children: [
           Icon(LucideIcons.bookmarkPlus, size: 48, color: c.textMuted),
           const SizedBox(height: 12),
-          Text(t('home.noSavedCodes'), style: TextStyle(fontSize: 15, color: c.textMuted)),
+          Text(t('home.noSavedCodes'), style: TextStyle(fontSize: AppFontSize.bodyLg, color: c.textMuted)),
           const SizedBox(height: 6),
-          Text(t('savedCodes.addFirstHint'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.textSecondary)),
+          Text(t('savedCodes.addFirstHint'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
           const SizedBox(height: 16),
           ConstrainedBox(constraints: const BoxConstraints(maxWidth: 240), child: PillButton(label: t('home.addCode'), onPressed: _openAdd)),
         ]),
@@ -177,7 +178,7 @@ class _SavedCodesScreenState extends State<SavedCodesScreen> {
             child: Row(children: [
               Icon(LucideIcons.circleAlert, size: 16, color: c.danger),
               const SizedBox(width: 8),
-              Expanded(child: Text(_codeError, style: TextStyle(fontSize: 13, color: c.danger))),
+              Expanded(child: Text(_codeError, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.danger))),
             ]),
           ),
         for (final item in _codes)
@@ -195,9 +196,9 @@ class _SavedCodesScreenState extends State<SavedCodesScreen> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(item.str('code'),
-                            textDirection: TextDirection.ltr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                            textDirection: TextDirection.ltr, style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
                         if ((item.s('label') ?? '').isNotEmpty)
-                          Text(item.str('label'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                          Text(item.str('label'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                       ]),
                     ),
                     _SquareBtn(icon: LucideIcons.phoneCall, size: 18, bg: c.primarySoft, fg: c.primary, onTap: () => _connect(item.str('code'))),
@@ -236,7 +237,7 @@ class _SavedCodesScreenState extends State<SavedCodesScreen> {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     const Icon(LucideIcons.phoneOff, size: 18, color: Colors.white),
                     const SizedBox(width: 8),
-                    Text(t('home.cancelRequest'), style: const TextStyle(color: Colors.white, fontSize: 14)),
+                    Text(t('home.cancelRequest'), style: const TextStyle(color: Colors.white, fontSize: AppFontSize.body)),
                   ]),
                 ),
               ),
@@ -258,9 +259,9 @@ class _SquareBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
         color: bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           onTap: onTap,
           child: SizedBox(width: 40, height: 40, child: Icon(icon, size: size, color: fg)),
         ),
@@ -320,7 +321,7 @@ class _AddCodeDialogState extends State<_AddCodeDialog> {
     return Dialog(
       backgroundColor: c.bgCard,
       insetPadding: const EdgeInsets.all(16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: c.border)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md), side: BorderSide(color: c.border)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: SingleChildScrollView(
@@ -328,7 +329,7 @@ class _AddCodeDialogState extends State<_AddCodeDialog> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
-                child: Text(t('savedCodes.addModalTitle'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.3, color: c.textPrimary)),
+                child: Text(t('savedCodes.addModalTitle'), style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, height: 1.3, color: c.textPrimary)),
               ),
               Material(
                 color: c.bgElevated,
@@ -341,7 +342,7 @@ class _AddCodeDialogState extends State<_AddCodeDialog> {
               ),
             ]),
             const SizedBox(height: 8),
-            Text(t('savedCodes.addCodeDesc'), style: TextStyle(fontSize: 13, height: 1.45, color: c.textSecondary)),
+            Text(t('savedCodes.addCodeDesc'), style: TextStyle(fontSize: AppFontSize.bodySm, height: 1.45, color: c.textSecondary)),
             const SizedBox(height: 14),
             TextField(
               controller: _code,
@@ -366,7 +367,7 @@ class _AddCodeDialogState extends State<_AddCodeDialog> {
               Row(children: [
                 Icon(LucideIcons.circleAlert, size: 14, color: c.danger),
                 const SizedBox(width: 6),
-                Expanded(child: Text(_error, style: TextStyle(fontSize: 13, color: c.danger))),
+                Expanded(child: Text(_error, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.danger))),
               ]),
             ],
           ]),

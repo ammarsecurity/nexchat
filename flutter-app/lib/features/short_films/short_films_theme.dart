@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Dark cinematic action sheet for short-films menus.
 Future<T?> showDramaWaveSheet<T>(BuildContext context, {required WidgetBuilder builder}) {
@@ -8,7 +10,7 @@ Future<T?> showDramaWaveSheet<T>(BuildContext context, {required WidgetBuilder b
     isScrollControlled: true,
     useRootNavigator: true,
     backgroundColor: DramaWave.surface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
     builder: (ctx) => SafeArea(
       top: false,
       child: Padding(
@@ -22,7 +24,7 @@ Future<T?> showDramaWaveSheet<T>(BuildContext context, {required WidgetBuilder b
               height: 4,
               decoration: BoxDecoration(
                 color: DramaWave.hairline,
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
             ),
             Flexible(child: builder(ctx)),
@@ -63,7 +65,7 @@ class DramaWaveSheetAction extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   color: danger ? DramaWave.hot.withValues(alpha: 0.12) : DramaWave.elevated,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(
                     color: danger ? DramaWave.hot.withValues(alpha: 0.35) : DramaWave.hairline,
                   ),
@@ -74,7 +76,7 @@ class DramaWaveSheetAction extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 15),
+                  style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: AppFontSize.bodyLg),
                 ),
               ),
               Icon(
@@ -156,19 +158,19 @@ class DramaWaveEmpty extends StatelessWidget {
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: onAction,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
                   child: Ink(
                     padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(colors: [DramaWave.gold, DramaWave.goldDeep]),
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(AppRadius.xl),
                     ),
                     child: Text(
                       actionLabel!,
                       style: const TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.w800,
-                        fontSize: 13,
+                        fontSize: AppFontSize.bodySm,
                       ),
                     ),
                   ),

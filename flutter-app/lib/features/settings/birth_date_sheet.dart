@@ -6,6 +6,7 @@ import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// Day / month / year selects (same UX as register & settings).
 /// Pass [accent] (e.g. Discover red) so the save CTA matches the host screen.
@@ -98,7 +99,7 @@ class _BirthDateSheetState extends State<BirthDateSheet> {
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: Text(t('settings.editBirthDate'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
+          Expanded(child: Text(t('settings.editBirthDate'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w600))),
           GlassIconButton(icon: LucideIcons.x, onTap: () => Navigator.pop(context)),
         ]),
         const SizedBox(height: 12),
@@ -140,7 +141,7 @@ class _BirthDateSheetState extends State<BirthDateSheet> {
           ),
         ]),
         const SizedBox(height: 12),
-        Text(t('register.birthDateHint'), style: TextStyle(fontSize: 12, color: c.textMuted)),
+        Text(t('register.birthDateHint'), style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted)),
         if (_error.isNotEmpty) ...[const SizedBox(height: 12), AuthError(_error)],
         const SizedBox(height: 12),
         PillButton(

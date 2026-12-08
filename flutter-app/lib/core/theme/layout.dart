@@ -8,7 +8,11 @@ const kFabSize = 56.0;
 const kFabScreenGap = 16.0;
 
 /// Windows / Linux / macOS (not phones/tablets, not web).
+///
+/// On web `defaultTargetPlatform` reports the *host* OS (e.g. Windows), so a
+/// phone-sized browser would wrongly get desktop chrome — web decides by width.
 bool get isDesktopPlatform {
+  if (kIsWeb) return false;
   switch (defaultTargetPlatform) {
     case TargetPlatform.windows:
     case TargetPlatform.linux:

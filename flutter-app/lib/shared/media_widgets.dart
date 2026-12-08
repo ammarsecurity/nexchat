@@ -19,6 +19,7 @@ import '../core/theme/app_colors.dart';
 import '../services/media.dart';
 import '../services/secure_screen.dart';
 import 'widgets.dart';
+import '../core/theme/tokens.dart';
 
 /// Decode width for images shown inside message bubbles (full-screen viewer uses the original).
 const bubbleImageCacheWidth = 800;
@@ -159,12 +160,12 @@ class ChatLinkPreview extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: _open,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: Ink(
           width: 248,
           decoration: BoxDecoration(
             color: panel,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             border: BorderDirectional(start: BorderSide(color: accent.withValues(alpha: 0.85), width: 3)),
           ),
           child: Padding(
@@ -175,7 +176,7 @@ class ChatLinkPreview extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     child: ColoredBox(
                       color: mine ? Colors.white.withValues(alpha: 0.18) : Colors.white,
                       child: SizedBox(
@@ -202,14 +203,14 @@ class ChatLinkPreview extends StatelessWidget {
                           host,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w800, height: 1.2),
+                          style: TextStyle(color: fg, fontSize: AppFontSize.body, fontWeight: FontWeight.w800, height: 1.2),
                         ),
                         const SizedBox(height: 3),
                         Text(
                           path,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: fg.withValues(alpha: 0.78), fontSize: 12, height: 1.25),
+                          style: TextStyle(color: fg.withValues(alpha: 0.78), fontSize: AppFontSize.label, height: 1.25),
                         ),
                       ],
                     ),
@@ -382,7 +383,7 @@ class _AudioBubbleState extends State<AudioBubble> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: BorderRadius.circular(AppRadius.xxs),
               child: LinearProgressIndicator(
                 value: pct,
                 minHeight: 4,
@@ -392,7 +393,7 @@ class _AudioBubbleState extends State<AudioBubble> {
             ),
             const SizedBox(height: 6),
             Text('${formatAudioDuration(_pos)} / ${formatAudioDuration(_dur)}',
-                style: TextStyle(fontSize: 11, color: widget.mine ? Colors.white70 : c.textMuted)),
+                style: TextStyle(fontSize: AppFontSize.caption, color: widget.mine ? Colors.white70 : c.textMuted)),
           ]),
         ),
       ]),
@@ -419,7 +420,7 @@ class AlbumGrid extends StatelessWidget {
               Container(
                 color: const Color(0x8C000000),
                 alignment: Alignment.center,
-                child: Text('+$extra', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
+                child: Text('+$extra', style: const TextStyle(color: Colors.white, fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w700)),
               ),
           ]),
         );
@@ -461,7 +462,7 @@ class AlbumGrid extends StatelessWidget {
           ]),
         ]);
     }
-    return ClipRRect(borderRadius: BorderRadius.circular(12), child: grid);
+    return ClipRRect(borderRadius: BorderRadius.circular(AppRadius.sm), child: grid);
   }
 }
 
@@ -484,7 +485,7 @@ class ShortFilmCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: c.bgElevated,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           boxShadow: const [BoxShadow(color: Color(0x1F000000), blurRadius: 12, offset: Offset(0, 2))],
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -523,12 +524,12 @@ class ShortFilmCard extends StatelessWidget {
             color: c.bgCard,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t('shortFilms.title').toUpperCase(),
-                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.primaryHover)),
+                  style: TextStyle(fontSize: AppFontSize.micro, fontWeight: FontWeight.w700, color: c.primaryHover)),
               const SizedBox(height: 4),
               Text(title.isEmpty ? t('shortFilms.title') : title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
+                  style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
             ]),
           ),
         ]),
@@ -578,7 +579,7 @@ class _ChatVideoState extends State<ChatVideo> {
     final playing = ctrl.value.isPlaying;
     final ratio = _ready && ctrl.value.aspectRatio > 0 ? ctrl.value.aspectRatio : 16 / 9;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.sm),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 260, maxHeight: 340),
         child: AspectRatio(
@@ -617,7 +618,7 @@ class _ChatVideoState extends State<ChatVideo> {
                 child: Container(
                   width: 32,
                   height: 32,
-                  decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(8)),
+                  decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(AppRadius.xs)),
                   child: const Icon(LucideIcons.maximize2, size: 16, color: Colors.white),
                 ),
               ),
@@ -788,9 +789,9 @@ class _ImageViewerState extends State<_ImageViewer> with WidgetsBindingObserver 
             if (multi)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(999)),
+                decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(AppRadius.pill)),
                 child: Text(t('conversationChat.albumViewerCounter', {'current': _index + 1, 'total': widget.urls.length}),
-                    style: const TextStyle(color: Colors.white, fontSize: 13)),
+                    style: const TextStyle(color: Colors.white, fontSize: AppFontSize.bodySm)),
               ),
             const Spacer(),
             if (widget.allowDownload && !_protected)
@@ -816,7 +817,7 @@ class _ImageViewerState extends State<_ImageViewer> with WidgetsBindingObserver 
                     height: 7,
                     decoration: BoxDecoration(
                       color: i == _index ? Colors.white : Colors.white38,
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(AppRadius.xxs),
                     ),
                   ),
                 ),

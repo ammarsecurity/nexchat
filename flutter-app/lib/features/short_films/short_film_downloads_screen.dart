@@ -10,6 +10,8 @@ import '../../shared/widgets.dart';
 import 'short_film_downloads.dart';
 import 'short_films_controller.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 class ShortFilmDownloadsScreen extends ConsumerStatefulWidget {
   const ShortFilmDownloadsScreen({super.key});
@@ -193,7 +195,7 @@ class _ShortFilmDownloadsScreenState extends ConsumerState<ShortFilmDownloadsScr
                             return Material(
                               color: DramaWave.surface,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(AppRadius.md),
                                 side: const BorderSide(color: DramaWave.hairline),
                               ),
                               clipBehavior: Clip.antiAlias,
@@ -205,7 +207,7 @@ class _ShortFilmDownloadsScreenState extends ConsumerState<ShortFilmDownloadsScr
                                   child: Row(
                                     children: [
                                       ClipRRect(
-                                        borderRadius: BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(AppRadius.sm),
                                         child: SizedBox(
                                           width: 64,
                                           height: 88,
@@ -250,7 +252,7 @@ class _ShortFilmDownloadsScreenState extends ConsumerState<ShortFilmDownloadsScr
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                               decoration: BoxDecoration(
                                                 color: DramaWave.goldSoft,
-                                                borderRadius: BorderRadius.circular(99),
+                                                borderRadius: BorderRadius.circular(AppRadius.pill),
                                                 border: Border.all(color: DramaWave.gold.withValues(alpha: 0.35)),
                                               ),
                                               child: Row(
@@ -262,7 +264,7 @@ class _ShortFilmDownloadsScreenState extends ConsumerState<ShortFilmDownloadsScr
                                                     t('shortFilms.downloaded'),
                                                     style: const TextStyle(
                                                       color: DramaWave.gold,
-                                                      fontSize: 11,
+                                                      fontSize: AppFontSize.caption,
                                                       fontWeight: FontWeight.w700,
                                                     ),
                                                   ),
@@ -274,9 +276,9 @@ class _ShortFilmDownloadsScreenState extends ConsumerState<ShortFilmDownloadsScr
                                       ),
                                       Material(
                                         color: DramaWave.elevated,
-                                        borderRadius: BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(AppRadius.sm),
                                         child: InkWell(
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(AppRadius.sm),
                                           onTap: () => _openMenu(f),
                                           child: const SizedBox(
                                             width: 40,

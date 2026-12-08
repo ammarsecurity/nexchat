@@ -15,6 +15,7 @@ import '../../shared/widgets.dart';
 import 'avatar_overrides.dart';
 import 'conversations_list_controller.dart';
 import 'open_private.dart';
+import '../../core/theme/tokens.dart';
 
 /// مطابقة سجل هاتف الجهاز مع حسابات NexChat.
 class PhoneBookSyncSheet extends ConsumerStatefulWidget {
@@ -241,7 +242,7 @@ class _PhoneBookSyncSheetState extends ConsumerState<PhoneBookSyncSheet> {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(AppRadius.sm)),
                   child: Icon(LucideIcons.contact, size: 20, color: c.primary),
                 ),
                 const SizedBox(width: 12),
@@ -249,14 +250,14 @@ class _PhoneBookSyncSheetState extends ConsumerState<PhoneBookSyncSheet> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(
                       t('contacts.phoneBookTitle'),
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.textPrimary),
+                      style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w700, color: c.textPrimary),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       _loading
                           ? t('contacts.phoneBookScanning')
                           : t('contacts.phoneBookSubtitle', {'count': '$canAdd'}),
-                      style: TextStyle(fontSize: 12, height: 1.4, color: c.textSecondary),
+                      style: TextStyle(fontSize: AppFontSize.label, height: 1.4, color: c.textSecondary),
                     ),
                   ]),
                 ),
@@ -274,7 +275,7 @@ class _PhoneBookSyncSheetState extends ConsumerState<PhoneBookSyncSheet> {
                   child: CircularProgressIndicator(strokeWidth: 2.5, color: c.primary),
                 ),
                 const SizedBox(height: 14),
-                Text(t('contacts.phoneBookScanning'), style: TextStyle(fontSize: 13, color: c.textMuted, fontWeight: FontWeight.w600)),
+                Text(t('contacts.phoneBookScanning'), style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, fontWeight: FontWeight.w600)),
               ]),
             ),
           )
@@ -293,7 +294,7 @@ class _PhoneBookSyncSheetState extends ConsumerState<PhoneBookSyncSheet> {
                 Text(
                   _error,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14, height: 1.5, color: c.textSecondary, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: AppFontSize.body, height: 1.5, color: c.textSecondary, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 20),
                 if (_deniedForever)
@@ -402,7 +403,7 @@ class _ContactRow extends StatelessWidget {
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary),
                   ),
                   if (subtitle.isNotEmpty) ...[
                     const SizedBox(height: 2),
@@ -410,7 +411,7 @@ class _ContactRow extends StatelessWidget {
                       subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 13, color: c.textSecondary),
+                      style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary),
                     ),
                   ],
                 ]),
@@ -448,7 +449,7 @@ class _StatusChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: c.bgElevated,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: c.border),
       ),
       child: Text(
@@ -456,7 +457,7 @@ class _StatusChip extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.textMuted, height: 1.1),
+        style: TextStyle(fontSize: AppFontSize.label, fontWeight: FontWeight.w600, color: c.textMuted, height: 1.1),
       ),
     );
   }
@@ -472,7 +473,7 @@ class _ActionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final radius = BorderRadius.circular(14);
+    final radius = BorderRadius.circular(AppRadius.md);
     return Material(
       color: filled ? c.primary : c.primarySoft,
       borderRadius: radius,
@@ -495,7 +496,7 @@ class _ActionChip extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: AppFontSize.bodySm,
                 fontWeight: FontWeight.w700,
                 color: filled ? Colors.white : c.primary,
                 height: 1.1,

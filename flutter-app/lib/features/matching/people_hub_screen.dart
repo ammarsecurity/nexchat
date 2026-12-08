@@ -15,6 +15,7 @@ import 'home_screen.dart';
 import 'home_tab_accent.dart';
 import 'instant_chat_screen.dart';
 import 'instant_theme.dart';
+import '../../core/theme/tokens.dart';
 
 enum PeopleHubSection { discover, connect }
 
@@ -90,7 +91,7 @@ class _PeopleHubScreenState extends ConsumerState<PeopleHubScreen> {
                           child: Text(
                             t('nav.peopleHub'),
                             style: TextStyle(
-                              fontSize: 24,
+                              fontSize: AppFontSize.display,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.3,
                               height: 1.15,
@@ -188,7 +189,7 @@ class _HubSegmentBar extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         border: Border.all(color: accent.withValues(alpha: 0.12)),
         boxShadow: [
           BoxShadow(
@@ -245,12 +246,14 @@ class _Seg extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final muted = context.colors.textPrimary.withValues(alpha: 0.55);
+    // The hub track is always white (this screen keeps its light look in dark mode),
+    // so the unselected label needs a fixed dark tone instead of the theme's text color.
+    const muted = Color(0xFF64748B);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 240),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         gradient: selected ? gradient : null,
         boxShadow: selected
             ? [
@@ -265,7 +268,7 @@ class _Seg extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           onTap: onTap,
           splashColor: accent.withValues(alpha: 0.12),
           highlightColor: accent.withValues(alpha: 0.06),
@@ -287,7 +290,7 @@ class _Seg extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.bodySm,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.2,
                         color: selected ? Colors.white : muted,

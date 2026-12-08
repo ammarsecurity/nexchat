@@ -5,6 +5,7 @@ import '../../core/i18n/i18n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import 'hidden_chats_vault.dart';
+import '../../core/theme/tokens.dart';
 
 /// Prompts the user to create/confirm a local secret code for hidden chats.
 Future<bool> ensureHiddenChatsPin(BuildContext context) async {
@@ -32,7 +33,7 @@ Future<bool> showHiddenChatsPinDialog(BuildContext context, {bool changing = fal
             Expanded(
               child: Text(
                 changing ? t('conversations.changePin') : t('conversations.setPinTitle'),
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary),
+                style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary),
               ),
             ),
           ]),
@@ -40,7 +41,7 @@ Future<bool> showHiddenChatsPinDialog(BuildContext context, {bool changing = fal
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(t('conversations.setPinHint'), style: TextStyle(fontSize: 13, color: c.textSecondary, height: 1.4)),
+              Text(t('conversations.setPinHint'), style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary, height: 1.4)),
               const SizedBox(height: 12),
               TextField(
                 controller: pin,
@@ -58,7 +59,7 @@ Future<bool> showHiddenChatsPinDialog(BuildContext context, {bool changing = fal
               ),
               if (error != null) ...[
                 const SizedBox(height: 10),
-                Text(error!, style: TextStyle(color: c.danger, fontSize: 12)),
+                Text(error!, style: TextStyle(color: c.danger, fontSize: AppFontSize.label)),
               ],
             ],
           ),

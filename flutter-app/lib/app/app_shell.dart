@@ -15,6 +15,7 @@ import '../features/matching/instant_theme.dart';
 import '../features/matching/people_hub_screen.dart';
 import '../features/short_films/short_films_theme.dart';
 import 'router.dart';
+import '../core/theme/tokens.dart';
 
 class _Tab {
   const _Tab(this.to, this.label, this.icon, this.badge);
@@ -253,7 +254,7 @@ class _TabItem extends StatelessWidget {
                                   : instantStyle
                                       ? InstantTheme.violet
                                       : c.primary,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
                           boxShadow: [
                             BoxShadow(
                               color: filmsStyle
@@ -272,7 +273,7 @@ class _TabItem extends StatelessWidget {
                           tab.badge > 99 ? '99+' : '${tab.badge}',
                           style: TextStyle(
                             color: filmsStyle ? Colors.black : Colors.white,
-                            fontSize: 10,
+                            fontSize: AppFontSize.micro,
                             fontWeight: FontWeight.w700,
                             height: 1,
                           ),
@@ -287,7 +288,7 @@ class _TabItem extends StatelessWidget {
               tab.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: color),
+              style: TextStyle(fontSize: AppFontSize.micro, fontWeight: FontWeight.w600, color: color),
             ),
           ],
         ),

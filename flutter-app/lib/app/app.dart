@@ -12,6 +12,7 @@ import '../core/network/api_client.dart';
 import '../core/network/hubs.dart';
 import '../core/network/network_status.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/tokens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/calls/call_state.dart';
 import '../features/conversations/conversations_list_controller.dart';
@@ -180,7 +181,15 @@ class _NexChatAppState extends ConsumerState<NexChatApp> with WidgetsBindingObse
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
-      builder: (context, child) => Directionality(
+      builder: (context, child) => MediaQuery(
+        // Respect the OS font size, but within limits the layouts are built for.
+        data: MediaQuery.of(context).copyWith(
+          textScaler: MediaQuery.textScalerOf(context).clamp(
+            minScaleFactor: kMinTextScale,
+            maxScaleFactor: kMaxTextScale,
+          ),
+        ),
+        child: Directionality(
         textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         child: GlobalListeners(
           child: Stack(
@@ -203,6 +212,7 @@ class _NexChatAppState extends ConsumerState<NexChatApp> with WidgetsBindingObse
             ],
           ),
         ),
+      ),
       ),
     );
   }

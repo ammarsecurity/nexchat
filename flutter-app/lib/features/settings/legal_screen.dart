@@ -6,6 +6,7 @@ import '../../core/i18n/i18n.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/PrivacyPolicyView.vue + views/TermsOfServiceView.vue
 class LegalScreen extends StatefulWidget {
@@ -73,7 +74,7 @@ class _LegalScreenState extends State<LegalScreen> {
       scroll: !_loading,
       body: _loading
           ? PageLoader(text: t(widget.loadingKey))
-          : _HtmlPlain(text: _content, style: TextStyle(color: _failed ? c.danger : c.textSecondary, fontSize: 14, height: 1.7)),
+          : _HtmlPlain(text: _content, style: TextStyle(color: _failed ? c.danger : c.textSecondary, fontSize: AppFontSize.body, height: 1.7)),
     );
   }
 }

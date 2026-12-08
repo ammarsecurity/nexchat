@@ -7,6 +7,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../data/countries.dart';
 import 'widgets.dart';
+import '../core/theme/tokens.dart';
 
 /// حقل هاتف موحّد بأسلوب AuthField: مفتاح الدولة كبادئة قابلة للضغط + الرقم.
 class PhoneAuthField extends StatelessWidget {
@@ -16,16 +17,20 @@ class PhoneAuthField extends StatelessWidget {
     required this.controller,
     required this.onCountryChanged,
     this.onChanged,
+    this.onSubmitted,
     this.hint,
     this.error = false,
+    this.autofocus = false,
   });
 
   final String? countryCode;
   final TextEditingController controller;
   final ValueChanged<Country> onCountryChanged;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final String? hint;
   final bool error;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -34,17 +39,19 @@ class PhoneAuthField extends StatelessWidget {
     final dial = country?.plusDial ?? '+…';
     final borderColor = error ? c.danger : c.border;
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       borderSide: BorderSide(color: borderColor),
     );
 
     return TextField(
       controller: controller,
       keyboardType: TextInputType.phone,
+      onSubmitted: onSubmitted,
+      autofocus: autofocus,
       maxLength: 15,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: onChanged,
-      style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: 16, fontWeight: FontWeight.w600),
+      style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w600),
       decoration: InputDecoration(
         counterText: '',
         hintText: hint ?? t('completeProfile.phonePlaceholder'),
@@ -55,7 +62,7 @@ class PhoneAuthField extends StatelessWidget {
         border: border,
         enabledBorder: border,
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: error ? c.danger : c.primary),
         ),
         prefixIcon: Padding(
@@ -67,7 +74,7 @@ class PhoneAuthField extends StatelessWidget {
                 final picked = await showCountryPicker(context, selectedCode: countryCode);
                 if (picked != null) onCountryChanged(picked);
               },
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Row(
@@ -81,7 +88,7 @@ class PhoneAuthField extends StatelessWidget {
                         dial,
                         style: TextStyle(
                           fontFamily: kAppFont,
-                          fontSize: 15,
+                          fontSize: AppFontSize.bodyLg,
                           fontWeight: FontWeight.w700,
                           color: c.primary,
                         ),
@@ -119,11 +126,11 @@ class CountryPickerField extends StatelessWidget {
     final selected = countryByCode(value);
     return Material(
       color: c.bgCard,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       elevation: 0,
       shadowColor: c.shadow,
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         onTap: () async {
           final picked = await showCountryPicker(context, selectedCode: value);
           if (picked != null) onChanged(picked);
@@ -132,7 +139,7 @@ class CountryPickerField extends StatelessWidget {
           height: 52,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(color: c.border),
             boxShadow: [BoxShadow(color: c.shadow, blurRadius: 4)],
           ),
@@ -140,7 +147,7 @@ class CountryPickerField extends StatelessWidget {
             Container(
               width: 34,
               height: 34,
-              decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(color: c.primarySoft, borderRadius: BorderRadius.circular(AppRadius.sm)),
               child: Icon(LucideIcons.globe, size: 18, color: c.primary),
             ),
             const SizedBox(width: 12),
@@ -149,11 +156,11 @@ class CountryPickerField extends StatelessWidget {
                   ? Text(hint ?? t('completeProfile.selectCountry'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontFamily: kAppFont, fontSize: 15, fontWeight: FontWeight.w500, color: c.textMuted))
+                      style: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w500, color: c.textMuted))
                   : Text(selected.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontFamily: kAppFont, fontSize: 15, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                      style: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w700, color: c.textPrimary)),
             ),
             if (selected != null) ...[
               const SizedBox(width: 8),
@@ -204,7 +211,7 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
           child: Text(
             t('completeProfile.selectCountry'),
             textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: kAppFont, fontSize: 18, fontWeight: FontWeight.w800, color: c.textPrimary),
+            style: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.title, fontWeight: FontWeight.w800, color: c.textPrimary),
           ),
         ),
         Padding(
@@ -241,7 +248,7 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                       const SizedBox(height: 12),
                       Text(
                         t('common.noResults'),
-                        style: TextStyle(fontFamily: kAppFont, fontSize: 15, fontWeight: FontWeight.w600, color: c.textSecondary),
+                        style: TextStyle(fontFamily: kAppFont, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, color: c.textSecondary),
                       ),
                     ]),
                   ),
@@ -256,14 +263,14 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Material(
                         color: active ? c.primarySoft : c.bgCard,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           onTap: () => Navigator.pop(context, x),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               border: Border.all(color: active ? c.primary.withValues(alpha: 0.35) : c.border),
                               boxShadow: active ? null : [BoxShadow(color: c.shadow, blurRadius: 4)],
                             ),
@@ -274,13 +281,13 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: active ? c.primary.withValues(alpha: 0.15) : c.bgElevated,
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(AppRadius.sm),
                                 ),
                                 child: Text(
                                   x.code,
                                   style: TextStyle(
                                     fontFamily: kAppFont,
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.label,
                                     fontWeight: FontWeight.w800,
                                     color: active ? c.primary : c.textSecondary,
                                   ),
@@ -294,7 +301,7 @@ class _CountryPickerSheetState extends State<_CountryPickerSheet> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: kAppFont,
-                                    fontSize: 15,
+                                    fontSize: AppFontSize.bodyLg,
                                     fontWeight: active ? FontWeight.w800 : FontWeight.w600,
                                     color: c.textPrimary,
                                   ),
@@ -333,14 +340,14 @@ class _DialChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: emphasized ? c.primary.withValues(alpha: 0.12) : c.bgElevated,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(color: emphasized ? c.primary.withValues(alpha: 0.25) : c.border),
         ),
         child: Text(
           text,
           style: TextStyle(
             fontFamily: kAppFont,
-            fontSize: 13,
+            fontSize: AppFontSize.bodySm,
             fontWeight: FontWeight.w700,
             color: emphasized ? c.primary : c.textSecondary,
           ),

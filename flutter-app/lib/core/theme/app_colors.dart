@@ -133,10 +133,14 @@ class AppColors extends ThemeExtension<AppColors> {
 }
 
 class AppRadius {
-  static const sm = 12.0;
-  static const md = 16.0;
-  static const lg = 20.0;
-  static const xl = 24.0;
+  AppRadius._();
+  static const xxs = 4.0; // progress bars, tiny tags
+  static const xs = 8.0; // chips, thumbnails
+  static const sm = 12.0; // inputs, small cards, snackbars
+  static const md = 16.0; // cards, tiles, buttons
+  static const lg = 20.0; // dialogs, big cards
+  static const xl = 24.0; // bottom sheets, hero cards
+  static const pill = 999.0; // fully rounded
 }
 
 extension AppColorsX on BuildContext {

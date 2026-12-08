@@ -19,6 +19,7 @@ import 'conversation_cache.dart';
 import 'message_contract.dart';
 import 'message_outbox.dart';
 import 'open_private.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/ShareMessageView.vue — forward a message (or a short film share) to a conversation or contact.
 class ShareMessageScreen extends ConsumerStatefulWidget {
@@ -218,7 +219,7 @@ class _ShareMessageScreenState extends ConsumerState<ShareMessageScreen> {
     final forward = Icon(LucideIcons.forward, size: 16, color: c.textMuted);
     Widget title(String s) => Padding(
           padding: const EdgeInsets.only(bottom: 8, top: 4),
-          child: Text(s, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textMuted)),
+          child: Text(s, style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textMuted)),
         );
 
     return Stack(children: [
@@ -279,7 +280,7 @@ class _ShareMessageScreenState extends ConsumerState<ShareMessageScreen> {
               child: Text(
                 q.isNotEmpty ? t('conversationChat.noSearchResults') : t('conversationChat.noOtherConversations'),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: c.textMuted, fontSize: 14),
+                style: TextStyle(color: c.textMuted, fontSize: AppFontSize.body),
               ),
             ),
         ],

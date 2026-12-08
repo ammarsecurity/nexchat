@@ -11,6 +11,8 @@ import 'short_film_downloads.dart';
 import 'short_film_engagement.dart';
 import 'short_films_controller.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 enum LibraryTab { watchLater, downloads, likes }
 
@@ -282,7 +284,7 @@ class _LibrarySegmentedTabsState extends State<_LibrarySegmentedTabs> {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: DramaWave.elevated,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: DramaWave.hairline),
       ),
       child: LayoutBuilder(builder: (context, box) {
@@ -297,7 +299,7 @@ class _LibrarySegmentedTabsState extends State<_LibrarySegmentedTabs> {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: DramaWave.goldSoft,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(color: DramaWave.gold.withValues(alpha: 0.45)),
                 ),
               ),
@@ -319,7 +321,7 @@ class _LibrarySegmentedTabsState extends State<_LibrarySegmentedTabs> {
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.label,
                             height: 1.2,
                             fontWeight: index == i ? FontWeight.w800 : FontWeight.w600,
                             color: index == i ? DramaWave.gold : DramaWave.muted,
@@ -401,7 +403,7 @@ class _FilmList extends StatelessWidget {
           return Material(
             color: DramaWave.surface,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               side: const BorderSide(color: DramaWave.hairline),
             ),
             clipBehavior: Clip.antiAlias,
@@ -413,7 +415,7 @@ class _FilmList extends StatelessWidget {
                 child: Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                       child: SizedBox(
                         width: 64,
                         height: 88,
@@ -457,7 +459,7 @@ class _FilmList extends StatelessWidget {
                                   t('shortFilms.downloaded'),
                                   style: const TextStyle(
                                     color: DramaWave.gold,
-                                    fontSize: 11,
+                                    fontSize: AppFontSize.caption,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -469,9 +471,9 @@ class _FilmList extends StatelessWidget {
                     ),
                     Material(
                       color: DramaWave.elevated,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                         onTap: () => onMenu(f),
                         child: const SizedBox(
                           width: 40,

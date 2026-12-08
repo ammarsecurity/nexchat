@@ -123,7 +123,8 @@
     "quickActions": "Shortcuts",
     "exploreFilms": "Browse short films",
     "exploreFilmsHint": "Series and new clips every day",
-    "openChatsHint": "Continue your recent chats"
+    "openChatsHint": "Continue your recent chats",
+    "startNow": "Start now"
   },
   "profile": {
     "title": "Profile",
@@ -252,11 +253,15 @@
     "updateAvailable": "App update",
     "updateAvailableDesc": "A new version is available. Tap to download",
     "checkForUpdate": "Check for updates",
-    "checkingUpdate": "Checking..."
+    "checkingUpdate": "Checking...",
+    "editProfile": "Edit profile",
+    "privacy": "Privacy",
+    "activity": "Activity",
+    "help": "Help & about"
   },
   "login": {
     "title": "Welcome back",
-    "subtitle": "Sign in with your username or phone number",
+    "subtitle": "Sign in with your phone number and password",
     "name": "Username or phone number",
     "username": "Username",
     "modeUsername": "Username",
@@ -273,7 +278,10 @@
     "newUserAction": "Create a free account now",
     "forgotPassword": "Forgot password?",
     "privacyPolicy": "Privacy policy",
-    "termsOfService": "Terms of use"
+    "termsOfService": "Terms of use",
+    "errPhone": "Enter your phone number",
+    "errUsername": "Enter your username",
+    "errPassword": "Enter your password"
   },
   "otp": {
     "completeSubtitle": "Enter your number and we'll send a WhatsApp verification code",
@@ -361,7 +369,24 @@
     "termsOfService": "Terms of use",
     "agreePrefix": "I agree to the",
     "agreeMid": " and ",
-    "acceptLegalAria": "Accept privacy policy and terms of use"
+    "acceptLegalAria": "Accept privacy policy and terms of use",
+    "stepOf": "Step {n} of {total}",
+    "next": "Next",
+    "stepNameTitle": "What's your name?",
+    "stepNameSub": "People will see this name in the app. You can change it later.",
+    "stepPhoneTitle": "Your phone number",
+    "stepPhoneSub": "You'll use it to sign in and recover your account if you forget your password.",
+    "stepPhoneSubOtp": "We'll send a confirmation code to this number on WhatsApp.",
+    "stepPasswordTitle": "Choose a password",
+    "stepPasswordSub": "Keep it safe — you'll need it every time you sign in.",
+    "stepAboutTitle": "Last step!",
+    "errName": "Enter your name to continue",
+    "errPhoneEmpty": "Enter your phone number to continue",
+    "errPhone": "That phone number doesn't look right",
+    "errPassword": "Password must be at least 4 characters",
+    "errBirth": "Pick your birth date (day, month and year)",
+    "errGender": "Pick your gender",
+    "errAccept": "Tick the box to accept the terms to continue"
   },
   "terms": {
     "title": "Terms of use",
@@ -780,7 +805,7 @@
   "conversationChat": {
     "refreshFailed": "Could not refresh messages. Try again.",
     "copy": "Copy",
-    "copied": "Text copied",
+    "copied": "Copied!",
     "quoteUnavailable": "Message unavailable",
     "empty": "Start the conversation with your first message! 👋",
     "typing": "Typing...",
@@ -804,8 +829,6 @@
     "shareCodeDesc": "Share your code with {name} or anyone to connect with you",
     "shareCodeMessage": "My contact code: {code}",
     "sendInChat": "Send",
-    "copy": "Copy",
-    "copied": "Copied!",
     "attachOrVoice": "Attach or voice",
     "inputMenuTitle": "Emoji and image",
     "attachSheetTitle": "Attach",
@@ -1010,5 +1033,35 @@
     "statusAccepted": "Accepted",
     "statusDeclined": "Declined",
     "statusCancelled": "Missed"
+  },
+  "auth": {
+    "phoneTitle": "Welcome 👋",
+    "phoneSub": "Enter your phone number to sign in or create an account",
+    "continue": "Continue",
+    "passwordSub": "Enter your password to sign in",
+    "newTitle": "New account",
+    "newSub": "One more step — fill in your details",
+    "noAccountNote": "There's no account with this number. Fill in the details below to create one.",
+    "createAccount": "Create account",
+    "changeNumber": "Change",
+    "noAccountCreate": "No account? Create one with this number"
+  },
+  "report": {
+    "title": "Report user",
+    "subtitle": "Choose a reason. Our team reviews reports within 24 hours, and the user won't know you reported them.",
+    "reason_spam": "Spam or scam",
+    "reason_harassment": "Harassment, abuse or bullying",
+    "reason_sexual": "Sexual or inappropriate content",
+    "reason_violence": "Violence, threats or hate",
+    "reason_fake": "Fake account or impersonation",
+    "reason_underage": "User is under 18",
+    "reason_other": "Something else",
+    "sent": "Report sent, thank you",
+    "report": "Report",
+    "block": "Block",
+    "blockTitle": "Block {name}?",
+    "blockText": "They won't be able to message you, call you or see your stories. You can unblock them in Settings.",
+    "blockConfirm": "Block",
+    "blocked": "User blocked"
   }
 }

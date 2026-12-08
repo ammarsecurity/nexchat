@@ -91,12 +91,29 @@ public class AuthController(AppDbContext db, JwtService jwt, OtpService otp, Evo
         return Ok(new AuthResponse(token, user.Id, user.Name, user.Gender, user.UniqueCode, user.Avatar, user.IsFeatured, NeedsProfileContact: false));
     }
 
+    /// <summary>
+    /// خطوة الدخول الموحّد: هل يوجد حساب بهذا الرقم؟ (نعم → كلمة المرور، لا → إكمال التسجيل).
+    /// </summary>
+    [HttpPost("check-phone")]
+    public async Task<ActionResult> CheckPhone(CheckPhoneRequest req, CancellationToken ct)
+    {
+        var countryCode = (req.CountryCode ?? "").Trim().TrimStart('+');
+        var phoneNational = (req.PhoneNumber ?? "").Trim().Replace(" ", "").Replace("-", "");
+        if (!PhoneValidationService.TryValidate(countryCode, phoneNational, out var fullPhone, out var phoneError))
+            return BadRequest(new { message = phoneError });
+
+        var candidates = LoginPhoneCandidates(fullPhone);
+        candidates.Add(fullPhone);
+        var exists = await db.Users.AnyAsync(u => u.PhoneNumber != null && candidates.Contains(u.PhoneNumber), ct);
+        return Ok(new { exists, phone = fullPhone });
+    }
+
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest req)
     {
         var login = (req.Name ?? "").Trim();
         if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(req.Password))
-            return Unauthorized(new { message = "اسم أو كلمة مرور غير صحيحة" });
+            return Unauthorized(new { message = "رقم الهاتف أو كلمة المرور غير صحيحة" });
 
         User? user = null;
 
@@ -116,7 +133,7 @@ public class AuthController(AppDbContext db, JwtService jwt, OtpService otp, Evo
         }
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(req.Password, user.PasswordHash))
-            return Unauthorized(new { message = "اسم أو كلمة مرور غير صحيحة" });
+            return Unauthorized(new { message = "رقم الهاتف أو كلمة المرور غير صحيحة" });
 
         if (user.IsBanned)
             return Forbid();

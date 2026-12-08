@@ -5,6 +5,7 @@ import '../core/i18n/i18n.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import 'widgets.dart';
+import '../core/theme/tokens.dart';
 
 /// Full-screen offline state — matches EmptyState + brand tokens.
 class NoConnectionView extends StatelessWidget {
@@ -65,7 +66,7 @@ class NoConnectionView extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: kAppFont,
                           color: c.textPrimary,
-                          fontSize: 22,
+                          fontSize: AppFontSize.headlineLg,
                           fontWeight: FontWeight.w700,
                           height: 1.3,
                           decoration: TextDecoration.none,
@@ -78,7 +79,7 @@ class NoConnectionView extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: kAppFont,
                           color: c.textSecondary,
-                          fontSize: 15,
+                          fontSize: AppFontSize.bodyLg,
                           fontWeight: FontWeight.w500,
                           height: 1.6,
                           decoration: TextDecoration.none,
@@ -172,21 +173,21 @@ class OfflineBanner extends StatelessWidget {
                       t('noConnection.offlineBanner'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: clean.copyWith(fontSize: 13, fontWeight: FontWeight.w600, height: 1.2),
+                      style: clean.copyWith(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, height: 1.2),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Material(
                     color: c.primary,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     child: InkWell(
                       onTap: onRetry,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                         child: Text(
                           t('noConnection.retry'),
-                          style: clean.copyWith(fontSize: 12, fontWeight: FontWeight.w700, height: 1.1),
+                          style: clean.copyWith(fontSize: AppFontSize.label, fontWeight: FontWeight.w700, height: 1.1),
                         ),
                       ),
                     ),

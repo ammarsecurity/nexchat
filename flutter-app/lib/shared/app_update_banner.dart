@@ -7,6 +7,7 @@ import '../core/i18n/i18n.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../services/update_check.dart';
+import '../core/theme/tokens.dart';
 
 /// In-app notice on Home / Conversations when a newer version is published.
 class AppUpdateBanner extends ConsumerWidget {
@@ -35,14 +36,14 @@ class AppUpdateBanner extends ConsumerWidget {
       child: Material(
         color: c.primarySoft,
         elevation: 0,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
           onTap: url == null ? null : open,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: Container(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(color: c.primaryMuted),
             ),
             child: Row(children: [
@@ -60,7 +61,7 @@ class AppUpdateBanner extends ConsumerWidget {
                     t('update.bannerTitle'),
                     style: TextStyle(
                       fontFamily: kAppFont,
-                      fontSize: 15,
+                      fontSize: AppFontSize.bodyLg,
                       fontWeight: FontWeight.w800,
                       height: 1.3,
                       color: c.textPrimary,
@@ -71,7 +72,7 @@ class AppUpdateBanner extends ConsumerWidget {
                     desc,
                     style: TextStyle(
                       fontFamily: kAppFont,
-                      fontSize: 13,
+                      fontSize: AppFontSize.bodySm,
                       height: 1.4,
                       color: c.textSecondary,
                     ),
@@ -84,13 +85,13 @@ class AppUpdateBanner extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     gradient: AppColors.brandGradient,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text(
                     t('update.updateNow'),
                     style: const TextStyle(
                       fontFamily: kAppFont,
-                      fontSize: 13,
+                      fontSize: AppFontSize.bodySm,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),

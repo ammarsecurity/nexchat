@@ -14,6 +14,8 @@ import '../../shared/banner_strip.dart';
 import '../../shared/widgets.dart';
 import 'instant_theme.dart';
 import 'matching_controller.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Searching state for Instant Chat — InstantTheme (violet), no NX-code tips.
 class MatchingScreen extends ConsumerStatefulWidget {
@@ -128,7 +130,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.72),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(color: InstantTheme.violetSoft),
             ),
             child: Row(
@@ -136,7 +138,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                 Container(
                   width: 36,
                   height: 36,
-                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(11)),
+                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppRadius.sm)),
                   alignment: Alignment.center,
                   child: Icon(icon, size: 17, color: iconColor),
                 ),
@@ -147,7 +149,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: AppFontSize.bodySm,
                       fontWeight: FontWeight.w700,
                       height: 1.3,
                       color: InstantTheme.ink,
@@ -183,7 +185,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                           child: Text(
                             t('matching.title'),
                             style: const TextStyle(
-                              fontSize: 24,
+                              fontSize: AppFontSize.display,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.3,
                               color: InstantTheme.ink,
@@ -195,11 +197,11 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                           child: Material(
                             color: Colors.white.withValues(alpha: 0.85),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               side: const BorderSide(color: InstantTheme.violetSoft),
                             ),
                             child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               onTap: _cancelling ? null : _cancel,
                               child: const SizedBox(
                                 width: 42,
@@ -281,7 +283,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                     Text(
                                       '${t('matching.searching')}$_dots',
                                       style: const TextStyle(
-                                        fontSize: 12.5,
+                                        fontSize: AppFontSize.bodySm,
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 0.4,
                                         color: InstantTheme.violet,
@@ -294,7 +296,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                   t('matching.searchingFor'),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                    fontSize: 20,
+                                    fontSize: AppFontSize.headline,
                                     fontWeight: FontWeight.w800,
                                     height: 1.35,
                                     color: InstantTheme.ink,
@@ -327,7 +329,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                             padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.78),
-                              borderRadius: BorderRadius.circular(22),
+                              borderRadius: BorderRadius.circular(AppRadius.xl),
                               border: Border.all(color: InstantTheme.violetSoft),
                             ),
                             child: Column(
@@ -336,7 +338,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                 Text(
                                   t('matching.tipsTitle'),
                                   style: const TextStyle(
-                                    fontSize: 14,
+                                    fontSize: AppFontSize.body,
                                     fontWeight: FontWeight.w800,
                                     color: InstantTheme.ink,
                                   ),
@@ -353,7 +355,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                           height: 34,
                                           decoration: BoxDecoration(
                                             color: InstantTheme.violetSoft,
-                                            borderRadius: BorderRadius.circular(11),
+                                            borderRadius: BorderRadius.circular(AppRadius.sm),
                                           ),
                                           child: Icon(tip.$2, size: 16, color: InstantTheme.violet),
                                         ),
@@ -364,7 +366,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                             child: Text(
                                               tip.$1,
                                               style: TextStyle(
-                                                fontSize: 13,
+                                                fontSize: AppFontSize.bodySm,
                                                 height: 1.4,
                                                 fontWeight: FontWeight.w500,
                                                 color: InstantTheme.ink.withValues(alpha: 0.72),
@@ -395,11 +397,11 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                       child: Material(
                         color: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           side: BorderSide(color: InstantTheme.violet.withValues(alpha: 0.18)),
                         ),
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
                           onTap: _cancelling ? null : _cancel,
                           child: SizedBox(
                             height: 52,
@@ -411,7 +413,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> with TickerProv
                                 Text(
                                   t('matching.cancelSearch'),
                                   style: TextStyle(
-                                    fontSize: 15,
+                                    fontSize: AppFontSize.bodyLg,
                                     fontWeight: FontWeight.w700,
                                     color: InstantTheme.violetDeep.withValues(alpha: 0.85),
                                   ),

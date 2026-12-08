@@ -51,7 +51,8 @@ Future<UpdateInfo?> fetchUpdateInfo() async {
     final android = '${config['downloadUrl'] ?? config['download_url'] ?? ''}'.trim();
     final ios = '${config['iosDownloadUrl'] ?? config['ios_download_url'] ?? ''}'.trim();
     var url = Platform.isIOS ? ios : android;
-    if (!_validUrl(url)) url = _validUrl(android) ? android : (_validUrl(ios) ? ios : '');
+    // iOS may only link to the App Store (guideline 2.5.2 / 3.1.1) — never fall back to the Android download.
+    if (!_validUrl(url) && !Platform.isIOS) url = _validUrl(android) ? android : '';
     final cmpMin = compareVersions(current, minVersion);
     return UpdateInfo(
       hasUpdate: cmpMin < 0 || compareVersions(current, latest) < 0,

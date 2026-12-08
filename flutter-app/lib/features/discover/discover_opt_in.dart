@@ -14,6 +14,7 @@ import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
 import 'discover_theme.dart';
+import '../../core/theme/tokens.dart';
 
 /// Local “already asked” flag — per account. Server `discoverEnabled` is authoritative for feed.
 String _askedKey(String userId) => 'nexchat_discover_optin_asked_$userId';
@@ -156,7 +157,7 @@ class DiscoverOptInOverlay extends ConsumerWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: context.colors.bgCard,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
                   boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 28, offset: Offset(0, 12))],
                 ),
                 child: Padding(
@@ -179,7 +180,7 @@ class DiscoverOptInOverlay extends ConsumerWidget {
                         t('discover.optInTitle'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: AppFontSize.headline,
                           fontWeight: FontWeight.w800,
                           color: context.colors.textPrimary,
                           height: 1.25,
@@ -190,7 +191,7 @@ class DiscoverOptInOverlay extends ConsumerWidget {
                         t('discover.optInBody'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppFontSize.body,
                           height: 1.45,
                           color: context.colors.textSecondary,
                         ),
@@ -202,12 +203,12 @@ class DiscoverOptInOverlay extends ConsumerWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: DiscoverTheme.ctaGradient,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
                           child: Material(
                             color: Colors.transparent,
                             child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               onTap: () async {
                                 final ok = await ref.read(discoverOptInProvider.notifier).setEnabled(true);
                                 if (!context.mounted) return;
@@ -220,7 +221,7 @@ class DiscoverOptInOverlay extends ConsumerWidget {
                               child: Center(
                                 child: Text(
                                   t('discover.optInEnable'),
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15),
+                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: AppFontSize.bodyLg),
                                 ),
                               ),
                             ),

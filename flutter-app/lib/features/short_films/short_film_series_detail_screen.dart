@@ -12,6 +12,8 @@ import 'short_film_cache.dart';
 import 'short_film_engagement.dart';
 import 'short_films_controller.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 class ShortFilmSeriesDetailScreen extends ConsumerStatefulWidget {
   const ShortFilmSeriesDetailScreen({super.key, required this.seriesId});
@@ -154,7 +156,7 @@ class _ShortFilmSeriesDetailScreenState extends ConsumerState<ShortFilmSeriesDet
                       child: DecoratedBox(
                         decoration: const BoxDecoration(
                           color: DramaWave.bg,
-                          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -166,7 +168,7 @@ class _ShortFilmSeriesDetailScreenState extends ConsumerState<ShortFilmSeriesDet
                                 height: 4,
                                 decoration: BoxDecoration(
                                   color: DramaWave.hairline,
-                                  borderRadius: BorderRadius.circular(99),
+                                  borderRadius: BorderRadius.circular(AppRadius.pill),
                                 ),
                               ),
                             ),
@@ -191,7 +193,7 @@ class _ShortFilmSeriesDetailScreenState extends ConsumerState<ShortFilmSeriesDet
                                             _descExpanded ? t('shortFilms.showLess') : t('shortFilms.showMore'),
                                             style: const TextStyle(
                                               color: DramaWave.gold,
-                                              fontSize: 13,
+                                              fontSize: AppFontSize.bodySm,
                                               fontWeight: FontWeight.w700,
                                             ),
                                           ),
@@ -210,7 +212,7 @@ class _ShortFilmSeriesDetailScreenState extends ConsumerState<ShortFilmSeriesDet
                                     margin: const EdgeInsetsDirectional.only(end: 8),
                                     decoration: BoxDecoration(
                                       color: DramaWave.gold,
-                                      borderRadius: BorderRadius.circular(99),
+                                      borderRadius: BorderRadius.circular(AppRadius.pill),
                                     ),
                                   ),
                                   Text(t('shortFilms.episodes'), style: DramaWave.title(size: 16)),
@@ -219,7 +221,7 @@ class _ShortFilmSeriesDetailScreenState extends ConsumerState<ShortFilmSeriesDet
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
                                       color: DramaWave.elevated,
-                                      borderRadius: BorderRadius.circular(99),
+                                      borderRadius: BorderRadius.circular(AppRadius.pill),
                                       border: Border.all(color: DramaWave.hairline),
                                     ),
                                     child: Text(
@@ -364,11 +366,11 @@ class _SeriesHero extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(colors: [DramaWave.gold, DramaWave.goldDeep]),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(AppRadius.xs),
                   ),
                   child: Text(
                     t('shortFilms.exclusive'),
-                    style: const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.w800),
+                    style: const TextStyle(color: Colors.black, fontSize: AppFontSize.micro, fontWeight: FontWeight.w800),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -404,7 +406,7 @@ class _SeriesHero extends StatelessWidget {
                                 side: BorderSide(color: Colors.white.withValues(alpha: 0.35)),
                                 minimumSize: const Size(0, 46),
                                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -473,12 +475,12 @@ class _GoldButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Ink(
           height: 46,
           decoration: BoxDecoration(
             gradient: const LinearGradient(colors: [DramaWave.gold, DramaWave.goldDeep]),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             boxShadow: [
               BoxShadow(
                 color: DramaWave.gold.withValues(alpha: 0.35),
@@ -494,7 +496,7 @@ class _GoldButton extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w800, fontSize: 14),
+                style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w800, fontSize: AppFontSize.body),
               ),
             ],
           ),
@@ -552,11 +554,11 @@ class _EpisodeCell extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
         child: Ink(
           decoration: BoxDecoration(
             color: highlight ? DramaWave.goldSoft : DramaWave.elevated,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             border: Border.all(
               color: highlight ? DramaWave.gold : DramaWave.hairline,
               width: highlight ? 1.5 : 1,
@@ -567,7 +569,7 @@ class _EpisodeCell extends StatelessWidget {
               '$number',
               style: TextStyle(
                 color: highlight ? DramaWave.gold : DramaWave.ink,
-                fontSize: 16,
+                fontSize: AppFontSize.titleSm,
                 fontWeight: FontWeight.w800,
               ),
             ),

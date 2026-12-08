@@ -8,6 +8,8 @@ import '../../core/theme/layout.dart';
 import 'short_films_controller.dart';
 import 'short_films_hub_screen.dart';
 import 'short_films_theme.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Full-grid catalog for series or standalone films (opened via «عرض الكل»).
 class ShortFilmsCatalogScreen extends ConsumerStatefulWidget {
@@ -126,7 +128,7 @@ class _ShortFilmsCatalogScreenState extends ConsumerState<ShortFilmsCatalogScree
             padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
             decoration: BoxDecoration(
               color: DramaWave.elevated,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Row(
               children: [
@@ -136,7 +138,7 @@ class _ShortFilmsCatalogScreenState extends ConsumerState<ShortFilmsCatalogScree
                   child: TextField(
                     controller: _search,
                     onChanged: _store.setSearch,
-                    style: const TextStyle(color: DramaWave.ink, fontSize: 14, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: DramaWave.ink, fontSize: AppFontSize.body, fontWeight: FontWeight.w600),
                     cursorColor: DramaWave.gold,
                     decoration: InputDecoration(
                       isDense: true,
@@ -145,7 +147,7 @@ class _ShortFilmsCatalogScreenState extends ConsumerState<ShortFilmsCatalogScree
                       focusedBorder: InputBorder.none,
                       filled: false,
                       hintText: t('shortFilms.searchPlaceholder'),
-                      hintStyle: const TextStyle(color: DramaWave.muted, fontSize: 13, fontWeight: FontWeight.w500),
+                      hintStyle: const TextStyle(color: DramaWave.muted, fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w500),
                     ),
                   ),
                 ),

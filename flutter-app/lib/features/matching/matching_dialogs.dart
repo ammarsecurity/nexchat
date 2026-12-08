@@ -13,6 +13,7 @@ import '../../shared/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../services/ring_sound.dart';
 import 'matching_controller.dart';
+import '../../core/theme/tokens.dart';
 
 const _accentGradient = LinearGradient(colors: [Color(0xFF2563EB), Color(0xFF60A5FA)]);
 const _gold = Color(0xFFFACC15);
@@ -51,7 +52,7 @@ class _SheetOverlay extends StatelessWidget {
                     padding: EdgeInsets.fromLTRB(16, 10, 16, 16 + pad.bottom),
                     decoration: BoxDecoration(
                       color: c.bgCard,
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
                       border: Border(
                         top: BorderSide(color: featured ? _gold.withValues(alpha: 0.35) : c.border),
                         left: BorderSide(color: c.border),
@@ -64,7 +65,7 @@ class _SheetOverlay extends StatelessWidget {
                         width: 40,
                         height: 4,
                         margin: const EdgeInsets.only(bottom: 14),
-                        decoration: BoxDecoration(color: c.textMuted.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
+                        decoration: BoxDecoration(color: c.textMuted.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(AppRadius.pill)),
                       ),
                       child,
                     ]),
@@ -116,7 +117,7 @@ class _RequestAvatar extends StatelessWidget {
         child: isImage
             ? Image.network(Api.absoluteUrl(a)!, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox())
             : Text(a.isNotEmpty ? a : letter,
-                style: TextStyle(fontSize: a.isNotEmpty ? 38 : 32, fontWeight: FontWeight.w700, color: c.primary, height: 1)),
+                style: TextStyle(fontSize: a.isNotEmpty ? 38 : AppFontSize.hero, fontWeight: FontWeight.w700, color: c.primary, height: 1)),
       ),
       if (featured)
         PositionedDirectional(
@@ -155,19 +156,19 @@ class _SheetButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: accent ? null : bg,
           gradient: accent ? _accentGradient : null,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           border: border == null ? null : Border.all(color: border),
           boxShadow: accent ? const [BoxShadow(color: Color(0x592563EB), blurRadius: 18, offset: Offset(0, 6))] : null,
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             onTap: onTap,
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(icon, size: 18, color: fg),
               const SizedBox(width: 8),
-              Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontSize: kind == 'exit' ? 14 : 15, fontWeight: FontWeight.w700))),
+              Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontSize: kind == 'exit' ? AppFontSize.body : AppFontSize.bodyLg, fontWeight: FontWeight.w700))),
             ]),
           ),
         ),
@@ -255,7 +256,7 @@ class _IncomingConnectionRequestOverlayState extends ConsumerState<IncomingConne
         const SizedBox(height: 2),
         _RequestAvatar(avatar: r.requesterAvatar, name: r.requesterName, size: 84, featured: r.requesterIsFeatured),
         const SizedBox(height: 14),
-        Text(t('incomingRequest.title'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: c.textPrimary)),
+        Text(t('incomingRequest.title'), style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w800, color: c.textPrimary)),
         const SizedBox(height: 8),
         Text.rich(
           TextSpan(children: [
@@ -270,7 +271,7 @@ class _IncomingConnectionRequestOverlayState extends ConsumerState<IncomingConne
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: c.textSecondary, height: 1.45),
+          style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary, height: 1.45),
         ),
         const SizedBox(height: 20),
         Row(children: [
@@ -365,7 +366,7 @@ class _RandomMatchConsentOverlayState extends ConsumerState<RandomMatchConsentOv
       featured: featured,
       onBackdrop: () => _declineOrSkip(sid),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text(t('randomMatch.hint'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.textSecondary, height: 1.5)),
+        Text(t('randomMatch.hint'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary, height: 1.5)),
         const SizedBox(height: 16),
         _RequestAvatar(avatar: p.s('avatar'), name: name, size: 88, featured: featured, crownBottom: true),
         const SizedBox(height: 12),
@@ -379,14 +380,14 @@ class _RandomMatchConsentOverlayState extends ConsumerState<RandomMatchConsentOv
               ),
           ]),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.textPrimary),
+          style: TextStyle(fontSize: AppFontSize.headline, fontWeight: FontWeight.w800, color: c.textPrimary),
         ),
         const SizedBox(height: 4),
         if (code != null && code.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text('${t('randomMatch.publicId')}: $code',
-                style: TextStyle(fontSize: 13, color: c.textSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
+                style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
           ),
         if (_waitingPeer)
           Padding(
@@ -394,7 +395,7 @@ class _RandomMatchConsentOverlayState extends ConsumerState<RandomMatchConsentOv
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: c.textSecondary)),
               const SizedBox(width: 8),
-              Text(t('randomMatch.waitingPeer'), style: TextStyle(fontSize: 14, color: c.textSecondary)),
+              Text(t('randomMatch.waitingPeer'), style: TextStyle(fontSize: AppFontSize.body, color: c.textSecondary)),
             ]),
           ),
         const SizedBox(height: 4),
@@ -419,7 +420,7 @@ class _RandomMatchConsentOverlayState extends ConsumerState<RandomMatchConsentOv
         const SizedBox(height: 10),
         _SheetButton(icon: LucideIcons.logOut, label: t('randomMatch.exitRandom'), kind: 'exit', height: 46, onTap: _acting ? null : () => _exit(sid)),
         const SizedBox(height: 14),
-        Text(t('randomMatch.legalHint'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.textMuted, height: 1.45)),
+        Text(t('randomMatch.legalHint'), textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted, height: 1.45)),
       ]),
     );
   }

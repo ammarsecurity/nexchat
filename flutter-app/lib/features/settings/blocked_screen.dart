@@ -7,6 +7,7 @@ import '../../core/network/api_client.dart';
 import '../../core/network/network_status.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/BlockedView.vue
 class BlockedScreen extends StatefulWidget {
@@ -86,7 +87,7 @@ class _BlockedScreenState extends State<BlockedScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                           shape: const StadiumBorder(),
                         ),
-                        child: Text(t('blocked.unblock'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                        child: Text(t('blocked.unblock'), style: const TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700)),
                       ),
                     ),
                   ),

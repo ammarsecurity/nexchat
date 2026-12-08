@@ -4,6 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/i18n/i18n.dart';
 import '../../core/theme/layout.dart';
+import '../../core/theme/tokens.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Visual language shared with [OnboardingScreen]: hero photo + soft wave card.
 const kAuthBlue = Color(0xFF0084FF);
@@ -67,7 +69,7 @@ class _DesktopAuthShell extends StatelessWidget {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final compact = isCompactDesktopAuth(context);
     final width = MediaQuery.sizeOf(context).width;
-    final showHero = width >= 980;
+    final showHero = width >= 880;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
@@ -147,7 +149,7 @@ class _DesktopHeroPanel extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                     border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                   ),
                   child: const Text(
@@ -155,7 +157,7 @@ class _DesktopHeroPanel extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w800,
-                      fontSize: 13,
+                      fontSize: AppFontSize.bodySm,
                       letterSpacing: 0.4,
                     ),
                   ),
@@ -165,7 +167,7 @@ class _DesktopHeroPanel extends StatelessWidget {
                   t('splash.tagline'),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 32,
+                    fontSize: AppFontSize.hero,
                     fontWeight: FontWeight.w800,
                     height: 1.25,
                   ),
@@ -175,7 +177,7 @@ class _DesktopHeroPanel extends StatelessWidget {
                   t('onboarding.slide1Desc'),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 15,
+                    fontSize: AppFontSize.bodyLg,
                     fontWeight: FontWeight.w500,
                     height: 1.5,
                   ),
@@ -228,7 +230,7 @@ class _DesktopFormPane extends StatelessWidget {
                 ),
                 label: Text(
                   t('common.back'),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: AppFontSize.body),
                 ),
               ),
             ),
@@ -323,9 +325,16 @@ class _MobileAuthShell extends StatelessWidget {
               bottom: 0,
               child: CustomPaint(
                 painter: const AuthWaveCardPainter(),
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(24, 44, 24, pad.bottom + 12),
-                  child: child,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  // Tablets / wide phones in landscape: keep a phone-width form.
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(24, 44, 24, pad.bottom + 12),
+                      child: child,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -457,7 +466,7 @@ class AuthPillCta extends StatelessWidget {
                       label,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 17,
+                        fontSize: AppFontSize.title,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -501,7 +510,7 @@ class AuthHeroTitle extends StatelessWidget {
           title,
           textAlign: align,
           style: TextStyle(
-            fontSize: desktop ? 30 : 26,
+            fontSize: desktop ? 30 : AppFontSize.displayLg,
             fontWeight: FontWeight.w800,
             color: kAuthTitle,
             height: 1.25,
@@ -512,7 +521,7 @@ class AuthHeroTitle extends StatelessWidget {
           subtitle,
           textAlign: align,
           style: TextStyle(
-            fontSize: desktop ? 14.5 : 14,
+            fontSize: desktop ? AppFontSize.bodyLg : AppFontSize.body,
             fontWeight: FontWeight.w500,
             color: kAuthBody,
             height: 1.55,

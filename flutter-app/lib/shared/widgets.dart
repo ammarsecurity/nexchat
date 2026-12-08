@@ -12,6 +12,7 @@ import '../core/network/api_client.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/layout.dart';
+import '../core/theme/tokens.dart';
 
 /// `.btn-primary` / `.update-btn` — the brand gradient button.
 class GradientButton extends StatelessWidget {
@@ -50,7 +51,7 @@ class GradientButton extends StatelessWidget {
                         Flexible(
                           child: Text(label,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                              style: const TextStyle(color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w600)),
                         ),
                       ],
                     ),
@@ -80,14 +81,14 @@ class SoftButton extends StatelessWidget {
       height: height,
       child: Material(
         color: c.bgElevated,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
           onTap: onPressed,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: Container(
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
               border: Border.all(color: c.border),
             ),
             child: Row(
@@ -98,7 +99,7 @@ class SoftButton extends StatelessWidget {
                 Text(
                   label,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: kAppFont, fontWeight: FontWeight.w700, fontSize: 15, color: fg),
+                  style: TextStyle(fontFamily: kAppFont, fontWeight: FontWeight.w700, fontSize: AppFontSize.bodyLg, color: fg),
                 ),
               ],
             ),
@@ -236,7 +237,7 @@ class GlassIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final radius = BorderRadius.circular(14);
+    final radius = BorderRadius.circular(AppRadius.md);
     final iconColor = overlay ? Colors.white : (color ?? c.textPrimary);
     return Material(
       color: Colors.transparent,
@@ -296,7 +297,7 @@ class AppTabHeader extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.textPrimary, height: 1.2),
+              style: TextStyle(fontSize: AppFontSize.headlineLg, fontWeight: FontWeight.w800, color: c.textPrimary, height: 1.2),
             ),
           ),
           if (actions.isNotEmpty) Row(mainAxisSize: MainAxisSize.min, children: actions),
@@ -358,7 +359,7 @@ class ModernPage extends StatelessWidget {
                   title,
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary),
+                  style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, color: c.textPrimary),
                 ),
               ),
               const SizedBox(width: 10),
@@ -417,7 +418,7 @@ class PageHeader extends StatelessWidget {
               textAlign: showBack ? TextAlign.center : TextAlign.start,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: showBack ? 18 : 22,
+                fontSize: showBack ? AppFontSize.title : AppFontSize.headlineLg,
                 fontWeight: showBack ? FontWeight.w700 : FontWeight.w800,
                 color: c.textPrimary,
               ),
@@ -451,11 +452,11 @@ class PillButton extends StatelessWidget {
       opacity: onPressed == null && !loading ? 0.5 : 1,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         elevation: 0,
         shadowColor: bg.withValues(alpha: 0.3),
         child: InkWell(
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           onTap: loading ? null : onPressed,
           child: Container(
             constraints: const BoxConstraints(minHeight: 48),
@@ -463,7 +464,7 @@ class PillButton extends StatelessWidget {
             alignment: Alignment.center,
             child: loading
                 ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                : Text(label, style: const TextStyle(fontFamily: kAppFont, color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+                : Text(label, style: const TextStyle(fontFamily: kAppFont, color: Colors.white, fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700)),
           ),
         ),
       ),
@@ -505,13 +506,13 @@ class ModernListRow extends StatelessWidget {
                   Text(title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                      style: TextStyle(fontSize: AppFontSize.titleSm, fontWeight: FontWeight.w700, color: c.textPrimary)),
                   if (subtitle != null && subtitle!.isNotEmpty)
                     Text(subtitle!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textDirection: subtitleLtr ? TextDirection.ltr : null,
-                        style: TextStyle(fontSize: 13, color: c.textSecondary)),
+                        style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textSecondary)),
                 ]),
               ),
               ?trailing,
@@ -563,7 +564,7 @@ class SearchField extends StatelessWidget {
             controller: controller,
             onChanged: onChanged,
             autofocus: autofocus,
-            style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: 14, fontWeight: FontWeight.w600),
+            style: TextStyle(fontFamily: kAppFont, color: c.textPrimary, fontSize: AppFontSize.body, fontWeight: FontWeight.w600),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: TextStyle(fontFamily: kAppFont, color: c.textMuted, fontWeight: FontWeight.w500),
@@ -605,7 +606,7 @@ Future<T?> showAppSheet<T>(BuildContext context, {required WidgetBuilder builder
                     margin: const EdgeInsets.only(top: 10, bottom: 8),
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(color: ctx.colors.textMuted.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2)),
+                    decoration: BoxDecoration(color: ctx.colors.textMuted.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(AppRadius.xxs)),
                   ),
                   builder(ctx),
                 ],
@@ -631,7 +632,7 @@ class SheetAction extends StatelessWidget {
     final color = danger ? c.danger : c.textPrimary;
     return ListTile(
       leading: Icon(icon, size: 20, color: color),
-      title: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 15)),
+      title: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: AppFontSize.bodyLg)),
       onTap: onTap,
     );
   }
@@ -659,7 +660,7 @@ class EmptyState extends StatelessWidget {
               child: Icon(icon, size: 32, color: c.primary),
             ),
             const SizedBox(height: 16),
-            Text(text, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 15)),
+            Text(text, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: AppFontSize.bodyLg)),
             if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
@@ -705,7 +706,7 @@ class AppLoaderCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: kAppFont,
-                  fontSize: 15,
+                  fontSize: AppFontSize.bodyLg,
                   fontWeight: FontWeight.w600,
                   height: 1.45,
                   decoration: TextDecoration.none,
@@ -881,7 +882,7 @@ class _ToastCard extends StatelessWidget {
                       message,
                       style: TextStyle(
                         color: c.textPrimary,
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         fontWeight: FontWeight.w600,
                         height: 1.35,
                       ),

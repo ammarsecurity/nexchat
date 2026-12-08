@@ -16,6 +16,7 @@ import '../../shared/widgets.dart';
 import '../auth/auth_controller.dart';
 import '../conversations/active_conversation.dart';
 import '../conversations/conversations_list_controller.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/GroupInfoView.vue
 class GroupInfoScreen extends ConsumerStatefulWidget {
@@ -207,7 +208,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
           ? Container(
               decoration: BoxDecoration(shape: BoxShape.circle, color: c.bgElevated),
               alignment: Alignment.center,
-              child: Text('...', style: TextStyle(color: c.textMuted, fontSize: 24)),
+              child: Text('...', style: TextStyle(color: c.textMuted, fontSize: AppFontSize.display)),
             )
           : UserAvatar(url: _groupImageUrl, name: _groupName, size: 96),
     );
@@ -248,14 +249,14 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                         maxLength: 100,
                         autofocus: true,
                         onSubmitted: (_) => _saveName(),
-                        style: TextStyle(color: c.textPrimary, fontSize: 16),
+                        style: TextStyle(color: c.textPrimary, fontSize: AppFontSize.titleSm),
                         decoration: InputDecoration(
                           counterText: '',
                           hintText: t('groups.groupNamePlaceholder'),
                           filled: true,
                           fillColor: c.bgElevated,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
-                          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm), borderSide: BorderSide(color: c.border)),
+                          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.sm), borderSide: BorderSide(color: c.border)),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -279,7 +280,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Flexible(
                         child: Text(_groupName,
-                            textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                            textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.headline, fontWeight: FontWeight.w700, color: c.textPrimary)),
                       ),
                       if (admin)
                         IconButton(
@@ -294,7 +295,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                   if (_editError.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: Text(_editError, textAlign: TextAlign.center, style: TextStyle(color: c.danger, fontSize: 13)),
+                      child: Text(_editError, textAlign: TextAlign.center, style: TextStyle(color: c.danger, fontSize: AppFontSize.bodySm)),
                     ),
                 ]),
               ),
@@ -302,7 +303,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               Row(children: [
                 Expanded(
                   child: Text('${t('groups.members')} (${_members.length})',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textMuted)),
+                      style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w600, color: c.textMuted)),
                 ),
                 TextButton.icon(
                   onPressed: _openAdd,
@@ -342,7 +343,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                     child: Row(children: [
                       Icon(LucideIcons.logOut, size: 20, color: c.danger),
                       const SizedBox(width: 12),
-                      Text(t('groups.leaveGroup'), style: TextStyle(color: c.danger, fontSize: 15, fontWeight: FontWeight.w600)),
+                      Text(t('groups.leaveGroup'), style: TextStyle(color: c.danger, fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600)),
                     ]),
                   ),
                 ),
@@ -396,7 +397,7 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
           child: Row(children: [
-            Expanded(child: Text(t('groups.addMember'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+            Expanded(child: Text(t('groups.addMember'), style: const TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700))),
             IconButton(onPressed: () => Navigator.pop(context), icon: Icon(LucideIcons.x, color: c.textSecondary)),
           ]),
         ),

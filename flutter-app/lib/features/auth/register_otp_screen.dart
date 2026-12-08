@@ -11,8 +11,9 @@ import '../../core/theme/app_colors.dart';
 import '../../shared/widgets.dart';
 import 'auth_controller.dart';
 import 'auth_widgets.dart';
+import '../../core/theme/tokens.dart';
 
-/// Payload from [RegisterScreen] → dedicated WhatsApp OTP step.
+/// Payload from the sign-up stage of [LoginScreen] → dedicated WhatsApp OTP step.
 class RegisterOtpArgs {
   const RegisterOtpArgs({
     required this.name,
@@ -244,7 +245,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                   t('otp.verifyTitle'),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: 26,
+                                    fontSize: AppFontSize.displayLg,
                                     fontWeight: FontWeight.w800,
                                     height: 1.25,
                                     color: c.textPrimary,
@@ -254,14 +255,14 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                 Text(
                                   t('otp.verifySubtitle'),
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(fontSize: 15, height: 1.55, color: c.textSecondary),
+                                  style: TextStyle(fontSize: AppFontSize.bodyLg, height: 1.55, color: c.textSecondary),
                                 ),
                                 const SizedBox(height: 18),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                                   decoration: BoxDecoration(
                                     color: c.bgCard,
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(AppRadius.md),
                                     border: Border.all(color: c.border),
                                     boxShadow: [BoxShadow(color: c.shadow, blurRadius: 10, offset: const Offset(0, 2))],
                                   ),
@@ -272,7 +273,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                         height: 42,
                                         decoration: BoxDecoration(
                                           color: c.primary.withValues(alpha: 0.1),
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(AppRadius.sm),
                                         ),
                                         child: Icon(LucideIcons.phone, size: 20, color: c.primary),
                                       ),
@@ -283,13 +284,13 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                           children: [
                                             Text(
                                               t('otp.sentTo'),
-                                              style: TextStyle(fontSize: 12, color: c.textMuted, fontWeight: FontWeight.w500),
+                                              style: TextStyle(fontSize: AppFontSize.label, color: c.textMuted, fontWeight: FontWeight.w500),
                                             ),
                                             const SizedBox(height: 2),
                                             Text(
                                               widget.args.maskedPhone,
                                               style: TextStyle(
-                                                fontSize: 17,
+                                                fontSize: AppFontSize.title,
                                                 fontWeight: FontWeight.w700,
                                                 color: c.textPrimary,
                                                 letterSpacing: 0.4,
@@ -304,7 +305,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                 const SizedBox(height: 28),
                                 Text(
                                   t('otp.code'),
-                                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.textSecondary),
+                                  style: TextStyle(fontSize: AppFontSize.bodySm, fontWeight: FontWeight.w700, color: c.textSecondary),
                                 ),
                                 const SizedBox(height: 10),
                                 TextField(
@@ -320,7 +321,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                   },
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   style: TextStyle(
-                                    fontSize: 28,
+                                    fontSize: AppFontSize.displayLg,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 10,
                                     color: c.textPrimary,
@@ -330,7 +331,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                     counterText: '',
                                     hintText: '••••••',
                                     hintStyle: TextStyle(
-                                      fontSize: 28,
+                                      fontSize: AppFontSize.displayLg,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 10,
                                       color: c.textMuted.withValues(alpha: 0.45),
@@ -339,15 +340,15 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                     fillColor: c.bgElevated,
                                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                                     border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
                                       borderSide: BorderSide(color: c.border),
                                     ),
                                     enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
                                       borderSide: BorderSide(color: c.border),
                                     ),
                                     focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
                                       borderSide: BorderSide(color: c.primary, width: 2),
                                     ),
                                   ),
@@ -356,7 +357,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                 Text(
                                   t('otp.codeHint'),
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.4),
+                                  style: TextStyle(fontSize: AppFontSize.bodySm, color: c.textMuted, height: 1.4),
                                 ),
                                 if (_error.isNotEmpty) ...[
                                   const SizedBox(height: 16),
@@ -381,7 +382,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                               child: CircularProgressIndicator(strokeWidth: 2, color: c.primary),
                                             ),
                                             const SizedBox(width: 10),
-                                            Text(t('otp.sending'), style: TextStyle(color: c.textSecondary, fontSize: 14)),
+                                            Text(t('otp.sending'), style: TextStyle(color: c.textSecondary, fontSize: AppFontSize.body)),
                                           ],
                                         )
                                       : TextButton(
@@ -393,7 +394,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                             style: TextStyle(
                                               color: (_resendIn > 0 || busy) ? c.textMuted : c.primary,
                                               fontWeight: FontWeight.w700,
-                                              fontSize: 15,
+                                              fontSize: AppFontSize.bodyLg,
                                             ),
                                           ),
                                         ),
@@ -403,7 +404,7 @@ class _RegisterOtpScreenState extends ConsumerState<RegisterOtpScreen> {
                                   onPressed: busy ? null : () => context.pop(),
                                   child: Text(
                                     t('otp.changeNumber'),
-                                    style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w600, fontSize: 14),
+                                    style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w600, fontSize: AppFontSize.body),
                                   ),
                                 ),
                               ],

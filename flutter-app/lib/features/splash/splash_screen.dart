@@ -14,6 +14,7 @@ import '../../core/storage/prefs.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/layout.dart';
 import '../../shared/widgets.dart';
+import '../../core/theme/tokens.dart';
 
 /// views/SplashScreen.vue
 class SplashScreen extends ConsumerStatefulWidget {
@@ -116,7 +117,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
                     const SizedBox(height: 16),
                     FadeTransition(
                       opacity: _interval(500, 800),
-                      child: Text(t('splash.tagline'), style: TextStyle(color: c.textSecondary, fontSize: 15)),
+                      child: Text(t('splash.tagline'), style: TextStyle(color: c.textSecondary, fontSize: AppFontSize.bodyLg)),
                     ),
                     const SizedBox(height: 48),
                     FadeTransition(
@@ -124,12 +125,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
                       child: Container(
                         width: 120,
                         height: 3,
-                        decoration: BoxDecoration(color: const Color(0x1AFFFFFF), borderRadius: BorderRadius.circular(4)),
+                        decoration: BoxDecoration(color: const Color(0x1AFFFFFF), borderRadius: BorderRadius.circular(AppRadius.xxs)),
                         alignment: AlignmentDirectional.centerStart,
                         child: FractionallySizedBox(
                           widthFactor: _interval(900, 1800).value,
                           child: Container(
-                            decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(4)),
+                            decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(AppRadius.xxs)),
                           ),
                         ),
                       ),

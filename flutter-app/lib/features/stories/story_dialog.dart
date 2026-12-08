@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/i18n/i18n.dart';
 import '../../core/network/api_client.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/tokens.dart';
 
 enum StoryDialogVariant { error, danger, info }
 
@@ -70,7 +71,7 @@ class StoryDialog extends StatelessWidget {
                       SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: fg, backgroundColor: fg.withValues(alpha: 0.35))),
                       const SizedBox(width: 8),
                     ],
-                    Flexible(child: Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: fg))),
+                    Flexible(child: Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.bodyLg, fontWeight: FontWeight.w600, color: fg))),
                   ]),
                 ),
               ),
@@ -102,10 +103,10 @@ class StoryDialog extends StatelessWidget {
                   ),
                   child: Icon(icon, size: 22, color: fg),
                 ),
-                Text(_title, textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
+                Text(_title, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.title, fontWeight: FontWeight.w700, height: 1.35, color: c.textPrimary)),
                 const SizedBox(height: 8),
                 if (message?.isNotEmpty ?? false) ...[
-                  Text(message!, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.55, color: c.textSecondary)),
+                  Text(message!, textAlign: TextAlign.center, style: TextStyle(fontSize: AppFontSize.body, fontWeight: FontWeight.w500, height: 1.55, color: c.textSecondary)),
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 8),
